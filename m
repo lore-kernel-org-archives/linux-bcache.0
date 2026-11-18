@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1794498793;
-	b=hY9pb/yzoGMwi0nuXgwxaXkgwnpKnQWKnfzVTxCSp1a4LAa266Nc9WYJpP88py99a131
-	 dBmddxbygW6FHtmGCajSlBWbk7ndei9wCBLMHf69zvwtUIG417r46+dcjfD8qZDPlpE6e
-	 XAWmitgF0dvcBibJ1ofa6V8Pg8q2gpinOPncVTJrLPidHAS0qOSI0of27Bp1H4IkpxPOs
-	 sHBe67cpLSMdszCDtJzJEY8n9MiB6lPBxL+sNYnahJaKdPPBqOjFSL5ENzlk+f/hIWJl1
-	 55ze7Cv9OQlgA5AJYxQeY4399L6XSNQR7J91sx9C3pojV0Pj8GDEo4TEH5o066Whsqg==
+	t=1794985805;
+	b=jquf8esl46HVIvkXpCRNLqOlS/27HTpWmOGcmbPeUL5gKdJvLyRdG9EPZwppwhv641SK
+	 WBIybYFc8KAcDXT83DSiwDZyEN36d2HiJIyK0T5hbgUyc5NFM9hJRjWf2qflp+RF8EnDD
+	 hh5at+zWW5rmqky3TCNvqe2axqhIyGymwfl3JFUpai4Ry5mUKo0nlyvW9Dmkc7rWlSL0D
+	 5ikEClFGg4ade8OLdz/CBR7VpfJSI0caxaqEsctxKRtDDNap6d4bn733LdI73aXB3TI0R
+	 Vpxs9TVwRiY2JEexj8Lzz5bDaMhwt0IrBJ2HCVn/PTyb+DKJom/VzHjfU7g0YAJXUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1794498793;
-	h=DMARC-Filter:DKIM-Signature:To:From:Received:X-Original-From:
-	 Content-Transfer-Encoding:In-Reply-To:Date:Content-Type:Cc:
-	 Mime-Version:X-Lms-Return-Path:X-Mailer:References:Subject:
-	 Message-Id;
-	bh=K06gDojWKv8kBAvBJxxG/GcVlghtU9ORU6nDXVfY6I8=;
-	b=xlme55IfTXLU4mzk3zT1N8IqePTZ2Rz9xP4mYOUiXLNah0dwPOBypMOBqQSoqpPJmjQP
-	 917bkphGzXH19GoTunBj7GKp6IOA9xf+iaAQknYn26aKn1nhdFiLfpmXYbXAeCg8ZTFAx
-	 9hpZGsQCvfsaK1VtmYm1pgqwgmaJUCVVP2n4Jg1UlPmMDK14+bNco9aAMNe0m2uDFgUPO
-	 DqImKe9Nqj+xaYQS3y9HnU9g8DxnFArtZcksl+kq+rcVf/38ouD9IN+xvbDwZHEnPV8iC
-	 P+9/krnFs6cq56mu9hlBBcJCYe+Y/erePYfqgBqTo+VUDWqYz6XhaxTicdZg/MLJllg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1794985805;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=us7ZvR+Gh55tbmw5kRq+v2Tko6eKrQls7sKpxnMj1Rk=;
+	b=WXLIpJqDSl7V5K9BoeWydpoRi/5wW+RiZRzlMqUWvKF5c7WysDxOE3jwfS4xUDj9BTVZ
+	 m1iwtRYFuFHXSbCre+ecj4axYG+kac0vRv2MEwMXtaavy1lTKpY8OLJbS8655XRroopyb
+	 vYgNu+q8x6nHl6ZMg+jdLGfXf9m4dJit5ap93pA26ubt/lWxrg8SrIfe+E5TLBwecqIB6
+	 oPN0K1it0kCGwdqn03tVkeB5m8ZDhU8vvOjKf2BaIULV36Fc0t6D4qtNLGIQO/1N/Jura
+	 TzwUngZt81JedsVCPMF4DoTIqgxw3o2KjJhB2we1WtUElw03xouD5oYfuzp4z4yP2nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=VTWXN3z9;
-	arc=none smtp.remote-ip=209.127.231.20
-Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=eZVsgrFQ;
+	arc=none smtp.remote-ip=93.77.172.67
+Received: from forward103e.mail.yandex.net (forward103e.mail.yandex.net [93.77.172.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E7606A323
-	for <linux-bcache@vger.kernel.org>; Thu, 12 Nov 2026 15:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3E7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEFC606A31C
+	for <linux-bcache@vger.kernel.org>; Wed, 18 Nov 2026 07:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEFC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=VTWXN3z9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1794498786;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=K06gDojWKv8kBAvBJxxG/GcVlghtU9ORU6nDXVfY6I8=;
- b=VTWXN3z99V84dXz4X2YnvQJBl2bivIy6UCL3sKIFP5K8tzZUXHgMkR7doTzOW4h2a459jd
- i6yOXd4BvlvfYxVSJ2dol0taxI1v75LxX2UYwAZBJCoXdccRjztsytik+/d99tITogWrwu
- I+iMvwk7K83iIbKLpv0VjAJo0cr93zkOTjk+1mOAh3TdKduKp4KJiDwUAo6JdykdxAfND4
- Mk1wyidcorL8mWSr9vYr+xJM5HZ6jk/LHkpMv7V5XjjGyZbqjgH4CkVy4KLwVp7/EOMKRO
- foDP5p8YO3I0EoAZ7mDHwXYW7SbOWT8QqXirVewzOxD/8gzVoIougXjw9TxW5A==
-To: "Chen Fan" <fan.chen@easystack.cn>
-From: "Coly Li" <colyli@fygo.io>
-Received: from smtpclient.apple ([120.245.65.72]) by smtp.larksuite.com with ESMTPS; Thu, 12 Nov 2026 15:53:05 +0000
-X-Original-From: Coly Li <colyli@fygo.io>
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261105131954.1195428-1-fan.chen@easystack.cn>
-Date: Thu, 12 Nov 2026 23:52:52 +0800
-Content-Type: text/plain; charset=UTF-8
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=eZVsgrFQ
+Received: from mail-nwsmtp-smtp-production-main-68 (mail-nwsmtp-smtp-production-main-68.yp-c.yandex.net)
+	by forward103e.mail.yandex.net (postfix) with ESMTPS id D0BA1C0306;
+	Wed, 18 Nov 2026 10:09:52 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-68 with ESMTPSA id o9Ui7g73YW20-qtxBwCIS;
+	Wed, 18 Nov 2026 10:09:52 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1794985792; bh=us7ZvR+Gh55tbmw5kRq+v2Tko6eKrQls7sKpxnMj1Rk=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=eZVsgrFQaEDdR6Dh8p0Ap95fWxMmUOLA+2zuFpvq93BBUcOmotGAAswQIwlLXzd+g
+	 79CcW53z+edly4DTd/tmN4cak/9KckbIoUQOq391fN1le/KTpuuCIwPo5BN8E/R3Iv
+	 BpNeQPBnNMZsqavUFhr6j/L96hJi9y7KNfg7ZdsA=
+Authentication-Results: mail-nwsmtp-smtp-production-main-68; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Jens Axboe <axboe@kernel.dk>,
+	Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>
+Cc: linux-bcache@vger.kernel.org,
+	Dmitry Antipov <dmantipov@yandex.ru>
+Subject: [PATCH] bcache: use uuid_parse() library function
+Date: Wed, 18 Nov 2026 10:09:29 +0300
+Message-ID: <20261118070929.773487-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -62,57 +64,103 @@ List-Subscribe: <mailto:linux-bcache+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26af5e0e2+dd5749+vger.kernel.org+colyli@fygo.io>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-References: <20261105131954.1195428-1-fan.chen@easystack.cn>
-Subject: Re: [PATCH 1/1] bcache: fix use-after-free when waiting for dirty-init threads
-Message-Id: <9E1C5618-2488-4291-9DDA-83143B4FD3BC@fygo.io>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Chen Fan,
+Prefer uuid_parse() library function over custom bch_parse_uuid(),
+drop the latter and adjust __cached_dev_store() accordingly.
 
-Thanks for the patch.=20
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+ drivers/md/bcache/sysfs.c | 10 ++++++----
+ drivers/md/bcache/util.c  | 29 -----------------------------
+ drivers/md/bcache/util.h  |  1 -
+ 3 files changed, 6 insertions(+), 34 deletions(-)
 
-> 2026=E5=B9=B411=E6=9C=885=E6=97=A5 21:19=EF=BC=8CChen Fan <fan.chen@easys=
-tack.cn> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> We use multiple threads to count dirty sectors in parallel (read-only).
-> bch_sectors_dirty_init() waits for the last dirty-init thread to set
-> state.started to 0.
->=20
-> However, after the last thread sets state.started to 0 but before it call=
-s
-> wake_up(&state->wait), bch_sectors_dirty_init() may observe started =3D=
-=3D 0,
-> return from wait_event() directly, and free local variable state.
-> The subsequent wake_up(&state->wait) then accesses freed memory, because
-> bch_sectors_dirty_init() has already exited.
->=20
-> Fix this by using a completion to wait for all dirty-init threads, so tha=
-t
-> no dirty-init thread can still access state after the wait completes.
->=20
-> This issue was triggered in our environment with the following stack:
-> ------------[ cut here ]------------
-> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
-> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tain=
-ted: G  6.6.0-98.0.0.90.aarch64 #1
-> [30433.718972] Call trace:
-> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
-> [30433.729401]  __wake_up_common_lock+0xbc/0x118
-> [30433.735050]  __wake_up+0x20/0x38
-> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
-> [30433.746169]  kthread+0xf0/0x108
-> [30433.750583]  ret_from_fork+0x10/0x20
-> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
->      ---[ end trace ]---
->=20
-> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
+diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
+index cfac56caa804..562a761553ce 100644
+--- a/drivers/md/bcache/sysfs.c
++++ b/drivers/md/bcache/sysfs.c
+@@ -15,6 +15,7 @@
+ 
+ #include <linux/blkdev.h>
+ #include <linux/sort.h>
++#include <linux/uuid.h>
+ #include <linux/sched/clock.h>
+ 
+ extern bool bcache_is_reboot;
+@@ -428,14 +429,15 @@ STORE(__cached_dev)
+ 	}
+ 
+ 	if (attr == &sysfs_attach) {
+-		uint8_t		set_uuid[16];
++		uuid_t		set_uuid;
+ 
+-		if (bch_parse_uuid(buf, set_uuid) < 16)
+-			return -EINVAL;
++		v = uuid_parse(buf, &set_uuid);
++		if (v)
++			return v;
+ 
+ 		v = -ENOENT;
+ 		list_for_each_entry(c, &bch_cache_sets, list) {
+-			v = bch_cached_dev_attach(dc, c, set_uuid);
++			v = bch_cached_dev_attach(dc, c, set_uuid.b);
+ 			if (!v)
+ 				return size;
+ 		}
+diff --git a/drivers/md/bcache/util.c b/drivers/md/bcache/util.c
+index 410d8cb49e50..f7b4b325e6c7 100644
+--- a/drivers/md/bcache/util.c
++++ b/drivers/md/bcache/util.c
+@@ -131,35 +131,6 @@ bool bch_is_zero(const char *p, size_t n)
+ 	return true;
+ }
+ 
+-int bch_parse_uuid(const char *s, char *uuid)
+-{
+-	size_t i, j, x;
+-
+-	memset(uuid, 0, 16);
+-
+-	for (i = 0, j = 0;
+-	     i < strspn(s, "-0123456789:ABCDEFabcdef") && j < 32;
+-	     i++) {
+-		x = s[i] | 32;
+-
+-		switch (x) {
+-		case '0'...'9':
+-			x -= '0';
+-			break;
+-		case 'a'...'f':
+-			x -= 'a' - 10;
+-			break;
+-		default:
+-			continue;
+-		}
+-
+-		if (!(j & 1))
+-			x <<= 4;
+-		uuid[j++ >> 1] |= x;
+-	}
+-	return i;
+-}
+-
+ void bch_time_stats_update(struct time_stats *stats, uint64_t start_time)
+ {
+ 	uint64_t now, duration, last;
+diff --git a/drivers/md/bcache/util.h b/drivers/md/bcache/util.h
+index f61ab1bada6c..50d7eac9da48 100644
+--- a/drivers/md/bcache/util.h
++++ b/drivers/md/bcache/util.h
+@@ -342,7 +342,6 @@ static inline int bch_strtoul_h(const char *cp, long *res)
+ ssize_t bch_hprint(char *buf, int64_t v);
+ 
+ bool bch_is_zero(const char *p, size_t n);
+-int bch_parse_uuid(const char *s, char *uuid);
+ 
+ struct time_stats {
+ 	spinlock_t	lock;
+-- 
+2.56.1
 
-
-Recently I am overwhelmed by the CVE flood, let me respond you (and other p=
-atches) next week.
-
-Best regards,
-
-Coly Li
