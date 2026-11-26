@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795692949;
-	b=tpxF9xKXcelwii/6DQdYdB8fZ7d4oFT3PgeY8dCe0XIdsfiJeuhOiDVnlgtNyKA+Na52
-	 HiJgjHVtFjuDcfY0X+KarOMMCGIz6OkB0LX3cErSX4HyREfgazIuw2vJscx8QQlqMEBNQ
-	 8Bq5rX9C/kL59k8FwEltUV3EJv71XeVQ8kvLWR5Cte6n4CGJCj//Iaz5uRUTmy7ilbZvt
-	 RJG8sYou4BzRjWkSQXfzaKu0F3ojfHHCCV2pXlBaPvwyH3RGLiovJ2izkC8jtuVg+55h1
-	 Aca30VsQugA6jxSOBxv/VolkZUJqCF/7GKMbK/ETLSeyPAMdYYPLt8T8dqIVBADxlTw==
+	t=1795705293;
+	b=bxdp9aFsGkRuQEC78zWnzwBCXnXE6672yAI7qpwTkz2LQgkt0fJiPE760f0PycMD90ms
+	 vZOVa0867pFE0ggp11Fg5G3DBXIpPEp2U2IdFXKmtxAdb88LtiyroC7cE4EsCjuTBsbIa
+	 uU0+ZXjdCmMwEYAYuR9ffOGgLOLxOZOeqY3eKOhc4bSI336gURXfPvwvMbPa9cyxhOWIP
+	 xd6+fOE/JYDPFe8C68pCEc6pR9mJU0OUhaPPpfaXvriArtQE/DWAZJMia7Ikqgpj9xllG
+	 kgAafe1meRHxTyOzuBGVzcQcgaCNOr9GRfmTNl04Mj0Hy7eN7/5I1FdVqQInY+By6RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795692949;
-	h=DMARC-Filter:DKIM-Signature:From:Message-Id:Received:Cc:Content-Type:
-	 X-Original-From:Subject:Date:Mime-Version:In-Reply-To:References:To:
-	 X-Lms-Return-Path:X-Mailer:Content-Transfer-Encoding;
-	bh=unA431ECd152U6n8f6THnMEinZ3zGjLNoHnn81At+OI=;
-	b=RRGiO7feZAvk9d/zkOHMgQb1UMj0FnhUBacodiZTVCT6J9NRBVhBJAcJrToFfjKdSTG9
-	 1vn/UdiFosmCeaz2a9/TugK4xnHVX/y8qnXrsXPl1v7ZxjrMEmU8LOs3KjknsHH31dF6F
-	 5TN9lFbBYCYvunsX9XXrPHzVY7y5i9Dv9cSjpI5iUBhawTmvjf3tSS6j9VAHhWb3PR/10
-	 DOJktTeilvhSUx+I1hOifIoaaBxvpdoFfyQNpadY114zMf0ouHm802KJ24+z74RTrcqKT
-	 F3vAhv+DPH3uHXKu31dvB8TUvCdPOcGLxwMYkywMlevEHVWn9zMJDmfjQliQxtVkdJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795705293;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:References:In-Reply-To:Cc:
+	 X-Lms-Return-Path:Date:Content-Disposition:Content-Transfer-Encoding:
+	 To:Subject:Mime-Version:X-Original-From:Content-Type:Received:From;
+	bh=soPOLWt9r0l8BdjF1CIHm6qDt+J7MPqGJZS9dTsUVYU=;
+	b=rBFbXnInL/m8MrGHEZKYtVs3eoAglAoNpRMHTy7Tr8RGtvvNrUwCMIklY6eXya9q+HNs
+	 VH70WjxYrCJeRcQ4pPPGVQIBMvyZMnwPs3/6SevbsbX8N7T5SGRNxw9nSFZ7wt6AHlkSY
+	 5CorLHpiJuHiHf+O9d8DBt409wvOTDpCyqdSDBjv60ubSwnL2fOESeHHqNOkS8DTYSybd
+	 ewCFb78pYtFlsv12lz6hDS7P0C6abUh8nV+kaLP7LTD5lvl9isTQkF9Nv1QIxorlFrHOK
+	 JIEKrSW8TqVd3MceZ8EdCvCPZZW5zcFNfPG6Aj/6I2ZodZQEeq27Q57wOCbYYOSADlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=c8W40cB1;
-	arc=none smtp.remote-ip=209.127.231.56
-Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=MeH6OrnS;
+	arc=none smtp.remote-ip=209.127.231.43
+Received: from va-2-43.ptr.blmpb.com (va-2-43.ptr.blmpb.com [209.127.231.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148FE606A323
-	for <linux-bcache@vger.kernel.org>; Thu, 26 Nov 2026 11:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148FE606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FC4606A31C
+	for <linux-bcache@vger.kernel.org>; Thu, 26 Nov 2026 15:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2FC4606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=c8W40cB1
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=MeH6OrnS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795692940;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795705285;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=unA431ECd152U6n8f6THnMEinZ3zGjLNoHnn81At+OI=;
- b=c8W40cB1vYw9Avy/XFsyIrUx2SN8OuhPd4mL/ylDkGIMl2MEccqrqI6vJxJpOYowUxIsGY
- /URnBkrjzI4XGPevZ5w6gRShCRjw3iCptSXnL2cC0wz1y5a+eAap/2AdwrBKyWikjxUHZP
- r33Ml5H7cd6rt1udaZYgsFCIldDxE6fU/FDubd/vq7AF038HJY28ifZ6OHxgRtj/tmqu/B
- GjbRqQZj2abK42WQ3YIaqkDrDTxoQQ44Zlvq63w0I8LgeHFIy1zjchgJN82/LEof9kjxXL
- 6lYwzxvSRkfjdEvbpaljYvRdJso+wKwgOe9+nuoJDFrgC7NZLnbZfuFYUDyXkg==
-From: "Coly Li" <colyli@fygo.io>
-Message-Id: <A7BF631D-A5E8-47D0-B265-73C220200424@fygo.io>
-Received: from smtpclient.apple ([120.245.64.140]) by smtp.larksuite.com with ESMTPS; Thu, 26 Nov 2026 11:35:39 +0000
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Coly Li <colyli@fygo.io>
-Subject: Re: [PATCH 1/1] bcache: fix use-after-free when waiting for dirty-init threads
-Date: Thu, 26 Nov 2026 19:35:26 +0800
+ bh=soPOLWt9r0l8BdjF1CIHm6qDt+J7MPqGJZS9dTsUVYU=;
+ b=MeH6OrnSaG9fh3nLoUohUWn/k6cOJjjImS/R0H6NpB5f2/6NqX0Fi/TRHOIniIoJZMrYaX
+ 9mQFg9yL5noreFbA9MxPb99SPPO4V/iniBPaFlhAuesD42+hTNcn47dMMDdP9opLOyANJ9
+ eFFWJ9YNq5McO8zVCqVb4TUzkDrUAWk6PPWF1DUT6f1bEWwvG1GcXNasHS9UKoqvtUuAHq
+ zJHgEP8YtXLyz2hA6/P7rxepzcWvlTgyozkyQqnjKzoNa84izN4xcCN+OJMi/Lp1chiv3g
+ MBJVdDtxrlYY/yzvBsVOwOWzQ9evgPafdYmBuGp8oBfIbfuAVr+xwYWl0gElug==
+Message-Id: <awhJIgk3StNx84vj@studio.local>
+References: <20261118070929.773487-1-dmantipov@yandex.ru>
+In-Reply-To: <20261118070929.773487-1-dmantipov@yandex.ru>
+Cc: "Jens Axboe" <axboe@kernel.dk>, 
+	"Kent Overstreet" <kent.overstreet@linux.dev>, 
+	<linux-bcache@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b0849c5+b7a166+vger.kernel.org+colyli@fygo.io>
+Date: Thu, 26 Nov 2026 23:01:21 +0800
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+To: "Dmitry Antipov" <dmantipov@yandex.ru>
+Subject: Re: [PATCH] bcache: use uuid_parse() library function
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -61,99 +64,121 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261105131954.1195428-1-fan.chen@easystack.cn>
-References: <20261105131954.1195428-1-fan.chen@easystack.cn>
-To: "Chen Fan" <fan.chen@easystack.cn>
-X-Lms-Return-Path: <lba+26b08198c+d7a250+vger.kernel.org+colyli@fygo.io>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Content-Transfer-Encoding: quoted-printable
+X-Original-From: Coly Li <colyli@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+Received: from studio.local ([120.245.64.140]) by smtp.larksuite.com with ESMTPS; Thu, 26 Nov 2026 15:01:23 +0000
+From: "Coly Li" <colyli@fygo.io>
 
-Hi Chen Fan,
+Hi Dmitry,
 
-Nice catch!
+NACK.
 
-> 2026=E5=B9=B411=E6=9C=885=E6=97=A5 21:19=EF=BC=8CChen Fan <fan.chen@easys=
-tack.cn> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> We use multiple threads to count dirty sectors in parallel (read-only).
-> bch_sectors_dirty_init() waits for the last dirty-init thread to set
-> state.started to 0.
->=20
-> However, after the last thread sets state.started to 0 but before it call=
-s
-> wake_up(&state->wait), bch_sectors_dirty_init() may observe started =3D=
-=3D 0,
-> return from wait_event() directly, and free local variable state.
-> The subsequent wake_up(&state->wait) then accesses freed memory, because
-> bch_sectors_dirty_init() has already exited.
->=20
-> Fix this by using a completion to wait for all dirty-init threads, so tha=
-t
-> no dirty-init thread can still access state after the wait completes.
->=20
-> This issue was triggered in our environment with the following stack:
-> ------------[ cut here ]------------
-> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
-> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tain=
-ted: G  6.6.0-98.0.0.90.aarch64 #1
-> [30433.718972] Call trace:
-> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
-> [30433.729401]  __wake_up_common_lock+0xbc/0x118
-> [30433.735050]  __wake_up+0x20/0x38
-> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
-> [30433.746169]  kthread+0xf0/0x108
-> [30433.750583]  ret_from_fork+0x10/0x20
-> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
->      ---[ end trace ]---
->=20
-> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
-> ---
-> drivers/md/bcache/writeback.c | 31 ++++++++++++-------------------
-> drivers/md/bcache/writeback.h |  4 +---
-> 2 files changed, 13 insertions(+), 22 deletions(-)
->=20
-> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.=
-c
-> index 4b237074f453..e74457a8c952 100644
-> --- a/drivers/md/bcache/writeback.c
-> +++ b/drivers/md/bcache/writeback.c
+The way bcache treats uuid is different from uuid_parse().
 
-[snipped]
+Your change may require more restricted UUID string format for the
+sysfs interface, which may break exisitng user space applications.
 
->=20
-> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.=
-h
-> index 31df716951f6..e6c74be20fc6 100644
-> --- a/drivers/md/bcache/writeback.h
-> +++ b/drivers/md/bcache/writeback.h
-> @@ -31,7 +31,6 @@
-> struct bch_dirty_init_state;
-> struct dirty_init_thrd_info {
-> struct bch_dirty_init_state *state;
-> - struct task_struct *thread;
-> };
->=20
-
-After this change, struct dirty_init_thrd_info has only one member state,
-I feel you can totally remove struct dirty_init_thrd_info, and move state
-directly into struct bch_dirty_init_stat.
-
-
-> struct bch_dirty_init_state {
-> @@ -40,9 +39,8 @@ struct bch_dirty_init_state {
-> int total_threads;
-> int key_idx;
-> spinlock_t idx_lock;
-> - atomic_t started;
-> atomic_t enough;
-> - wait_queue_head_t wait;
-> + struct completion done;
-> struct dirty_init_thrd_info infos[BCH_DIRTY_INIT_THRD_MAX];
-
-You may think of changing the above line into
-struct bch_dirty_init_state state[BCH_DIRTY_INIT_THRD_MAX];
-
+Bcache UUID format is not only the one uuid_parse() accepted, if
+you do more testing you will find out.
 
 Thanks.
 
 Coly Li
+
+On Wed, Nov 18, 2026 at 10:09:29AM +0800, Dmitry Antipov wrote:
+> Prefer uuid_parse() library function over custom bch_parse_uuid(),
+> drop the latter and adjust __cached_dev_store() accordingly.
+> 
+> Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+> ---
+>  drivers/md/bcache/sysfs.c | 10 ++++++----
+>  drivers/md/bcache/util.c  | 29 -----------------------------
+>  drivers/md/bcache/util.h  |  1 -
+>  3 files changed, 6 insertions(+), 34 deletions(-)
+> 
+> diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
+> index cfac56caa804..562a761553ce 100644
+> --- a/drivers/md/bcache/sysfs.c
+> +++ b/drivers/md/bcache/sysfs.c
+> @@ -15,6 +15,7 @@
+>  
+>  #include <linux/blkdev.h>
+>  #include <linux/sort.h>
+> +#include <linux/uuid.h>
+>  #include <linux/sched/clock.h>
+>  
+>  extern bool bcache_is_reboot;
+> @@ -428,14 +429,15 @@ STORE(__cached_dev)
+>  	}
+>  
+>  	if (attr == &sysfs_attach) {
+> -		uint8_t		set_uuid[16];
+> +		uuid_t		set_uuid;
+>  
+> -		if (bch_parse_uuid(buf, set_uuid) < 16)
+> -			return -EINVAL;
+> +		v = uuid_parse(buf, &set_uuid);
+> +		if (v)
+> +			return v;
+>  
+>  		v = -ENOENT;
+>  		list_for_each_entry(c, &bch_cache_sets, list) {
+> -			v = bch_cached_dev_attach(dc, c, set_uuid);
+> +			v = bch_cached_dev_attach(dc, c, set_uuid.b);
+>  			if (!v)
+>  				return size;
+>  		}
+> diff --git a/drivers/md/bcache/util.c b/drivers/md/bcache/util.c
+> index 410d8cb49e50..f7b4b325e6c7 100644
+> --- a/drivers/md/bcache/util.c
+> +++ b/drivers/md/bcache/util.c
+> @@ -131,35 +131,6 @@ bool bch_is_zero(const char *p, size_t n)
+>  	return true;
+>  }
+>  
+> -int bch_parse_uuid(const char *s, char *uuid)
+> -{
+> -	size_t i, j, x;
+> -
+> -	memset(uuid, 0, 16);
+> -
+> -	for (i = 0, j = 0;
+> -	     i < strspn(s, "-0123456789:ABCDEFabcdef") && j < 32;
+> -	     i++) {
+> -		x = s[i] | 32;
+> -
+> -		switch (x) {
+> -		case '0'...'9':
+> -			x -= '0';
+> -			break;
+> -		case 'a'...'f':
+> -			x -= 'a' - 10;
+> -			break;
+> -		default:
+> -			continue;
+> -		}
+> -
+> -		if (!(j & 1))
+> -			x <<= 4;
+> -		uuid[j++ >> 1] |= x;
+> -	}
+> -	return i;
+> -}
+> -
+>  void bch_time_stats_update(struct time_stats *stats, uint64_t start_time)
+>  {
+>  	uint64_t now, duration, last;
+> diff --git a/drivers/md/bcache/util.h b/drivers/md/bcache/util.h
+> index f61ab1bada6c..50d7eac9da48 100644
+> --- a/drivers/md/bcache/util.h
+> +++ b/drivers/md/bcache/util.h
+> @@ -342,7 +342,6 @@ static inline int bch_strtoul_h(const char *cp, long *res)
+>  ssize_t bch_hprint(char *buf, int64_t v);
+>  
+>  bool bch_is_zero(const char *p, size_t n);
+> -int bch_parse_uuid(const char *s, char *uuid);
+>  
+>  struct time_stats {
+>  	spinlock_t	lock;
+> -- 
+> 2.56.1
