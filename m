@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795298143;
-	b=KKysGmxsafdc7bduD5wJDS0vv/lvdcylKW5N4gnOC3zupeloAMhRJGPqngzkJAArahZ/
-	 090sbpT44UYoQYIFQcIGRqyQNfmDXPxjz0NfANIJPC2g03CJnOEVTu+ifwlEAS4/t+qQ1
-	 36JHs6vaIwBPDMF0S3lO5yxT+/ixKcCtLV/xV6e40XYDkA1VAEXtRM1y3Emg8/hJ1a3Tz
-	 ahS1rNp6PkoxYR9cmzWYCQ4FW1pHg0J08qJuw6RljD0IZ687x2RYd32pD4Qo0mpO/cWhN
-	 mAI3u74nvfrv0Ejbo5y4XcRRMUBxw27gXQcOl400VFjvXUw0oJ3Xbzf+EM/uR/bUNjg==
+	t=1795685890;
+	b=PYgyuY7cKc0wdpmmllGmB6idsuB7dMTbba4tf9OI96+Cm4WOixuWMV2PdSnivjO8ewmN
+	 gB2CbFuBk7a0hTqmxEPS7GkZpQ8rXQ+97uxpJvekyWKQSNQBu57nsVHUAZn66OrGh2cf+
+	 EddxIRi562P9RJbXxL95YZ/PuhhYw7FOyugsAXwea+/p2HmZnWyQJkoIAZ6mumdHbyes7
+	 xR0N676CuVNaFYHPOoooNtNiPGQskJEPeQTTq2C/ZFnhcWN6rLfDAgCZacDAf9rdrY1tq
+	 EO2GNZhHyW5cL5gJ8cmDSdCYy9axs/g4pzdWDthtJGOsUtFWqt3J3FLqaHWoehzqGkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795298143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795685890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=KCjUtohJo1syh5AF9wt+LVHJxvbyrd0qzAwW5js+pGw=;
-	b=sYUMzjxyBtkv/REXtvAGcFpZmdTYi0UakgNiKX5EPdunJd9SI6o6fQ6Vl6AguZsfZHWM
-	 LRiCtzGun/BIHhLXrAq5H5CvQ4jIB/WSW9+A4zUw52ebV60wh9YTAj9Ns6Sm3tr3YL+ZM
-	 afah4MKSSvJjM84+lOImPowhG8AwG8btoN4jkw5xATnt1GMr0B5/+7WQ/fCVC9AFRi+01
-	 i+sndiHuWSN4lfBbfKcAofIKZs/xZp3UgNngO5UaU7lkaYj/CNztetL6xhr/46P5Uf1/1
-	 tbSAbNSuci0w5jnraLOwtiaG18ATHwdv68E8/ZICgidp7AKAyiAsESIUmp9ynxSdcyw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rsNqaj+bXc/v5pLCFTeTs+S9z83Xe3DxebqgKuXb2Ic=;
+	b=tG/I9l+epiIOo31iBbCEGMVWsg2Fr/M8w+ZErrhHIMjQcDOzCd/pNecK1VoQAG1Y9w2A
+	 s0ER8GvX8Tf5rqT4+6miIwsLbJiQazB3o8GHBM67cSP1WhdGQami5qLN/M43/T1GpHzz3
+	 6Tz0QSWKxLP7SOqeL7WoC6LEtTmQaK/PK396uhPwtzNeyGOBudTIIF3oXYS9uEVYlA1N3
+	 /0XxQHmaLX+lYYswQR/5jBTRK/D55769rpnRADAgIMAPrclNy72h2rl0DM6xI28CCXSKm
+	 TqCuxy5mMLKC++3faNyDPX4j3fXT+lYQRwsjBxqW2CGX+m76pLvSCnxGF2r6T5EHXlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elRo4E8e;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSw66Vwg;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6345606A33D
-	for <linux-bcache@vger.kernel.org>; Sat, 21 Nov 2026 21:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6345606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8953606A68F
+	for <linux-bcache@vger.kernel.org>; Thu, 26 Nov 2026 09:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8953606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=elRo4E8e
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so2678455a12.0
-        for <linux-bcache@vger.kernel.org>; Sat, 21 Nov 2026 13:55:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSw66Vwg
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b3b4944a0eso5159626c88.0
+        for <linux-bcache@vger.kernel.org>; Thu, 26 Nov 2026 01:38:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795298141; x=1795902941; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KCjUtohJo1syh5AF9wt+LVHJxvbyrd0qzAwW5js+pGw=;
-        b=elRo4E8eL6Ff9JTxWokGSChCv6ga6xjLaxbwG4IuokCWQcX+8wY/4TwbB9eLmqPNvd
-         Fh3vzMvwpzy/pOr2RX9SlCQFI+Hjk0445UVSnhuh4ztDmhLZM+VCJtLlSDSy7y76lSic
-         c37MaL4b1Qz4CtJy8OeIs3V21nTsac4UlO4hgwJ8SnYbq9OyCNug0iwYSaixQfjAzjpY
-         qPi9C6xCmDJPR0eKep0Rxz3wp82ZhOkjc38M9DvXOyC5JPcdEuj9G7TBP8QX4eJJsx/n
-         sOs4jdQxDBwnYwTPuxSdyz7MRdh2JqrOe9sBMUh6XX6rEf5X3LuB5PNqbH0zit7TtGC9
-         NUCg==
+        d=gmail.com; s=20260707; t=1795685888; x=1796290688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rsNqaj+bXc/v5pLCFTeTs+S9z83Xe3DxebqgKuXb2Ic=;
+        b=fSw66Vwge0QjmaCrydvktO8QXKG8LEluTa1Zb5fBq+5ZOsYGUtfBQssVIInvAtBD5b
+         88Qry4se30oJNGuIyCaEyPctUhFLaA6dENbTmM1wna5wk/YOUEkNVAq/7pOk24x4VTqO
+         cWsRFFBIFwDlMT1rdpA7CbvF7NJ8jtU1AWJ0UoJDmOq7NWRUpeQUIcihjzJj9n3fimcE
+         l8xVUlwqGYGDIJybc5iyPIr+CFqz4TB6f4RAiJjAYxdgTQQgBzVTHUxYmyWqGwyXGs+3
+         iLxaR52q4O/AtS4im9iHZgzxPkEW2yUWSmAOJfTYhjqfnmU4Lgg7/siTjDT0PS5oHVly
+         Lgyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795298141; x=1795902941;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KCjUtohJo1syh5AF9wt+LVHJxvbyrd0qzAwW5js+pGw=;
-        b=2om6xytwx5Sy+Fpdm/0fVVQl9Ay8wjGIA4TT8ARmu6yDWHYn0118Pt+mJzhGTiQLwD
-         L9FPlyobWdxQCvtycCMEYgy/BzWcmOl7rs9/RdEtkfpPbNpCKxl8Y7OHeDDL5xQ6pdM/
-         EIVSybIjCLREMZoknZgIOZGLkIx8cTFLbXjKC36pCTjDzvSLGJ+X5VuHscdRd0bFBslF
-         V6H81CjCv616cOUlCdj4Mj0/JZKtrvpMa32wxbrgRMOJhASTeMJON77Y/4ePKStwMfsq
-         wjEi2NFIq3ia1jbGJN2HJhTb+AD5wquX6YEUeUoDdV1HzNOTndVOmM7zbxoU3gZg3S6Y
-         p7uA==
-X-Gm-Message-State: APuU4Z90nw/4IKE8WJWMB4Jusy1VfWW96iCaX1HgxhQZf1YLUfQKzn4n
-	5YPLs9VrF0y5kUyBOf4Xr+OgDvdKAzuz9xX3KLsGucri9o7ZbHtP5DXW
-X-Gm-Gg: AZFdTZfGxi4gp171rdUFtFUmiZKulU36eOH1JtzHUzjTKho1I7K9BrEGPykBiAkNp8e
-	mO9xp9nFbfaQ4Mz/EM+7XhZU/zXztwQVg+Cd6xUkewM3mX40ONcnV9v6U2asWR8I16GNV2MtSDQ
-	FGpdhOQe8dWMtA2BbPFXO6uHgEqq8nRmWy9cde2z8Bl2HUTQrCmsyexDaKJtJI4RdkCKoyOptG5
-	nBs0j15TvJ8OctQpT/3kDR7OQ/vkmL1A7++60XNWdCaxg/OkSSMYigMWlPwV9+XiiXFCRaPW+yD
-	2VcY16XLQYThIza3v49Sz991wuhTQCnG3WUE7TBJO1c3zGnwU1GLDlNn49uj4OUH0Q2Ar7raxDG
-	Xp+toCAfAyyOxoj94E/THY7s6gGVTiMGZV/FDiRGYOxJNJKbsQ47msyYjT3zJi6ucLJSRsU9NHQ
-	s3d5T0wdjVnFS/JUWB5XyiWiM58/QQCK3/aG6idqHQ+3PWBQ0PnZ5MT02a4ujM15NCPqvX95kvH
-	Ck3YRFC/RoNzcMocd37ui0mPMq9zXsQ8KvxUWv3/KzA3X7ReeXmI71Uw11BLj1OIJxZ4ROdEk9F
-	MG8BtV7MbDSxoa9VhobwfzjyWHKoq9AV
-X-Received: by 2002:a05:6402:13cc:b0:6ba:88b9:71e6 with SMTP id 4fb4d7f45d1cf-6ba88b97656mr636301a12.14.1795298140925;
-        Sat, 21 Nov 2026 13:55:40 -0800 (PST)
-Received: from [192.168.1.182] ([2a0c:db40:0:80df::2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370faeeasm3038747a12.22.2026.11.21.13.55.37
+        d=1e100.net; s=20260707; t=1795685888; x=1796290688;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rsNqaj+bXc/v5pLCFTeTs+S9z83Xe3DxebqgKuXb2Ic=;
+        b=L9VPkwyuJKTpECIV29rE7JBA3xc2EMu92s2crzEiR/jaG0ckQ1NeuXM0T9Ywd7LJym
+         T/WHfNWFWDXurgUkY7QurW7V3sJlCtJnhAu+VEyqDM65PRqHWvD0+TVV/1/XLqonuwJ+
+         jYFwQzYuVH/bl0kosp4/wn2hEgNaSXXH7/ykzBLQ+5YSs//LMXHpDy5IwOKAXKDm46ld
+         xqdN29ukUl7zEV62kz4A49r1tOdbpgkahx1luw3ThRUjgER+/su2Gq0hC3Ob5Lekskre
+         P2AMmEF4jyrEWkgsHXAXuHhsjGkIB8PeRP0KYCIlxE9hY1YF0+unyBPzUjyHjm72us3o
+         xIIw==
+X-Forwarded-Encrypted: i=1; AL+hErHo1XFaTqTM12GiS0FSQI5dXegwWJrDZKVMUvjIj7igdtlA8PmTdGrEOS5A4pLvgiUAhv6/h+Sbh/gNuAo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mC/E5CQ7FuuAPuwKlQ7tN/em0RsgF3TLrt92hz1V7GSkOpcAv
+	Xd0PMgJL+b98BNpTDObx+8ukHmJG6LXxbNNyIZ55YsGD0/+5kle4qkap
+X-Gm-Gg: AZFdTZc4W4L3OMfC+jHiZyiBNZhYLKdd2D6WU81v9E+K+MmkHcVFrfAO2HSPsu2J6gq
+	tPYP0UtpXwJwmRfE4Ir/IQkziGnp0RVnkOlstn0Mip+53qS0R5orlpun4lk07hlBuHXWNYLDsyS
+	936ewa21TyuTQjxsxyfV9i30xW+mM8W0Bvh7eitEmVDh8Qf+FdgUldCS/MVw/OEKX3Ot2tsRAVD
+	L339hcXmqya80eDm9c/RLPJ8sgi3txnl6JjdiwLbREUoIwwFDTeOqvola/Ia2/Dq9qirfdXwCq9
+	heR9BYdUiPL4SwJpxtBiNWEgoeeFkWb4qJet76tAStJjVCVLsrwde5Hxaql+v4VOOKN+L3SHu9f
+	4CFHxbhNorKZ/tZmlwg6F+3dnt7dJesMVcY3qD/i1SeYk9vtNNP2Mul0QCTt1i4wNHD//W1yqo5
+	hSdhyuWln0LXvCljudfyvNdoPmGHH1q0F6MnVyv+vPSEAWsvFnx6QkrtlNwUinrADZyvssF6A13
+	H8bKo4uXQqXnBW63YnePU1kBvxqmqwzBijH+OoJtyfUhwYQ4cZTVAjKLl1Uy5l08nuhIWHBCFDc
+	USFO/RTgaEaWuwSWzLTSZnt6XDgK1XzoKaYgr5oApa7Cxbw3DimrqU1IiN1wQjvnG02dEeaqRt1
+	tkzdxs5FHXhBR3A==
+X-Received: by 2002:a05:701b:4502:20b0:152:9e88:daaa with SMTP id a92af1059eb24-1b55690040amr20145598c88.36.1795685887798;
+        Thu, 26 Nov 2026 01:38:07 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm46845363c88.15.2026.11.26.01.38.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 21 Nov 2026 13:55:39 -0800 (PST)
-From: Konstantin Nikiforov <helllamer@gmail.com>
-To: linux-raid@vger.kernel.org
-Cc: linux-bcache@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>,
- Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>,
- magiclinan@didiglobal.com, xiao@kernel.org
-Subject: Re: [PATCH] md/raid5: complete unsupported discards successfully
-In-Reply-To: <179529607529.5.3302391929789139470@gmail.com>
-References:
- <CAO96y0V6oncv54ihXnHfJMYiG_QAQ-NM8BOdqPDXKL8r8-kR9Q@mail.gmail.com>
- <179299857972.12222.2729359466842183358@gmail.com>
- <179529607529.5.3302391929789139470@gmail.com>
+        Thu, 26 Nov 2026 01:38:07 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	linux-bcache@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hyeonjun Hong <hyeonjunhong330@gmail.com>,
+	Seojin An <love09010224@uos.ac.kr>,
+	GEONWOO HAN <gunwoo9643@uos.ac.kr>,
+	stable@vger.kernel.org
+Subject: [PATCH] bcache: fix out-of-bounds write in bch_data_verify()
+Date: Thu, 26 Nov 2026 18:36:55 +0900
+Message-Id: <20261126093655.393608-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -100,38 +101,71 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sun, 22 Nov 2026 00:55:36 +0300
-Message-ID: <179529813639.2.16814857958553170519@gmail.com>
 
-Hi Kuai,
+bch_data_verify() sizes its check bio from bio_segments() of the original
+read bio, which is an unsigned int.  bio_kmalloc() takes an unsigned short,
+so the count is truncated before bio_kmalloc() compares it against
+BIO_MAX_INLINE_VECS.  A read bio with 65536 segments is truncated to zero,
+passes the limit check and gets a bio with no bio_vec space.  bch_bio_map()
+then fills in bio_vecs from bi_size without looking at bi_max_vecs and
+writes far beyond the allocation.
 
-A short follow-up to my tested-by report: I removed the udev rule that
-zeroed discard_max_bytes from the md75 initramfs and disabled the host
-copy, then tested the real HDD-backed stack with an actual discard.
+A single read bio of this size reaches bcache through an io_uring
+registered buffer, which the block layer attaches to the bio without
+splitting.  Reading 256 MiB from a cached device with verify enabled on a
+KASAN/KFENCE kernel gives:
 
-Same kernel: 7.4.0-rc2-md75+, md-7.5 tip c526b7cd32f7 with b964c9240a37.
-The stack advertises discard again:
+  BUG: KFENCE: out-of-bounds write in bch_bio_map+0x132/0x420
+  Out-of-bounds write at 0x00000000cb5c6057 (132B right of kfence-#252):
+   bch_bio_map+0x132/0x420
+   bch_data_verify+0x3d2/0xc40
+   cached_dev_read_done+0x6d4/0x890
+   process_one_work+0xafd/0x1ee0
+  kfence-#252: 0x000000008ee01c90-0x000000001f8e8fd6, size=120, cache=kmalloc-128
+  allocated by task 12 on cpu 0 at 63.371786s (0.000577s ago):
+   bio_kmalloc+0x45/0x80
+   bch_data_verify+0x2be/0xc40
 
-  md126:   discard_max_bytes=2199023255040, discard_granularity=1048576
-  bcache0: discard_max_bytes=2199023255040, discard_granularity=512
+followed by a general protection fault and panic.  A 255 MiB read is not
+affected because its truncated count still exceeds BIO_MAX_INLINE_VECS and
+bio_kmalloc() returns NULL.
 
-devices_handle_discard_safely is still at its default (N), so this is the
-raid5_discard_limits() path the patch changes.
+The verify path needs CONFIG_BCACHE_DEBUG and the verify attribute to be
+set through sysfs.
 
-I created a 1G scratch LV on vgpcrd5 (dm -> bcache0 -> md126 on the three
-ST1000DM010 HDDs) and issued one 64M discard:
+Check the segment count before it is narrowed and skip verification of
+bios that are too large, which is what already happens for every other
+count above BIO_MAX_INLINE_VECS.
 
-  blkdiscard -o 0 -l 64M /dev/vgpcrd5/discardtest-md75
-  exit 0
-  /sys/block/bcache0/bcache/io_errors = 0
-  bch_count_backing_io_errors in dmesg = 0
+AI tools assisted the source audit, reproducer construction and patch
+drafting.
 
-So the real bcache -> md126 -> HDD path also completes unsupported discards
-successfully, not just the loop reproducer.  That was the last test item
-pending from my earlier report.
+Fixes: 0f2e6ab851ae ("block: turn the nr_iovecs argument to bio_alloc* into an unsigned short")
+Reported-by: Seojin An <love09010224@uos.ac.kr>
+Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+---
+ drivers/md/bcache/debug.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Thanks,
-Konstantin
-DeepSeek Flash v4.1
+diff --git a/drivers/md/bcache/debug.c b/drivers/md/bcache/debug.c
+index 2691a5da3368..fa665b4628b1 100644
+--- a/drivers/md/bcache/debug.c
++++ b/drivers/md/bcache/debug.c
+@@ -112,6 +112,14 @@ void bch_data_verify(struct cached_dev *dc, struct bio *bio)
+ 	struct bio_vec bv, cbv;
+ 	struct bvec_iter iter, citer = { 0 };
+ 
++	/*
++	 * bio_kmalloc() takes an unsigned short, so a larger segment count
++	 * would be truncated before its own limit check.  Skip verification
++	 * of bios which cannot be represented.
++	 */
++	if (nr_segs > BIO_MAX_INLINE_VECS)
++		return;
++
+ 	check = bio_kmalloc(nr_segs, GFP_NOIO);
+ 	if (!check)
+ 		return;
