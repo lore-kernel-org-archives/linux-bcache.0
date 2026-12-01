@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141779;
-	b=PPzY9t93SjMWHAUbtcXwwEuiDJyHph2pMyufLdLe3y6FYdZmW3JgAefuaw3WLgNoS2zg
-	 0T2U3/AtFZC+uo69VEzhEHVeT2N2pKaRgfxKxdy7kbMtZz93ahioDh9/s9vmuafLAtO/q
-	 8LKWx4Rl6R9MPJglnN7wOtDhDXBQkzDkEYAfB0u7Sg7p96d0mpaXX3dt9X3jzy4ohmthj
-	 XsLEcHQOs1Jvv31RPvYLzhFcQLZQccfDUeoXsP+Fg8NwcqG86XFRe89G83QKGIE/K5+dH
-	 hf7lEYcbfDG7+2SWPZnc8JBgSRfoVVaWUHI/eKo0zjp7qZF2PLfE89zZ8WqGlXlCpJQ==
+	t=1796142887;
+	b=Se+3p1hXV5CnBbIheAQrmqJQNxaaLVpGUxVJ5+bc/EPkqlVCQ7d+C4YUKtHc/Y79td6A
+	 u7NiQVskxWKCMzoq6HGGIdi4/4R8PnrVv5TsbhU/TUs3HY0LpO1bLl1XpfVoeuSrrFHe2
+	 JbRPAtpEYALxMCbuGjkAfDbtDWnK0J21KDJeEUlH7wycaZytX3cdDx2kSwO59xFddrsNk
+	 9C8gN2ghEGE7sjCOku1e6iu7yCsqCCqavaJO7Q3NAbQG5gs11g/E7laF3GSj6m7kWRDi8
+	 L43EtCtPFsm3qPNWB29eLcs2AhlL6CwlN2u43ltQp9fG4FJjlk9dSN6+HsxS0OS/A2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141779;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:To:Cc:From:Date:Mime-Version:
-	 X-Lms-Return-Path:X-Original-From:References:In-Reply-To:Subject:
-	 Message-Id:Content-Type:Content-Transfer-Encoding:Received;
-	bh=+HpboHqytKUTSt3pYWxhI3FprhVGt1DQazUjPZIiVco=;
-	b=KLhm/1CBWP6ujrCE8Av5i+DiejgpXrox0leoUZa/a9yeLfSNbWtODEvMfJFOAWfyPw5z
-	 FlTx7ECzjJy+rGiymPOwJENL9qsIk7LlD3dnwDKq64s1XsiC3ix26xnjA/Evaz8zEcJ/4
-	 PbgK8/p7gujAnPtgVsJzchx/eOujywLtNy4hNFzdBLQNTIyTjGGA/4FtupewbPmYNbNXD
-	 totwgThI+NmK37FvceNNjbqNNpZxRlOGmO5uUVIoRKuwSo4gtluhGuGr73myp+xcIv+Tl
-	 edoMyuvyM6uNElWeWaDNvMheO8FnCfCUSp4IIu2lClaFPI2SriyxYjFbd8+gx/0dbww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142887;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
+	b=XHW8bf2JJkeA51HKydpwhLI2jrGx/XwNdZaYgwrNenYzqvom/uQNxAL3F42TYgwSdHrP
+	 wQ2EQ4K58UVOltskN2UWyxHhjNXmSUQdmLiZvkmXPoEHio7lIavrYS17L3NZpKPE/bKLy
+	 EhueG+B1rnajdD7e7Z6xjOzQaJuIq+Mbu54T/q7u858oaNkinzgdtHrn9VRTH8gLD7DhC
+	 OkGI+b2EodNBQmZVOaYQIZ7nx+FJUxcjSpmElXcYJ4KtEjppGkeV6zw1bFFf4cxS3FWLh
+	 1SZkWMeE6vu8tUnmAKiaOIPRv15PtreaqRbH3mdz9FMRMl9g5htI0ACqGonX2Pa9D6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=lKudF77j;
-	arc=none smtp.remote-ip=209.127.231.47
-Received: from va-2-47.ptr.blmpb.com (va-2-47.ptr.blmpb.com [209.127.231.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="cGz9qjB/";
+	arc=none smtp.remote-ip=220.197.31.8
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4702606A322
-	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 16:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4702606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0488606A31A;
+	Tue,  1 Dec 2026 16:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0488606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=lKudF77j
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796141773;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=+HpboHqytKUTSt3pYWxhI3FprhVGt1DQazUjPZIiVco=;
- b=lKudF77jFOhxgqPbSb+4qqd+TjFPtt/dXP8M9M+Zk4Py2QU+Qxb0CosP5fZNOoHroDd9tC
- JsmHvytW1J+cRRq6gHviQrmrH1J/sxztaBOmjGpRHji4vOt0/Cw4uYhpwTNcq/nZWEoYGl
- E3KaW9gH2J24wyxBfh1HrwdiVCbeA9x+nEl3VaVhLJOC+39/s6nLtTuJUcDmqkcnDX/cSE
- D3qCiu2kC6NeLfNC2yUq5o6Bnq2HyL/JSt8tbUfA/dzlA/VHHFVVSTCwkRcAgTvE/HHhrT
- uDAy2vUuHIjaBfdTPAI1Ia36tSvJwOM+x2bUftESmOugJ4w0r52MSfGmFpdgRw==
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-To: "David Laight" <david.laight.linux@gmail.com>
-Cc: "Wentao Liang" <vulab@iscas.ac.cn>, 
-	"Kent Overstreet" <kent.overstreet@linux.dev>, 
-	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-From: "Coly Li" <colyli@fygo.io>
-Date: Wed, 2 Dec 2026 00:15:59 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=cGz9qjB/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
+	b=cGz9qjB/GdoZY2B5hJGiLarr+jQz2mQk5juzVPD199sSyMP90gZBlAboHZMJaC
+	QsjShVbcRGh+QeB+wolXfEhTzakIrdGfv3iA6m/vogs8xbtd/HHsD0apVWjBPmLh
+	WTL84tlHiH4ac18dvSmEWdhmA9P9wpGevCq5LL285q4kc=
+From: Bilal Hashim <AeeSec@126.com>
+To: Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>
+Cc: linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] bcache: wait for RCU grace period before rehashing btree node
+Date: Wed, 02 Dec 2026 00:34:05 +0800
+Message-ID: <179614284577.19856.1541329382006666124@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -59,84 +55,81 @@ List-Subscribe: <mailto:linux-bcache+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b0ef2cd+7d0381+vger.kernel.org+colyli@fygo.io>
-X-Original-From: Coly Li <colyli@fygo.io>
-References: <20261103094627.1289665-1-vulab@iscas.ac.cn> <aw1tfczkIurBvyEr@studio.local> <20261130182515.5a196fe3@pumpkin> <aw5FNwRfcGa0PI1u@studio.local> <20261201082602.1fcb676d@pumpkin>
-In-Reply-To: <20261201082602.1fcb676d@pumpkin>
-Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when cache_alloc() fails
-Message-Id: <BF79A557-2A9A-4E17-B931-351F90B0A5BB@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received: from smtpclient.apple ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 16:16:12 +0000
+MIME-Version: 1.0
+X-CM-TRANSID:_____wD3F98A9w5rqzmUEQ--.2240S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrW5XFW8WryUAr13ZrW5KFg_yoW5WF1DpF
+	W2g34DAw18XF48C3Z3Ar4I9FyfA3y5ZFW7Jas8W34xZF4qvw1SvFyIv3W8ZF15ArZ3WF4a
+	vr40gw1DuF42yFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UyVbkUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQpe+GsO9wqvhwAA3x
 
-> 2026=E5=B9=B412=E6=9C=881=E6=97=A5 16:26=EF=BC=8CDavid Laight <david.laig=
-ht.linux@gmail.com> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> On Tue, 1 Dec 2026 12:23:48 +0800
-> "Coly Li" <colyli@fygo.io> wrote:
->=20
->> On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
->>> On Mon, 30 Nov 2026 23:08:20 +0800
->>> "Coly Li" <colyli@fygo.io> wrote:
->>>=20
->>>>> kfree(ca->prio_buckets);
->>>>> vfree(ca->buckets);   =20
->>>>=20
->>>> For the above 2 lines, also kfree() and vfree() checks NULL inside,
->>>> normally I would suggest to check the following checks,
->>>> if (ca->prio_buckets)
->>>> kfree(ca->prio_buckets);
->>>> if (ca->buckets)
->>>> vfree(ca->buckets);
->>>> Then the extra function jumps to kfree() and vfree() can be avoided. =
-=20
->>>=20
->>> I'd only do that if the common path has NULL pointers. =20
->>=20
->> This is not a common path, it is on failure handling or cache stop
->> code path. So it should be executed once for days or months, even for
->> frequent failures, it is once for several seconds. The code path is
->> definitely cold, and branch prediction contributes little here.
->>=20
->>> Otherwise you are optimising for something that doesn't happen and
->>> stand a moderate chance of a mispredicted branch (and likely() may not
->>> help) - that might actually cost 40 clocks. =20
->>=20
->> Yes, I see the cost of mispredict. But I doubt it may happen here.
->> This is a very cold code path, for this specific condition, considering
->> kfree() and vfree() will be prefetched while the if-check, so extra cost
->> of the extra if-check can be almostly ignorable (0~3 cpu cycles).
->>=20
->>> With luck (and a following wind) the test inside kfree() will be
->>> predicted for 'not NULL' - so you only get the penalty in a (usually)
->>> error path that passes NULL (you might get a mispredict on the next
->>> non-NULL call, but that is really part of the penalty for the NULL). =
-=20
->>=20
->> In such cold code path, if ca->prio_buckets is NULL, the cost of branch
->> mispredict is just short jmp and prefetch kfree().
->> if (ca->prio_buckets)
->> kfree(ca->prio_buckets);
->> Without the above if-check, directly call kfree() for a NULL pointer
->> ca->prio_buckets, will do a long jump into kfree() then a long jump back
->> with a false if-check for the NULL pointer inside kfree(). This is more
->> expensive IMHO. I guess x2 or x3 more.
->>=20
->> In common cases, your opinion works well. But this is very cold code pat=
-h,
->> the pipeline of speculated execution is quite short for branch predictio=
-n.
->> False condition in if-check doesn't have so much penalty as hot code pat=
-h
->> does.
->=20
-> Right, so code size wins and you don't have the extra conditional.
+In mca_alloc(), when a cached struct btree node is reused from
+c->btree_cache_freeable, c->btree_cache_freed, or cannibalized from
+c->btree_cache via mca_cannibalize(), b->hash is unlinked with
+hlist_del_init_rcu() (either earlier in mca_bucket_free() or at the
+out: label in mca_alloc()) and immediately re-inserted into
+c->bucket_hash[] with hlist_add_head_rcu(&b->hash, mca_hash(c, k))
+without waiting for an RCU grace period. In addition, bkey_copy(&b->key, k)
+overwrites b->key before b->hash is unlinked.
 
-Yeah, I agree this point.
-So I don=E2=80=99t strongly suggest to check the pointer before calling kfr=
-ee()/vfree().
+Meanwhile, bch_btree_node_get() looks up nodes via mca_find() under
+rcu_read_lock() without holding c->bucket_lock, traversing
+c->bucket_hash[] with hlist_for_each_entry_rcu() and comparing
+PTR_HASH(c, &b->key).
 
-Thanks of the suggestion.
+Reusing an hlist_node without a grace period overwrites b->hash.next
+while concurrent RCU readers may still be traversing the old hash bucket.
+This can cause mca_find() to jump into a different hash bucket (missing
+valid cached nodes) or loop indefinitely inside an RCU read-side critical
+section (RCU stall / soft lockup).
 
-Coly Li
+For reused btree nodes in mca_alloc(), unlink b->hash with
+hlist_del_init_rcu() and wait for an RCU grace period with
+synchronize_rcu() before overwriting b->key and inserting b->hash into
+the new bucket. Freshly allocated nodes from mca_bucket_alloc() were
+never hashed and skip the grace period.
+
+Found by manual code inspection. Verified in a 4-vCPU QEMU guest with
+CONFIG_BCACHE=y, CONFIG_PROVE_LOCKING=y, and CONFIG_DEBUG_ATOMIC_SLEEP=y
+under concurrent writeback I/O and drop_caches shrinker pressure without
+lockdep, RCU, or sleeping-in-atomic warnings.
+
+Fixes: cafe56359144 ("bcache: A block layer cache")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
+---
+ drivers/md/bcache/btree.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
+index 27a129d..7d4a11c 100644
+--- a/drivers/md/bcache/btree.c
++++ b/drivers/md/bcache/btree.c
+@@ -923,6 +923,7 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
+ 			       struct bkey *k, int level)
+ {
+ 	struct btree *b;
++	bool reused = true;
+ 
+ 	BUG_ON(current->bio_list);
+ 
+@@ -957,12 +958,17 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
+ 	BUG_ON(!down_write_trylock(&b->lock));
+ 	if (!b->keys.set->data)
+ 		goto err;
++	reused = false;
+ out:
+ 	BUG_ON(b->io_mutex.count != 1);
+ 
++	if (reused) {
++		hlist_del_init_rcu(&b->hash);
++		synchronize_rcu();
++	}
++
+ 	bkey_copy(&b->key, k);
+ 	list_move(&b->list, &c->btree_cache);
+-	hlist_del_init_rcu(&b->hash);
+ 	hlist_add_head_rcu(&b->hash, mca_hash(c, k));
+ 
+ 	lock_set_subclass(&b->lock.dep_map, level + 1, _THIS_IP_);
+
