@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118202;
-	b=BPLFfsOGpGngrc8MBO/IWhW/LTUz2ZZ8J3LeufyA1g7NoEAD2BLAio21QmR/bgqoU14F
-	 5NbIJtKzigyHUUC3Om3EGgG4ybrgjS8suUZsdxuxKlCYMPq0VHwCIte70dmzFOzXsCa6y
-	 vAykPwHGr7Lw4ve02ymLzUEgbnUiTlfjYOV1/pf1AupQa37EUXL45FQgjmXI0P6UHv7Gh
-	 2b7J6DwWpnPa/uoie+54GmK0iHy1cg8AFioF5wa0f+wxOVlw0mhd+rYqm3CnlhEEKL3sm
-	 ZgY3j//nDP14sWOE+6AxYlDshIdeGSgCHgCMORK8O7Qg1gBR882rHZw62scp2342rpw==
+	t=1796118203;
+	b=BiBCQXRSje8HozkCT3nsanPlCHbUr95vEeeo1YYNNydDAUCnArUNoSNaryYmt4rIqQ1v
+	 7CH+Onx4T2qP46XDEUTh3/nw9mHb+zqLmo3rXPT7meD2fUzoBPCHsab3GcLz6hCKPC5wP
+	 cxdK2nvNnoLN2JpcYq2D1OSLcMHlEcr0VR8zTYLFFs+Npi1x5zN1ySYfCAboIfn3aD3eE
+	 Nf3YGeyowlQlFdas4sqO8TpoQZFWbX/CDefIzzl4YLjzD8rmSJV68/L6X4K4UIZJyfN9z
+	 nzr6S6/KYCH9qCDDEOwCJlxPEaOeShvcDORRJq0CHWiE+NrLFD2fOLI2r9m5wMOzf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118203;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2OL8qo4FaP9nfItncclpYKKZ8IaoBx6sQtOxKFw77oQ=;
-	b=jSir5XH8HH7uW+vgp7w5NbZoDwJhFS+mcTk/4Hmg7n9tGMFbKVivqSmi1yTJpc7WmGqk
-	 5poeJFozZQIcAWIYEP+ucA+ZGDOHOujGQ8D6jt5CYcKxqfDP1Ey8+t2jMjWLlHjjNeOqG
-	 K4miY2Qz60zaWlOVtuh68E07KPoLxloy3vH+cTe2ehOkgfvQqQoIWHtG2EwIkRt+5ibi2
-	 nf5Yr+Y4Lnzg0df5IY30OAmISpmuUgAZiRofyDcfSvJE/lrUmGXfMKEXUKFbPvLDCWgBQ
-	 Tb417JjiM+yzqj0UyUFclGAtzvnntuJW6h8rl2YH72Ws4doKIEuVWvPvg94Wuc82xgA==
+	bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
+	b=QRGO6rJttjlyTcbvBjUBMiCAvqLHuse9EiUc0NOuZkuLI/xEljNpahsIHzUKfI0qVN2K
+	 +xQf7u616tDCTc3otDPtq1RobvUZVXyKqSDMM24IG8gmPT0AYr1/Omvg/+Ly1EtOVS1fv
+	 ixPlWiMOzT733SCxRbfWrEkXS1MTejk0RdBChCEFUxtf9s3wPA0CaxgOihN319oL2VYYn
+	 TXJe/uTtrmGlvgGZd9myciuryItHKiLYrdZ0RLxcQe4NF2lz+tGawByi/mhwAVl30JbMZ
+	 Tv8xrTaijwmWhJkmftkGvOXtXXfPon8UuUGqcKjtOTurzDe1LoIQwii/WUAXJz693MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FRjoT/mo";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6jdEmoK;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A262B606A329
-	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 09:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A262B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A39606A329
+	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 09:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A39606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRjoT/mo
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso11341081eec.0
-        for <linux-bcache@vger.kernel.org>; Tue, 01 Dec 2026 01:43:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6jdEmoK
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386bd881d39so5232529eec.1
+        for <linux-bcache@vger.kernel.org>; Tue, 01 Dec 2026 01:43:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118201; x=1796723001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796118202; x=1796723002; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2OL8qo4FaP9nfItncclpYKKZ8IaoBx6sQtOxKFw77oQ=;
-        b=FRjoT/molRDBGcGwVuGavScpgIQtHJbe7B3Hx+I4B4QEQArASg7a3sd/SC9fQPw1mJ
-         ApoJfHBIejUbisq+IINlwB4C/fO14NPw7HSdFl+p7d7rQpYXC2IwfVxE+uhLMQUVgzT2
-         9argd5fi4n3Z12O6A14/OguFEuJJaNNL5ymxXQrlyUuw4mom/R0DQliFp+SDkcleKiUJ
-         aGqKKTGFyMldfnJPN+UCXSW4QxZ1DpkuemRrUrTw1zMuMKAam8I9jb/+wLPAtyg7/Q91
-         FPaBllvkoseR/bXTrwyqf7a7YqDAg8tm/EJBRfL+3K0vL22C62hWCs3VNgaiFj0hZNUk
-         DmNQ==
+        bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
+        b=n6jdEmoKU3tE0EDmEEPjBovCitzqUMeXZVMhimKE8k5d3OO8wrRNHkaO7T1dceiAqL
+         6Dq6fiHQC/2ruM9/DPsjMjuH7Sj1lDRjGkH6PN9Ln7HI33TpwvhunoPaBz7rEtijbaPg
+         TWpN87oBu7Nxy/nM/x/TKF2JZTpApRvYR48C9RH8pCuiaMlDjw8kgsTgpFmRpF7oMrmM
+         o3Rc0fXRAWy7jsbrJCSCQfZmo1PPcYmOr4cJTWKkVhj79huqlB46vQhpvcP4ZHqDn3pC
+         5oOeExChfLWEs4JoT9ftmc3VGRo8umffrYtp+Gj0NHrh8P3bNs33AYPG53oE5DCWPWws
+         KhMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118201; x=1796723001;
+        d=1e100.net; s=20260707; t=1796118202; x=1796723002;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2OL8qo4FaP9nfItncclpYKKZ8IaoBx6sQtOxKFw77oQ=;
-        b=adMY+aJPw45SIHDB31Ct2nyGUmu9wgHKsxXhtA70svzjzV6Cm8Fka3iadgHvkiuKEu
-         CQ2D4HKjJuEIoLRQUKCriprQHgs7NpFTrxP7kUhj9xhWlaNpTqojhTHq+ZzWKRywtEBd
-         uQGs2lMQXF+4nxpS2aFqu7uy9DCLlYCUPwPYy9g1/6q3wIbOBe3wLmIQAq1wSOAsaOqV
-         RFbZw8l5x9Ye+rMeNwuWcNiZ97v3/s+p3OTrEKuNT79nBFklKYFPhPmB9ZojgPVIrgao
-         g6qEBH7P33nyiTxzuheTJgven3UCQOFy/WZ+7dVTHhvJsFbnB1gJrjgj7Dniycax7ASP
-         aSrg==
-X-Gm-Message-State: APuU4Z/nt14lvPztH31jW8MJoJalSkYJbNQpzJkSV+wknI7D7tGnrykD
-	oGKFo/KRNgpd7XOBlOFOI9T1ENtAbGpdMUawkubQl7ehSAgr2PStET5l
-X-Gm-Gg: AZFdTZdzLm/CRNWCHJD5xo8eVTSq+omjwqETu2BfvJ/mVpi3gFhozfBGICAkIWJZN3J
-	HeMkaGSxp48kw7ul0ArhKESuPw/jUun4QH2yr4ZVLEpfYlssN74B9l0TGlWnrEGjDIMNmz0Ygyq
-	70Y6R3aTXWPYVk5gfPc46ZmczJ3U5lb8xiwVYBEGgicOKWm8OSI1/RAaHANItqge9Qzwlmyogfa
-	brJf+FqR2hCkYDxr1bJn13oYhLuA36mg4KGiEZVG2Pcr2zoTrYmyxiS+TiAkryU2KUbqYlXnky5
-	vcuUKgih8pECfmeGs6rGzqa+NhLdCVAQTC3UJCSmaxelUM3mtwzUf9oZ65GFlpp8z7Ra9QL1eYQ
-	gSAKW9fStSuOrD7XSl8q1YhWgAuVaWnNKdv1vFrzlapCcPXErY3M7C8p8E77FifyVfbTfLtu4ax
-	2MLxIf8WScqPP07umwgkEQ/Yx5LedYJcMNhTXpRMkqP2RZIFU3QD4wOO765CKsIUJFgVQockaiN
-	4yhjDXhMxrMm8uIKUrV+IMhFyCDDOPkxcZFvzBhsOw7ehI2WR2FLI/eHMRpku9F7PSRSithlHNq
-	+kd2dBkPVydCJNcdskqL/PF/sP1qRFXtbbchFn38UibhMwbBljK4FrwtNoUbfblJHYYDH+0q9nN
-	VLXqwsKKdJLGPn164pLMneveru6N6
-X-Received: by 2002:a05:693c:41d0:10b0:386:b950:6ed with SMTP id 5a478bee46e88-386b9500827mr25107368eec.38.1796118200881;
-        Tue, 01 Dec 2026 01:43:20 -0800 (PST)
+        bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
+        b=ePW5pMbsrfGJKuZqcyEGz07EJg2HxEDLc5YX0YKSIg8T6P0fxF88VUMXy+G9tBWqqY
+         iolExiL15bUd8kPDWs2tk+t0nReKM9u4cnVKtCyGr8qSaxAWkJ6RY9F81lU/tl4Y+BQ7
+         +FgsVXzYeEX8WhLh4ghOtbMpnGStL2+5+Z5mkaMCLdb1zH2tId62ot5CXcYF3usoEa84
+         Aic+R21rDyZdJLLrJl2mYGvp8QmSF9L0oxCndsOC6eg5ugka9clp1pvPMi+QVbLuLXJ/
+         QrHF/pm7Knnok/S5/EqfYXmZ/oV/PGxPuCSKvb6h0KcX5ur97+XUYqveF49fDm1vZ7Jn
+         yPsg==
+X-Gm-Message-State: APuU4Z/tRO3jxm4l87mlUvdBYabtwQbym6PyAa9PkG+2rmi6V41aJPNz
+	wVTj2hwOt3G5RdU7pbXz5gKEKvXlQMGScw41py/1jPJzKRoM2cI9w9Yt
+X-Gm-Gg: AZFdTZcf7xkYtnBoBZxecevJzC3XQaY6qOuaddtpyPJBG7bW8hhgJXlhnZxFy3GaRzw
+	4mnIrHqYCMj5dM+AKt5n59Erj0EPm85SOsPhUGgLAojyYYGY4qyna5snC92fjg+/pOhtCLxdYlx
+	lvXUb57DStFBcGKM048iBoLw/O9m/j4BPwfPc9a6aBRN9aeSGlnd3C2dyI/JdTMS9s+Se0I4wS5
+	s8+rKG/mC69I4jXx2dY8U2EKp/xJznaBJbcc4BbfACfNG3HvlbsT8YOASSnYLLYokGs4/KLi1Qe
+	Oz8oB39Ej7drHwuz4u7p6vquyWi7rntvSjHHu7k/Mr21rzRCkRTOpN7pjbesDGuFamto4+C58Q2
+	DAl+IWYD7IIMEe5s0gjolh3ZjEjQNnPZiV67P1l0oDcAqceQjeU3dJx1LPcNtuHX8K6HapasqXw
+	T33nRPzdnQnXKB7oeJxDtHs4/D3B0FMq0idMUNSAO3Q1TgOmUeVljM8Tpy9MsqL4SE69tcAupN7
+	2slqBlbM3qF+cjvq2zayJaO5BhI4QO4dmCocNSIRJ2cIrOtXO89/VYEtE4BjKnrz9tbZ3X4elj4
+	utsoMor6McfpoP2I2xWelGk2pZ1ajjTRDnbRwWYTKQd8RuFTarhhW4z5Gpho81AsF71krImw3h8
+	gLr4G9PNHKkxhB6OdNgTdjmrigEf2
+X-Received: by 2002:a05:7301:4284:b0:382:1aea:c21d with SMTP id 5a478bee46e88-3857191bcf7mr36550239eec.41.1796118201829;
+        Tue, 01 Dec 2026 01:43:21 -0800 (PST)
 Received: from localhost.localdomain ([2601:646:4300:d042:f49c:45c4:c676:a80f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49142650eec.2.2026.12.01.01.43.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49142650eec.2.2026.12.01.01.43.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 01:43:20 -0800 (PST)
+        Tue, 01 Dec 2026 01:43:21 -0800 (PST)
 From: Ozgun Kultekin <ozgunkultekin@gmail.com>
 To: Coly Li <colyli@fygo.io>,
 	Kent Overstreet <kent.overstreet@linux.dev>
 Cc: linux-bcache@vger.kernel.org,
 	Ozgun Kultekin <ozgunkultekin@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] bcache: check the btree node size before reading it
-Date: Tue,  1 Dec 2026 01:43:15 -0800
-Message-ID: <f18691b28b1b51b8add180e6f80cd79ec710eb89.1796081695.git.ozgunkultekin@gmail.com>
+Subject: [PATCH v2 2/2] bcache: check the uuid bucket size before reading it
+Date: Tue,  1 Dec 2026 01:43:16 -0800
+Message-ID: <480f2f8de127b45f60c7baa1fcafce2f7656259a.1796081695.git.ozgunkultekin@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796081695.git.ozgunkultekin@gmail.com>
 References: <20261128033609.42213-1-ozgunkultekin@gmail.com> <cover.1796081695.git.ozgunkultekin@gmail.com>
@@ -101,56 +101,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bch_btree_node_read() sets the bio size to KEY_SIZE(&b->key) << 9 and
-maps it onto the node buffer, which holds PAGE_SECTORS <<
-b->keys.page_order sectors.  The bio itself has meta_bucket_pages()
-bvecs.  Nothing checks that the key fits in either of them.
+uuid_io() sets the bio size to KEY_SIZE(k) << 9 and maps it onto
+c->uuids, which is meta_bucket_pages() pages.  The bio has the same
+number of bvecs.
 
-page_order comes from btree_order(), which is ilog2() of the key size in
-pages and so rounds down.  A key whose size is not a power of two pages
-is up to twice the size of the buffer.  __bch_btree_ptr_invalid() only
-limits KEY_SIZE() to the bucket size for pointers with a device index
-below MAX_CACHES_PER_SET, while the read always goes to c->cache.  So a
-bad size in the btree root key in the journal, or in a pointer in a
-parent node, makes the read run past the node buffer, and
-bch_bio_map() can run past the bvecs of the bbio.  This happens before
-the node checksum is checked.
+On read, the key is jset->uuid_bucket from the journal, and uuid_read()
+only checks it with __bch_btree_ptr_invalid().  That limits KEY_SIZE()
+to the bucket size, which can be larger than a meta bucket, and only
+for pointers with a device index below MAX_CACHES_PER_SET.  A larger
+key makes the read run past c->uuids, and bch_bio_map() past the bvecs
+of the bbio.
 
-Fail the read with a cache set error if the key is larger than the node
-buffer or the bio.  Nodes that bcache writes are c->btree_pages pages,
-which always fits both, so they are not affected.
+Reject a uuid pointer larger than a meta bucket in uuid_read().  The
+uuid key that __uuid_write() writes is exactly meta_bucket_pages() *
+PAGE_SECTORS sectors, so it is not affected.
 
 Fixes: cafe56359144 ("bcache: A block layer cache")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
 ---
- drivers/md/bcache/btree.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/md/bcache/super.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 27a129d47d0a..86bf08b3e6de 100644
---- a/drivers/md/bcache/btree.c
-+++ b/drivers/md/bcache/btree.c
-@@ -248,6 +248,19 @@ static void bch_btree_node_read(struct btree *b)
+diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
+index 97d9adb0bf96..166e4f8fa7b8 100644
+--- a/drivers/md/bcache/super.c
++++ b/drivers/md/bcache/super.c
+@@ -458,7 +458,9 @@ static char *uuid_read(struct cache_set *c, struct jset *j, struct closure *cl)
+ {
+ 	struct bkey *k = &j->uuid_bucket;
  
- 	trace_bcache_btree_read(b);
+-	if (__bch_btree_ptr_invalid(c, k))
++	/* c->uuids and the bio hold one meta bucket */
++	if (__bch_btree_ptr_invalid(c, k) ||
++	    KEY_SIZE(k) > meta_bucket_pages(&c->cache->sb) * PAGE_SECTORS)
+ 		return "bad uuid pointer";
  
-+	/*
-+	 * KEY_SIZE() comes from disk.  Don't read more than the node buffer
-+	 * or the bio can hold.
-+	 */
-+	if (KEY_SIZE(&b->key) > PAGE_SECTORS << b->keys.page_order ||
-+	    KEY_SIZE(&b->key) > meta_bucket_pages(&b->c->cache->sb) * PAGE_SECTORS) {
-+		set_btree_node_io_error(b);
-+		bch_cache_set_error(b->c, "btree node too big at bucket %zu: %llu sectors",
-+				    PTR_BUCKET_NR(b->c, &b->key, 0),
-+				    KEY_SIZE(&b->key));
-+		return;
-+	}
-+
- 	closure_init_stack(&cl);
- 
- 	bio = bch_bbio_alloc(b->c);
+ 	bkey_copy(&c->uuid_bucket, k);
 -- 
 2.39.5
 
