@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113566;
-	b=urr57E4Cj2t1iOYF71VIyRKgbyoyoevcFgYrswDUqZ5x0qukx3xpBYM/LaQ3PmPtPdTj
-	 qbm9ynSvQ9pj+Y+EQ/5d6b/cYsNEP9iN/Lavw2/0yuWyhNISd2X35bVzWAK7d9mssGZRO
-	 ov+CuqAyRtcEV+Xcohbwlax606jhRm5bpfW2Vd3rYWuWz7kHTvkBHKQL/T7PJYZm5QQmh
-	 5QLeNSmJPbPJ9fT4o4Sesc4q0LPfEU3/44vpWlUW7vmYuvVn3EiIzmIigWFJs31w1uQFG
-	 GkHveVY7ppFNOL5OQkHaLlmkvp074MeMR+rZixl/wcZj8BZi/f+yGI1LmFSIePmyhAw==
+	t=1796116582;
+	b=ZNRLdSlunEpD3V/TAk+Jqcb6xddDTJ14KF7xA3qvBZD4esrYJ/WEJlea2H/gUJOMCoWX
+	 orGF34xSvil2OxZfG1ozALhDno01PiFl5FODje48pADm3z+k8+nF3GRZ8I+IaoDA7DFAf
+	 t68m/vvRMOxRViGYtOyJLNkrx2gePDcyRsTnrgBKkPJsOcPApTCIsHGUU0zY687JQ/avk
+	 9P3twDlRX2cyCD9dNLC8/sUeQxkMwJvjci7dyj/dJzgmM5lkJbClNHrCKD+9JY7E7y+I6
+	 WtifBp7nlazezR7k0PYNcmQ0Kc7wcyl0QX4T96kRdTdEi/fuhv97VikeOv5RZpOZbNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
-	b=XzIuf0KpYfwO7+kqrR7sowHUWqk5rvA/0D+28dM/97j6wQzpsd28f4SW5HjdWPZ6dEuU
-	 nIUHG01TvVzn82YBk1sVFFZiD5334JAv9HwrmgZJDUlrnziAniJWWUmABFwWD8G8/9tNS
-	 0ekt0ftzhLrDjx8Ewip/VSWR8qihxft2ZDcEBSXiYYkz8l6MGeNKh2VjUX6IVFVadREM8
-	 StPW0FYLidqc8MUi9NxaNNLyzPwa6flaDPUOnPE/5z+Ocmjn6JowsfCFjliRYbQBvuV+2
-	 vDUP1ca+BLpCMFhPEICE4co/9cAzm6FOrg02PCA+Sl1iLH6Ue6ZTAw0tVW7Nh3MDe7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116582;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=D0dpUx6vDT/OelfUY4jm3A/MzYDbXPGa7qA+5Juk+HA=;
+	b=HP0c2c5ETyk6CAxsDeGbNG3qWbR4DLUE0Nza33EDMEPsZUzoKUK5Dc4Drp8dYWDiagPF
+	 vX42iWkEnd2yL84hhLm0Z80RBk+Or2pOeXB0dCCplVzgd7LxgJQKeeMXyMy/gVknsMrrD
+	 a2aEMJfoFQnofz0Sl2x5fuK472sTtnBNbigu/WjhG/2mW4Cl0gsd07wT9VLs7A/Zs8rei
+	 yeLwPVkRBWIKXQB6ASxDCAHZ/87pEB0vdmwUFDVPJHgytmAg6/UMZPD/59rUHmycm7tnc
+	 i85NpDYnZlAvmwbVxXM8YMFyoZnGJLcFWmZ7jRWU9ARx43+RXG+8VhWIEjsY3UlvvOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et998ekY;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=easystack.cn;
+	spf=pass smtp.mailfrom=easystack.cn;
+	dkim=pass header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=SuAZY1xt;
+	arc=none smtp.remote-ip=103.209.128.134
+Received: from mail-m128134.netease.com (mail-m128134.netease.com [103.209.128.134])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A314606A33C
-	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 08:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A314606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CF1606A329;
+	Tue,  1 Dec 2026 09:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CF1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=easystack.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=easystack.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et998ekY
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a9be758734so7243868f8f.1
-        for <linux-bcache@vger.kernel.org>; Tue, 01 Dec 2026 00:26:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796113564; x=1796718364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
-        b=Et998ekYGdmDILY0fkmVeQV/ZtCRNniMcOoE3x4DAR6waDgZBs8fcUIsZaq+a3jLw+
-         hTiA0tyyEGkDXNnAGsTxJ+9RS1izsjLh7adVO0LQgUDr4qmobN8T9s+ixBgrWKCTzYK+
-         zI/cBr51TCCIq9IxBPsvOms8Qf3HKLuN8WDXe0UPD0MSzzp46u6f1RO3kYm59+Beg5i2
-         fBK/e/m7ynUQtiWYr7IMlE92tp9QVwqI8IwUm10+HvGprnN72trH/IFEbL1fe/gk5cXz
-         x4FWsrLf9JbivnYPqQKceLmEGveEUZ5OTrdUuBzadL59h074Mcnm/ILDFH2VsBjy113p
-         i0QQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113564; x=1796718364;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
-        b=P+MXMEJt806dUS5i7JU7mTzqvpGUjTAlujRnhfNftrhA2w7LIbMFFb9EyBHJZ8aiZ4
-         Opt7rhJNo8gB1BKs42L24BjnLV9TGCsKtWuQ+C4xR0paHUkRcXHDP55cfTyZ1BK5lMLO
-         TiLNg4l9yq6Wcly6lHjA/WW5H+krQfxl74yBcbVQjA4LtIWttiserkOjwNPwjWaXPM/0
-         9vJI8ztxObP2Hne3fseC01xtPqHiQ/z4a9y5BPqcQGFa3XfJVhsF5n9VGpH8LsQ9lgzQ
-         qf/WeVAgJsmxZcI9Wbns+dox7yatOOudZJPJorwPu6D7entSxc+zJPIcImVfuqMsp+/n
-         SQAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHj1Dm8uwCNOGiVIJnnSAr+1PmAOGO6J/wKEMnmsTF7pa3yTrmYZ9UuFY+ZzYSUBjsG4ufHcnDUu/Cy4Lw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vzPU7makhFhQb5r2qJcPcrLm+7Q1Pv5KDjVmftzlTSpwgbTcW
-	UAL2twUc4EHQWhZHK7T2Ddh1ELneQ8Nv1djoPLsS/SV8f3nqFNxirr+i
-X-Gm-Gg: AZFdTZeLRkIgt1x+lEHyq6LFzblAOE5aCNLyJSN489wvjtZlEN09OnZVrMGkoOx5QU2
-	tGPQvRvPz4HvaYYYEO8OvwxCB379yZGDkQZEXrFXmegztS96b2fVJaUShtHeZGKAVn4ebmgOVwa
-	jhqpzodJVb81Ziq/bF6dKh3hPMwPh8BHp3dQdtEI7833dymwr7jXfsZIOW32ThA/ISHlW4YzgV6
-	sfHq5qWb/d1DwJ/Xy6AimCr/OJpC4zS096CSQv4FiEHj8122y+w/DOxd6YW+GIyjlBp2t/rUBbJ
-	wShxB4ncT2IY9tzXbqswCRoQl+rDStdDDUsDoLPHxUb48QgMXCnGGiOMJp9BJw4IpzldEo0sD9m
-	0LFZin8K8fe8s3zh4WyPbkx4EYvVG9A0/Xo/sVQzFigkg5cKAv/r3EJjrqjLQp5p7JGOqhSMQkb
-	VaKLrMxP/QfTzLabTj+3Zxxzer1Gg29eTKnZqp+zDglMuOhYUGS9GeKxz9rXkpLjXR/dysrc/Yi
-	6pVkM+zu4f7tAwPp8SGQCDd2oiGC5FoUKDbrp9DRFhpal7POKlF23t0xUecm36u8GGZXMU9fPlf
-	IIbfPJN+77BNqp5cJRQQeziuf/xGVTo8TZ4OCK7uCFcwP/6z6fkGnfceOuAf3FbKLJDWQpcl7l8
-	qK6uP03cO7ac=
-X-Received: by 2002:a05:6000:299c:10b0:4ab:7c3:105 with SMTP id ffacd0b85a97d-4abb00d6ed6mr49666942f8f.22.1796113564216;
-        Tue, 01 Dec 2026 00:26:04 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm66220514f8f.26.2026.12.01.00.26.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:26:03 -0800 (PST)
-Date: Tue, 1 Dec 2026 08:26:02 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Coly Li" <colyli@fygo.io>
-Cc: "Wentao Liang" <vulab@iscas.ac.cn>, "Kent Overstreet"
- <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when
- cache_alloc() fails
-Message-ID: <20261201082602.1fcb676d@pumpkin>
-In-Reply-To: <aw5FNwRfcGa0PI1u@studio.local>
-References: <20261103094627.1289665-1-vulab@iscas.ac.cn>
-	<aw1tfczkIurBvyEr@studio.local>
-	<20261130182515.5a196fe3@pumpkin>
-	<aw5FNwRfcGa0PI1u@studio.local>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=SuAZY1xt
+Received: from chenfan-ThinkPad-P1-Gen-4i.. (unknown [218.94.118.90])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 265414dfe;
+	Tue, 1 Dec 2026 17:16:09 +0800 (GMT+08:00)
+From: Chen Fan <fan.chen@easystack.cn>
+To: colyli@fygo.io
+Cc: linux-bcache@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chen Fan <fan.chen@easystack.cn>
+Subject: [PATCH v2 1/1] bcache: fix use-after-free when waiting for dirty-init threads
+Date: Tue,  1 Dec 2026 17:16:02 +0800
+Message-ID: <20261201091602.3003132-1-fan.chen@easystack.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -104,66 +54,169 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa230e3dd920229kunmea96aaba26084f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFJQjdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGRlLVhlNQkxIH0JNQ0JJTlYVFA
+	kWGhdVGRETFhoSFyQUDg9ZV1kYEgtZQVlJSkNVQk9VSkpDVUJLWVdZFhoPEhUdFFlBWU9LSFVKS0
+	lPT09IVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=SuAZY1xtwH47OsJv2jey+TrgvKMsP/4XwbPZxOBKBStp5CQudvWUFfa3w7BR7JorDE86Hy4CXK30woEL/vgGlxWc99Zn5xqMvs7wKfEa7FfgXUYN5YOXKsCGNpqzKSUzlkiWizjFJ2bzWvQsr/CpZCOgppjHUD9q5EAZNam8Qr8=; s=default; c=relaxed/relaxed; d=easystack.cn; v=1;
+	bh=D0dpUx6vDT/OelfUY4jm3A/MzYDbXPGa7qA+5Juk+HA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, 1 Dec 2026 12:23:48 +0800
-"Coly Li" <colyli@fygo.io> wrote:
+We use multiple threads to count dirty sectors in parallel (read-only).
+bch_sectors_dirty_init() waits for the last dirty-init thread to set
+state.started to 0.
 
-> On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
-> > On Mon, 30 Nov 2026 23:08:20 +0800
-> > "Coly Li" <colyli@fygo.io> wrote:
-> >   
-> > > >  	kfree(ca->prio_buckets);
-> > > >  	vfree(ca->buckets);    
-> > > 
-> > > For the above 2 lines, also kfree() and vfree() checks NULL inside,
-> > > normally I would suggest to check the following checks,
-> > > 	if (ca->prio_buckets)
-> > > 		kfree(ca->prio_buckets);
-> > > 	if (ca->buckets)
-> > > 		vfree(ca->buckets);
-> > > Then the extra function jumps to kfree() and vfree() can be avoided.  
-> > 
-> > I'd only do that if the common path has NULL pointers.  
-> 
-> This is not a common path, it is on failure handling or cache stop
-> code path. So it should be executed once for days or months, even for
-> frequent failures, it is once for several seconds. The code path is
-> definitely cold, and branch prediction contributes little here.
-> 
-> > Otherwise you are optimising for something that doesn't happen and
-> > stand a moderate chance of a mispredicted branch (and likely() may not
-> > help) - that might actually cost 40 clocks.  
-> 
-> Yes, I see the cost of mispredict. But I doubt it may happen here.
-> This is a very cold code path, for this specific condition, considering
-> kfree() and vfree() will be prefetched while the if-check, so extra cost
-> of the extra if-check can be almostly ignorable (0~3 cpu cycles).
-> 
-> > With luck (and a following wind) the test inside kfree() will be
-> > predicted for 'not NULL' - so you only get the penalty in a (usually)
-> > error path that passes NULL (you might get a mispredict on the next
-> > non-NULL call, but that is really part of the penalty for the NULL).  
-> 
-> In such cold code path, if ca->prio_buckets is NULL, the cost of branch
-> mispredict is just short jmp and prefetch kfree().
-> 	if (ca->prio_buckets)
-> 		kfree(ca->prio_buckets);
-> Without the above if-check, directly call kfree() for a NULL pointer
-> ca->prio_buckets, will do a long jump into kfree() then a long jump back
-> with a false if-check for the NULL pointer inside kfree(). This is more
-> expensive IMHO. I guess x2 or x3 more.
-> 
-> In common cases, your opinion works well. But this is very cold code path,
-> the pipeline of speculated execution is quite short for branch prediction.
-> False condition in if-check doesn't have so much penalty as hot code path
-> does.
+However, after the last thread sets state.started to 0 but before it calls
+wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+return from wait_event() directly, and free local variable state.
+The subsequent wake_up(&state->wait) then accesses freed memory, because
+bch_sectors_dirty_init() has already exited.
 
-Right, so code size wins and you don't have the extra conditional.
+Fix this by using a completion to wait for all dirty-init threads, so that
+no dirty-init thread can still access state after the wait completes.
 
-David
+This issue was triggered in our environment with the following stack:
+------------[ cut here ]------------
+[30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+[30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+[30433.718972] Call trace:
+[30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+[30433.729401]  __wake_up_common_lock+0xbc/0x118
+[30433.735050]  __wake_up+0x20/0x38
+[30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+[30433.746169]  kthread+0xf0/0x108
+[30433.750583]  ret_from_fork+0x10/0x20
+[30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+      ---[ end trace ]---
 
-> 
-> Coly Li
+Signed-off-by: Chen Fan <fan.chen@easystack.cn>
+---
+ drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
+ drivers/md/bcache/writeback.h | 10 +--------
+ 2 files changed, 15 insertions(+), 33 deletions(-)
+
+diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+index 4b237074f453..450685115670 100644
+--- a/drivers/md/bcache/writeback.c
++++ b/drivers/md/bcache/writeback.c
+@@ -12,6 +12,7 @@
+ #include "debug.h"
+ #include "writeback.h"
+ 
++#include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/kthread.h>
+ #include <linux/sched/clock.h>
+@@ -904,8 +905,7 @@ static int bch_root_node_dirty_init(struct cache_set *c,
+ 
+ static int bch_dirty_init_thread(void *arg)
+ {
+-	struct dirty_init_thrd_info *info = arg;
+-	struct bch_dirty_init_state *state = info->state;
++	struct bch_dirty_init_state *state = arg;
+ 	struct cache_set *c = state->c;
+ 	struct btree_iter_stack iter;
+ 	struct bkey *k, *p;
+@@ -953,12 +953,7 @@ static int bch_dirty_init_thread(void *arg)
+ 	}
+ 
+ out:
+-	/* In order to wake up state->wait in time */
+-	smp_mb__before_atomic();
+-	if (atomic_dec_and_test(&state->started))
+-		wake_up(&state->wait);
+-
+-	return 0;
++	kthread_complete_and_exit(&state->done, 0);
+ }
+ 
+ static int bch_btre_dirty_init_thread_nr(void)
+@@ -975,8 +970,9 @@ static int bch_btre_dirty_init_thread_nr(void)
+ 
+ void bch_sectors_dirty_init(struct bcache_device *d)
+ {
+-	int i;
++	int i, launched = 0;
+ 	struct btree *b = NULL;
++	struct task_struct *thread;
+ 	struct bkey *k = NULL;
+ 	struct btree_iter_stack iter;
+ 	struct sectors_dirty_init op;
+@@ -1014,9 +1010,8 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+ 	state.total_threads = bch_btre_dirty_init_thread_nr();
+ 	state.key_idx = 0;
+ 	spin_lock_init(&state.idx_lock);
+-	atomic_set(&state.started, 0);
+ 	atomic_set(&state.enough, 0);
+-	init_waitqueue_head(&state.wait);
++	init_completion(&state.done);
+ 
+ 	for (i = 0; i < state.total_threads; i++) {
+ 		/* Fetch latest state.enough earlier */
+@@ -1024,23 +1019,18 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+ 		if (atomic_read(&state.enough))
+ 			break;
+ 
+-		atomic_inc(&state.started);
+-		state.infos[i].state = &state;
+-		state.infos[i].thread =
+-			kthread_run(bch_dirty_init_thread, &state.infos[i],
+-				    "bch_dirtcnt[%d]", i);
+-		if (IS_ERR(state.infos[i].thread)) {
++		thread = kthread_run(bch_dirty_init_thread, &state,
++				     "bch_dirtcnt[%d]", i);
++		if (IS_ERR(thread)) {
+ 			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
+-			atomic_dec(&state.started);
+-			for (--i; i >= 0; i--)
+-				kthread_stop(state.infos[i].thread);
+-			goto out;
++			break;
+ 		}
++		launched++;
+ 	}
+ 
+-out:
+-	/* Must wait for all threads to stop. */
+-	wait_event(state.wait, atomic_read(&state.started) == 0);
++	/* Wait for all threads to finish accessing state. */
++	for (i = 0; i < launched; i++)
++		wait_for_completion(&state.done);
+ 	rw_unlock(0, b);
+ }
+ 
+diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+index 31df716951f6..1ebd7e26ed25 100644
+--- a/drivers/md/bcache/writeback.h
++++ b/drivers/md/bcache/writeback.h
+@@ -28,22 +28,14 @@
+  */
+ #define WRITEBACK_SHARE_SHIFT   14
+ 
+-struct bch_dirty_init_state;
+-struct dirty_init_thrd_info {
+-	struct bch_dirty_init_state	*state;
+-	struct task_struct		*thread;
+-};
+-
+ struct bch_dirty_init_state {
+ 	struct cache_set		*c;
+ 	struct bcache_device		*d;
+ 	int				total_threads;
+ 	int				key_idx;
+ 	spinlock_t			idx_lock;
+-	atomic_t			started;
+ 	atomic_t			enough;
+-	wait_queue_head_t		wait;
+-	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
++	struct completion		done;
+ };
+ 
+ static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+-- 
+2.43.0
 
