@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118203;
-	b=BiBCQXRSje8HozkCT3nsanPlCHbUr95vEeeo1YYNNydDAUCnArUNoSNaryYmt4rIqQ1v
-	 7CH+Onx4T2qP46XDEUTh3/nw9mHb+zqLmo3rXPT7meD2fUzoBPCHsab3GcLz6hCKPC5wP
-	 cxdK2nvNnoLN2JpcYq2D1OSLcMHlEcr0VR8zTYLFFs+Npi1x5zN1ySYfCAboIfn3aD3eE
-	 Nf3YGeyowlQlFdas4sqO8TpoQZFWbX/CDefIzzl4YLjzD8rmSJV68/L6X4K4UIZJyfN9z
-	 nzr6S6/KYCH9qCDDEOwCJlxPEaOeShvcDORRJq0CHWiE+NrLFD2fOLI2r9m5wMOzf5Q==
+	t=1796119294;
+	b=nBr9GxLRfk68dCKHVbAxzca4pAjpbnWEMkuHqhA9vME3Wd2W9GJk3gnWaX2R5tDYitVZ
+	 K6KgwvbsGeamGsvtrHCEnewVDtx3Xj5kIk3mfRCSpAFDFN7ymM4a8OczpjK7cDiGdh1YF
+	 /EeZ6Jb7EwLiIEbhMr9rWh1n1JcCmZJiMSogAhzUib17Cv4OI7dyKD4RVab96/Cl4svc2
+	 SYOSfQY/TSV4FFn0smitJ6bv5MXCV+R59JVYZvPnPi9QkmSwu4STBEfTX1ovvzRzW88Dm
+	 WR15BwZFdZxQQdpx5o1hTWC9CW3UF39Y2IIQaz3q6FxXvKsI8qwIAOTGJj6dQXEcpYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
-	b=QRGO6rJttjlyTcbvBjUBMiCAvqLHuse9EiUc0NOuZkuLI/xEljNpahsIHzUKfI0qVN2K
-	 +xQf7u616tDCTc3otDPtq1RobvUZVXyKqSDMM24IG8gmPT0AYr1/Omvg/+Ly1EtOVS1fv
-	 ixPlWiMOzT733SCxRbfWrEkXS1MTejk0RdBChCEFUxtf9s3wPA0CaxgOihN319oL2VYYn
-	 TXJe/uTtrmGlvgGZd9myciuryItHKiLYrdZ0RLxcQe4NF2lz+tGawByi/mhwAVl30JbMZ
-	 Tv8xrTaijwmWhJkmftkGvOXtXXfPon8UuUGqcKjtOTurzDe1LoIQwii/WUAXJz693MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119294;
+	h=DMARC-Filter:DKIM-Signature:Cc:Date:X-Mailer:References:
+	 Content-Transfer-Encoding:In-Reply-To:Subject:Mime-Version:
+	 X-Lms-Return-Path:From:Content-Type:Received:To:Message-Id:
+	 X-Original-From;
+	bh=OGN49AimjI63mV5dJwFyD3HLpmXZIwD2hFy1x4DQwd0=;
+	b=khG+m5eVB3AqAvjoqVjlBXjxrDDPDOLNaCCa+I/+xMuLqyG1HCK/uChqeD4Sb7wE7hy8
+	 P3m7jNe430EDfss7igxYGSSAIXHr5Uhk9rJYKb533rr0eT5jPop4xvJ4dBI9+s5jBwymy
+	 KItgN94irSjy9Gs1+XkI6diJAx3OtXCKCFVumsFwQkMjuE4SjDc00LUMTBzY3vGPZOyMm
+	 LE3fAniEhR8ttYBhsYDO4ZaAS49Kgn0wRTJWNXVFe+85xG9jr6KMmb3YFFFWniIX4Kxja
+	 2OJPKg3tLh8xRI+X/0WXV9ZBrr9G9aNz/ULZnDJK98cEBeNYBLWstH1lNGuJGTsMGyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6jdEmoK;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=id2wmA4Z;
+	arc=none smtp.remote-ip=209.127.231.47
+Received: from va-2-47.ptr.blmpb.com (va-2-47.ptr.blmpb.com [209.127.231.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A39606A329
-	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 09:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A39606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4799E606A31A
+	for <linux-bcache@vger.kernel.org>; Tue,  1 Dec 2026 10:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4799E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6jdEmoK
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386bd881d39so5232529eec.1
-        for <linux-bcache@vger.kernel.org>; Tue, 01 Dec 2026 01:43:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118202; x=1796723002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
-        b=n6jdEmoKU3tE0EDmEEPjBovCitzqUMeXZVMhimKE8k5d3OO8wrRNHkaO7T1dceiAqL
-         6Dq6fiHQC/2ruM9/DPsjMjuH7Sj1lDRjGkH6PN9Ln7HI33TpwvhunoPaBz7rEtijbaPg
-         TWpN87oBu7Nxy/nM/x/TKF2JZTpApRvYR48C9RH8pCuiaMlDjw8kgsTgpFmRpF7oMrmM
-         o3Rc0fXRAWy7jsbrJCSCQfZmo1PPcYmOr4cJTWKkVhj79huqlB46vQhpvcP4ZHqDn3pC
-         5oOeExChfLWEs4JoT9ftmc3VGRo8umffrYtp+Gj0NHrh8P3bNs33AYPG53oE5DCWPWws
-         KhMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118202; x=1796723002;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BdVFfxe4Xq3EzAxLuIwVAzXUo/f/omufxD8gOmVxixM=;
-        b=ePW5pMbsrfGJKuZqcyEGz07EJg2HxEDLc5YX0YKSIg8T6P0fxF88VUMXy+G9tBWqqY
-         iolExiL15bUd8kPDWs2tk+t0nReKM9u4cnVKtCyGr8qSaxAWkJ6RY9F81lU/tl4Y+BQ7
-         +FgsVXzYeEX8WhLh4ghOtbMpnGStL2+5+Z5mkaMCLdb1zH2tId62ot5CXcYF3usoEa84
-         Aic+R21rDyZdJLLrJl2mYGvp8QmSF9L0oxCndsOC6eg5ugka9clp1pvPMi+QVbLuLXJ/
-         QrHF/pm7Knnok/S5/EqfYXmZ/oV/PGxPuCSKvb6h0KcX5ur97+XUYqveF49fDm1vZ7Jn
-         yPsg==
-X-Gm-Message-State: APuU4Z/tRO3jxm4l87mlUvdBYabtwQbym6PyAa9PkG+2rmi6V41aJPNz
-	wVTj2hwOt3G5RdU7pbXz5gKEKvXlQMGScw41py/1jPJzKRoM2cI9w9Yt
-X-Gm-Gg: AZFdTZcf7xkYtnBoBZxecevJzC3XQaY6qOuaddtpyPJBG7bW8hhgJXlhnZxFy3GaRzw
-	4mnIrHqYCMj5dM+AKt5n59Erj0EPm85SOsPhUGgLAojyYYGY4qyna5snC92fjg+/pOhtCLxdYlx
-	lvXUb57DStFBcGKM048iBoLw/O9m/j4BPwfPc9a6aBRN9aeSGlnd3C2dyI/JdTMS9s+Se0I4wS5
-	s8+rKG/mC69I4jXx2dY8U2EKp/xJznaBJbcc4BbfACfNG3HvlbsT8YOASSnYLLYokGs4/KLi1Qe
-	Oz8oB39Ej7drHwuz4u7p6vquyWi7rntvSjHHu7k/Mr21rzRCkRTOpN7pjbesDGuFamto4+C58Q2
-	DAl+IWYD7IIMEe5s0gjolh3ZjEjQNnPZiV67P1l0oDcAqceQjeU3dJx1LPcNtuHX8K6HapasqXw
-	T33nRPzdnQnXKB7oeJxDtHs4/D3B0FMq0idMUNSAO3Q1TgOmUeVljM8Tpy9MsqL4SE69tcAupN7
-	2slqBlbM3qF+cjvq2zayJaO5BhI4QO4dmCocNSIRJ2cIrOtXO89/VYEtE4BjKnrz9tbZ3X4elj4
-	utsoMor6McfpoP2I2xWelGk2pZ1ajjTRDnbRwWYTKQd8RuFTarhhW4z5Gpho81AsF71krImw3h8
-	gLr4G9PNHKkxhB6OdNgTdjmrigEf2
-X-Received: by 2002:a05:7301:4284:b0:382:1aea:c21d with SMTP id 5a478bee46e88-3857191bcf7mr36550239eec.41.1796118201829;
-        Tue, 01 Dec 2026 01:43:21 -0800 (PST)
-Received: from localhost.localdomain ([2601:646:4300:d042:f49c:45c4:c676:a80f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49142650eec.2.2026.12.01.01.43.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 01:43:21 -0800 (PST)
-From: Ozgun Kultekin <ozgunkultekin@gmail.com>
-To: Coly Li <colyli@fygo.io>,
-	Kent Overstreet <kent.overstreet@linux.dev>
-Cc: linux-bcache@vger.kernel.org,
-	Ozgun Kultekin <ozgunkultekin@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] bcache: check the uuid bucket size before reading it
-Date: Tue,  1 Dec 2026 01:43:16 -0800
-Message-ID: <480f2f8de127b45f60c7baa1fcafce2f7656259a.1796081695.git.ozgunkultekin@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796081695.git.ozgunkultekin@gmail.com>
-References: <20261128033609.42213-1-ozgunkultekin@gmail.com> <cover.1796081695.git.ozgunkultekin@gmail.com>
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=id2wmA4Z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796119287;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=OGN49AimjI63mV5dJwFyD3HLpmXZIwD2hFy1x4DQwd0=;
+ b=id2wmA4ZLaTk5sdCxqPhcmRgTMz3L2+ninB4f4SJxgaASCbrfu85DseSqUxTFOu8wNYQ8t
+ zzmU860GxuHmU7EDpQNaToiMSJUloSymd2VxYW6PDZUNflmGfcHjS632wu4m2wzvYqhSky
+ qyhgU7MqLzOzAlikM+NWjCkMH4RH99sQalR+hLgJwXJvbyZaTSfliJWKY9rpEveVKmcNv9
+ 0JsxgnU0N7QBzw+7ZrOlu0fYIY4siBXy7j2XYxoR9u4VJh+fIxrVZPfVxCwIUgU1Imf1ky
+ tRriN2WLcBNc7LiEuGD/eVdf5lSYtjPTvlj23aLKiE6hITlXDKiKFhYZkvmV0A==
+Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Date: Tue, 1 Dec 2026 18:00:28 +0800
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+References: <20261105131954.1195428-1-fan.chen@easystack.cn> <A7BF631D-A5E8-47D0-B265-73C220200424@fygo.io> <3126316d-0f5b-406f-acc1-3f28f2fbf49d@easystack.cn>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <3126316d-0f5b-406f-acc1-3f28f2fbf49d@easystack.cn>
+Subject: Re: [PATCH 1/1] bcache: fix use-after-free when waiting for dirty-init threads
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -98,46 +60,112 @@ List-Subscribe: <mailto:linux-bcache+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0e9aca+1640ef+vger.kernel.org+colyli@fygo.io>
+From: "Coly Li" <colyli@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+Received: from smtpclient.apple ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 10:00:41 +0000
+To: "chenfan" <fan.chen@easystack.cn>
+Message-Id: <A8A08E76-D26C-4916-8BF4-373F07F3754F@fygo.io>
+X-Original-From: Coly Li <colyli@fygo.io>
 
-uuid_io() sets the bio size to KEY_SIZE(k) << 9 and maps it onto
-c->uuids, which is meta_bucket_pages() pages.  The bio has the same
-number of bvecs.
+> 2026=E5=B9=B412=E6=9C=881=E6=97=A5 17:22=EF=BC=8Cchenfan <fan.chen@easyst=
+ack.cn> =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> Hi Coly,
+>=20
+> please see inline.
+>=20
+> =E5=9C=A8 2026/11/26 19:35, Coly Li =E5=86=99=E9=81=93:
+>> Hi Chen Fan,
+>>=20
+>> Nice catch!
+>>=20
+>>> 2026=E5=B9=B411=E6=9C=885=E6=97=A5 21:19=EF=BC=8CChen Fan <fan.chen@eas=
+ystack.cn> =E5=86=99=E9=81=93=EF=BC=9A
+>>>=20
+>>> We use multiple threads to count dirty sectors in parallel (read-only).
+>>> bch_sectors_dirty_init() waits for the last dirty-init thread to set
+>>> state.started to 0.
+>>>=20
+>>> However, after the last thread sets state.started to 0 but before it ca=
+lls
+>>> wake_up(&state->wait), bch_sectors_dirty_init() may observe started =3D=
+=3D 0,
+>>> return from wait_event() directly, and free local variable state.
+>>> The subsequent wake_up(&state->wait) then accesses freed memory, becaus=
+e
+>>> bch_sectors_dirty_init() has already exited.
+>>>=20
+>>> Fix this by using a completion to wait for all dirty-init threads, so t=
+hat
+>>> no dirty-init thread can still access state after the wait completes.
+>>>=20
+>>> This issue was triggered in our environment with the following stack:
+>>> ------------[ cut here ]------------
+>>> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+>>> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Ta=
+inted: G  6.6.0-98.0.0.90.aarch64 #1
+>>> [30433.718972] Call trace:
+>>> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+>>> [30433.729401]  __wake_up_common_lock+0xbc/0x118
+>>> [30433.735050]  __wake_up+0x20/0x38
+>>> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+>>> [30433.746169]  kthread+0xf0/0x108
+>>> [30433.750583]  ret_from_fork+0x10/0x20
+>>> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+>>>      ---[ end trace ]---
+>>>=20
+>>> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
+>>> ---
+>>> drivers/md/bcache/writeback.c | 31 ++++++++++++-------------------
+>>> drivers/md/bcache/writeback.h |  4 +---
+>>> 2 files changed, 13 insertions(+), 22 deletions(-)
+>>>=20
+>>> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writebac=
+k.c
+>>> index 4b237074f453..e74457a8c952 100644
+>>> --- a/drivers/md/bcache/writeback.c
+>>> +++ b/drivers/md/bcache/writeback.c
+>> [snipped]
+>>=20
+>>> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writebac=
+k.h
+>>> index 31df716951f6..e6c74be20fc6 100644
+>>> --- a/drivers/md/bcache/writeback.h
+>>> +++ b/drivers/md/bcache/writeback.h
+>>> @@ -31,7 +31,6 @@
+>>> struct bch_dirty_init_state;
+>>> struct dirty_init_thrd_info {
+>>> struct bch_dirty_init_state *state;
+>>> - struct task_struct *thread;
+>>> };
+>>>=20
+>> After this change, struct dirty_init_thrd_info has only one member state=
+,
+>> I feel you can totally remove struct dirty_init_thrd_info, and move stat=
+e
+>> directly into struct bch_dirty_init_stat.
+>>=20
+>>=20
+>>> struct bch_dirty_init_state {
+>>> @@ -40,9 +39,8 @@ struct bch_dirty_init_state {
+>>> int total_threads;
+>>> int key_idx;
+>>> spinlock_t idx_lock;
+>>> - atomic_t started;
+>>> atomic_t enough;
+>>> - wait_queue_head_t wait;
+>>> + struct completion done;
+>>> struct dirty_init_thrd_info infos[BCH_DIRTY_INIT_THRD_MAX];
+>> You may think of changing the above line into
+>> struct bch_dirty_init_state state[BCH_DIRTY_INIT_THRD_MAX];
+>=20
+> I notice that in bch_dirty_init_thread, where the wrapper only care `stat=
+e`, so I think we can remove it too.
 
-On read, the key is jset->uuid_bucket from the journal, and uuid_read()
-only checks it with __bch_btree_ptr_invalid().  That limits KEY_SIZE()
-to the bucket size, which can be larger than a meta bucket, and only
-for pointers with a device index below MAX_CACHES_PER_SET.  A larger
-key makes the read run past c->uuids, and bch_bio_map() past the bvecs
-of the bbio.
+Can you describe the idea with more explicit details?
 
-Reject a uuid pointer larger than a meta bucket in uuid_read().  The
-uuid key that __uuid_write() writes is exactly meta_bucket_pages() *
-PAGE_SECTORS sectors, so it is not affected.
+Thanks.
 
-Fixes: cafe56359144 ("bcache: A block layer cache")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
----
- drivers/md/bcache/super.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 97d9adb0bf96..166e4f8fa7b8 100644
---- a/drivers/md/bcache/super.c
-+++ b/drivers/md/bcache/super.c
-@@ -458,7 +458,9 @@ static char *uuid_read(struct cache_set *c, struct jset *j, struct closure *cl)
- {
- 	struct bkey *k = &j->uuid_bucket;
- 
--	if (__bch_btree_ptr_invalid(c, k))
-+	/* c->uuids and the bio hold one meta bucket */
-+	if (__bch_btree_ptr_invalid(c, k) ||
-+	    KEY_SIZE(k) > meta_bucket_pages(&c->cache->sb) * PAGE_SECTORS)
- 		return "bad uuid pointer";
- 
- 	bkey_copy(&c->uuid_bucket, k);
--- 
-2.39.5
-
+Coly Li
