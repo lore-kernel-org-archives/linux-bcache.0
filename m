@@ -1,52 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142887;
-	b=Se+3p1hXV5CnBbIheAQrmqJQNxaaLVpGUxVJ5+bc/EPkqlVCQ7d+C4YUKtHc/Y79td6A
-	 u7NiQVskxWKCMzoq6HGGIdi4/4R8PnrVv5TsbhU/TUs3HY0LpO1bLl1XpfVoeuSrrFHe2
-	 JbRPAtpEYALxMCbuGjkAfDbtDWnK0J21KDJeEUlH7wycaZytX3cdDx2kSwO59xFddrsNk
-	 9C8gN2ghEGE7sjCOku1e6iu7yCsqCCqavaJO7Q3NAbQG5gs11g/E7laF3GSj6m7kWRDi8
-	 L43EtCtPFsm3qPNWB29eLcs2AhlL6CwlN2u43ltQp9fG4FJjlk9dSN6+HsxS0OS/A2w==
+	t=1796181427;
+	b=1ObJYovbht3M4FuitWM6Dejpqs5OOWrteP5U6rKTnExin/hYysXc4zfcUYY7mdRK8ftM
+	 rbOOQPxiReydJS+oRT2qiL5l47mIuHTObEEqagjG9pjnPouSNuUfGmEd0vOsbgfXsTXvA
+	 WLXUZbLSlVGcigNrEQcMaetAvqUqnYU7QKo8WPO23sO2aKjNDCnR8UYtr67gAZDE1rrvK
+	 Z5N5d7hxaF5YK52wiuABIKnmqj/N+Woq98L5327qHkTmZuPUAGsmOYP6IDENtW1uP699o
+	 /5Ps8fyJscAu35BrhJ0uHWNFvDzcRjpgov5/wjJVxEd5hkEmnr5l9x9U0xWAOlkyO3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142887;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
-	b=XHW8bf2JJkeA51HKydpwhLI2jrGx/XwNdZaYgwrNenYzqvom/uQNxAL3F42TYgwSdHrP
-	 wQ2EQ4K58UVOltskN2UWyxHhjNXmSUQdmLiZvkmXPoEHio7lIavrYS17L3NZpKPE/bKLy
-	 EhueG+B1rnajdD7e7Z6xjOzQaJuIq+Mbu54T/q7u858oaNkinzgdtHrn9VRTH8gLD7DhC
-	 OkGI+b2EodNBQmZVOaYQIZ7nx+FJUxcjSpmElXcYJ4KtEjppGkeV6zw1bFFf4cxS3FWLh
-	 1SZkWMeE6vu8tUnmAKiaOIPRv15PtreaqRbH3mdz9FMRMl9g5htI0ACqGonX2Pa9D6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jzYwFbPrnR8KOUlWgHtgyTi9Gta+NTnRUgRwp8l7T/Q=;
+	b=DmYfRc5FPWfmWvIZTaCbhgMMzyxWoVupeGKyIE20ikh1S5j5bgEe8pAPw2jcFZT+7vEC
+	 Ot/6KnYb3FtoaNzQfiklKg16IaOR2qZ2q4wXMt5x6s6c3srL1U4Tst9mTSjoOw5Xy8lLx
+	 L10rL+lBaldCLSnO4OmsTkb+HQ+cd82se4/Mht9XUHGlI8ARn+hWWHrs+Q2mcFd3Ce3tD
+	 kBGmJl51ezF7/boQn0FAXhQSQdx1KcE9lRurJxxqBIdnthgOolr67JyTqXjVweJaNyuf8
+	 CHnsHtmkNpuK2E0WB9QPIhezMVTHZE4UFjjdHiMSyfV9lNzwfCAR38yKlqe1q3gZhMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="cGz9qjB/";
-	arc=none smtp.remote-ip=220.197.31.8
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lr00tv9S;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0488606A31A;
-	Tue,  1 Dec 2026 16:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0488606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E728A606A331
+	for <linux-bcache@vger.kernel.org>; Wed,  2 Dec 2026 03:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E728A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=cGz9qjB/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
-	b=cGz9qjB/GdoZY2B5hJGiLarr+jQz2mQk5juzVPD199sSyMP90gZBlAboHZMJaC
-	QsjShVbcRGh+QeB+wolXfEhTzakIrdGfv3iA6m/vogs8xbtd/HHsD0apVWjBPmLh
-	WTL84tlHiH4ac18dvSmEWdhmA9P9wpGevCq5LL285q4kc=
-From: Bilal Hashim <AeeSec@126.com>
-To: Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>
-Cc: linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] bcache: wait for RCU grace period before rehashing btree node
-Date: Wed, 02 Dec 2026 00:34:05 +0800
-Message-ID: <179614284577.19856.1541329382006666124@126.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lr00tv9S
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1246294f8f.1
+        for <linux-bcache@vger.kernel.org>; Tue, 01 Dec 2026 19:17:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796181425; x=1796786225; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jzYwFbPrnR8KOUlWgHtgyTi9Gta+NTnRUgRwp8l7T/Q=;
+        b=lr00tv9S/ktm2h3lab/tioHJA1mfvFZwFB7ti4steYVRYLLjfv4wTcWdD605w4QK3w
+         1Et7qvTisXVhzMbGN9Um8Ggp1dYI8KadSOmnCaXcep5raoTfd0vWpikYtcaG2upn7OjU
+         ZRQFL7vIk00SZ293fjKZaHD8lcwZNh37XsCmgadOWGP1aFt6DyMOjV9TB79It8DgUu+9
+         MEH4bXlhhWiXvgv6dbqn6JHP5rbBuHYQaCz+PJruh58PCa6p1g+rnDNRngPYoNG9IWTy
+         1gIfpnNhXAnYSQlVGofmENcO61iqQp6xR6T3fij0XO1K2QynSLAr2sXwq/JV8c8M0mPm
+         Ci1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181425; x=1796786225;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jzYwFbPrnR8KOUlWgHtgyTi9Gta+NTnRUgRwp8l7T/Q=;
+        b=C361l4GvQDO/wLkVp6pqtTEbFkEzLaWFrUEMiqOHcG0Ei8xOozGKiSS0scxepum5PL
+         AuPX4dbqtlgDQ0+YxTPygfFqWJmQR0ZbkF6GxkY05MUy2MQBtCJUHWy06R/h9/Q6A4+d
+         D6fKcoJq7y8RNStH2M9Y5GKBNx04BobMLc+208z/MvnZssgluw4NxWcFnuCApeLPBoXV
+         MG5+HO9j2Bt36bc+K4MorABuXyHJg6X6mg2ryy8r+LevQjkJDzS8YiqOCiT69a82T4Cz
+         fRplUpWLdYcKSOQA1q3B6JCwJRWjBLb3XywW/JnGLbSj1+78e6dJC8AyTc66HiSA6i7v
+         CknA==
+X-Forwarded-Encrypted: i=1; AL+hErFF/V9omlkp0HUF1NJWy7/Z6AyqtCZkOCoQqrh+K7P9c3g+ukw5KQ53zpW/9D6XveW2zNewzaIABgVbPKI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DbszSQIiHoFnv+SSMIWyI9/qsm67CVGzf4QeflSG/HWYam1LR
+	E9T0LmxrNKzI7tw3mQL1/vYXyZcp1A/UcRf15Y27xfUSqGDHHwoCiMO4
+X-Gm-Gg: AZFdTZeG58okDJB0Q44rXcvXWsZWkEfUUUlq3pNJ4PGk466n5DqMjMf0J9BiUiwiosX
+	eBzMOF2r0L8YJo0ovETmoTu5T/r2KuMbPRVixz3+y3SshdiHWJKPukAVXHZjm1GcBgmGyWBmivj
+	xTJ//ykycUDRl/i9qo1W3u80mO3L/tD6QEWHhjnJLeHUavrtGtOHAUj4BodncCJu7tDwDonHPUQ
+	Z3xTw80IRdAFy92Okt6mbeSdn6Y0sUtaneyWmAc1V3oCVqr94oyhXrJ/1RXRxfuTfOVJbgQpNRg
+	KVhWzoKzOIlNtrMPf6uaKfh4Ey+3RIOugacQmL6D87iR7DWm8yehOIRSsoiFMu3daH7RDklEQIk
+	WqdkyCakyjOGPjW+tzBQIrcpzp7DmzCs05PZpxcO22wBoxr9Tkf2Gt5WB68aScRdH1KllQBvLJ8
+	NSodjfqLoW2y2UPMe0MmqkIF8RRXvwxoLpuA3qQ2v3DEYLLCoMyHrQtQ4Ph27cBFOI5mojdjXv9
+	nENLlV+VcaL9CWvzENq85drwA6AOu3CozTfkBFvK7Ye/lPa3cQMZcHHyAFqAbHz1XZbNyP5QHvo
+	1RnAgEpYE4T8g03WbevOCs1VSa5Yri2gc4DZU00=
+X-Received: by 2002:a5d:64c8:0:b0:493:c0a:507d with SMTP id ffacd0b85a97d-4abaab633c7mr82368934f8f.1.1796181425372;
+        Tue, 01 Dec 2026 19:17:05 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:17:04 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Matthew Sakai <msakai@redhat.com>,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	linux-bcache@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-raid@vger.kernel.org
+Subject: [RFC PATCH v2 04/13] md: Remove compile-time PAGE_SIZE use in md, dm and bcache
+Date: Wed,  2 Dec 2026 03:16:25 +0000
+Message-ID: <20261202031647.1690622-5-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -56,80 +110,300 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3F98A9w5rqzmUEQ--.2240S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrW5XFW8WryUAr13ZrW5KFg_yoW5WF1DpF
-	W2g34DAw18XF48C3Z3Ar4I9FyfA3y5ZFW7Jas8W34xZF4qvw1SvFyIv3W8ZF15ArZ3WF4a
-	vr40gw1DuF42yFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UyVbkUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQpe+GsO9wqvhwAA3x
+Content-Transfer-Encoding: 8bit
 
-In mca_alloc(), when a cached struct btree node is reused from
-c->btree_cache_freeable, c->btree_cache_freed, or cannibalized from
-c->btree_cache via mca_cannibalize(), b->hash is unlinked with
-hlist_del_init_rcu() (either earlier in mca_bucket_free() or at the
-out: label in mca_alloc()) and immediately re-inserted into
-c->bucket_hash[] with hlist_add_head_rcu(&b->hash, mca_hash(c, k))
-without waiting for an RCU grace period. In addition, bkey_copy(&b->key, k)
-overwrites b->key before b->hash is unlinked.
+From: Eric Curtin <eric.curtin@docker.com>
 
-Meanwhile, bch_btree_node_get() looks up nodes via mca_find() under
-rcu_read_lock() without holding c->bucket_lock, traversing
-c->bucket_hash[] with hlist_for_each_entry_rcu() and comparing
-PTR_HASH(c, &b->key).
+With arm64 boot-time page size selection PAGE_SIZE and PAGE_SHIFT are
+not compile-time constants, so they cannot size arrays, appear in #if
+or initialise static const data.
 
-Reusing an hlist_node without a grace period overwrites b->hash.next
-while concurrent RCU readers may still be traversing the old hash bucket.
-This can cause mca_find() to jump into a different hash bucket (missing
-valid cached nodes) or loop indefinitely inside an RCU read-side critical
-section (RCU stall / soft lockup).
+- raid1/raid10: add RESYNC_PAGES_MAX, based on PAGE_SIZE_MIN, and use it
+  for struct resync_pages and the page_len array in process_checks().
+- raid5: introduce RAID5_VAR_STRIPE_SIZE, defined unless both
+  PAGE_SIZE_MIN and PAGE_SIZE_MAX equal DEFAULT_STRIPE_SIZE, and use it
+  in place of "PAGE_SIZE != DEFAULT_STRIPE_SIZE" in the #if checks.
+- bcache: make the dump_iterator buffer a flexible array and allocate a
+  full PAGE_SIZE for it.
+- dm-switch: the argument limits depend on KMALLOC_MAX_SIZE, so the
+  dm_arg array in switch_ctr() can no longer be static const.
+- dm-writecache: compute BITMAP_GRANULARITY with max_t() instead of #if.
+- dm-vdo: make MAX_BLOCKS_PER_VIO a macro rather than an enum member and
+  check VDO_BLOCK_SIZE against PAGE_SIZE_MIN.
 
-For reused btree nodes in mca_alloc(), unlink b->hash with
-hlist_del_init_rcu() and wait for an RCU grace period with
-synchronize_rcu() before overwriting b->key and inserting b->hash into
-the new bucket. Freshly allocated nodes from mca_bucket_alloc() were
-never hashed and skip the grace period.
+No functional change for compile-time page sizes.
 
-Found by manual code inspection. Verified in a 4-vCPU QEMU guest with
-CONFIG_BCACHE=y, CONFIG_PROVE_LOCKING=y, and CONFIG_DEBUG_ATOMIC_SLEEP=y
-under concurrent writeback I/O and drop_caches shrinker pressure without
-lockdep, RCU, or sleeping-in-atomic warnings.
-
-Fixes: cafe56359144 ("bcache: A block layer cache")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/md/bcache/btree.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/md/bcache/debug.c    |  4 ++--
+ drivers/md/dm-switch.c       |  2 +-
+ drivers/md/dm-vdo/data-vio.c |  2 +-
+ drivers/md/dm-vdo/vio.h      |  4 +---
+ drivers/md/dm-writecache.c   |  6 +-----
+ drivers/md/raid1-10.c        |  3 ++-
+ drivers/md/raid1.c           |  2 +-
+ drivers/md/raid5.c           | 18 +++++++++---------
+ drivers/md/raid5.h           | 13 ++++++++-----
+ 9 files changed, 26 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 27a129d..7d4a11c 100644
---- a/drivers/md/bcache/btree.c
-+++ b/drivers/md/bcache/btree.c
-@@ -923,6 +923,7 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
- 			       struct bkey *k, int level)
+diff --git a/drivers/md/bcache/debug.c b/drivers/md/bcache/debug.c
+index 2691a5da3368..4c8668a701e5 100644
+--- a/drivers/md/bcache/debug.c
++++ b/drivers/md/bcache/debug.c
+@@ -157,10 +157,10 @@ void bch_data_verify(struct cached_dev *dc, struct bio *bio)
+ /* XXX: cache set refcounting */
+ 
+ struct dump_iterator {
+-	char			buf[PAGE_SIZE];
+ 	size_t			bytes;
+ 	struct cache_set	*c;
+ 	struct keybuf		keys;
++	char			buf[];
+ };
+ 
+ static bool dump_pred(struct keybuf *buf, struct bkey *k)
+@@ -208,7 +208,7 @@ static int bch_dump_open(struct inode *inode, struct file *file)
+ 	struct cache_set *c = inode->i_private;
+ 	struct dump_iterator *i;
+ 
+-	i = kzalloc_obj(struct dump_iterator);
++	i = kzalloc_flex(*i, buf, PAGE_SIZE);
+ 	if (!i)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/md/dm-switch.c b/drivers/md/dm-switch.c
+index e5b507b4fa7b..9eed3f3a4db2 100644
+--- a/drivers/md/dm-switch.c
++++ b/drivers/md/dm-switch.c
+@@ -252,7 +252,7 @@ static void switch_dtr(struct dm_target *ti)
+  */
+ static int switch_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  {
- 	struct btree *b;
-+	bool reused = true;
+-	static const struct dm_arg _args[] = {
++	const struct dm_arg _args[] = {
+ 		{1, (KMALLOC_MAX_SIZE - sizeof(struct switch_ctx)) / sizeof(struct switch_path), "Invalid number of paths"},
+ 		{1, UINT_MAX, "Invalid region size"},
+ 		{0, 0, "Invalid number of optional args"},
+diff --git a/drivers/md/dm-vdo/data-vio.c b/drivers/md/dm-vdo/data-vio.c
+index 370d4239ba31..fe0329354cfb 100644
+--- a/drivers/md/dm-vdo/data-vio.c
++++ b/drivers/md/dm-vdo/data-vio.c
+@@ -785,7 +785,7 @@ static int initialize_data_vio(struct data_vio *data_vio, struct vdo *vdo)
+ 	struct bio *bio;
+ 	int result;
  
- 	BUG_ON(current->bio_list);
+-	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE);
++	BUILD_BUG_ON(VDO_BLOCK_SIZE > PAGE_SIZE_MIN);
+ 	result = vdo_allocate_memory(VDO_BLOCK_SIZE, 0, "data_vio data",
+ 				     &data_vio->vio.data);
+ 	if (result != VDO_SUCCESS)
+diff --git a/drivers/md/dm-vdo/vio.h b/drivers/md/dm-vdo/vio.h
+index 7a8a6819aec4..2beedaba89e5 100644
+--- a/drivers/md/dm-vdo/vio.h
++++ b/drivers/md/dm-vdo/vio.h
+@@ -17,9 +17,7 @@
+ #include "types.h"
+ #include "vdo.h"
  
-@@ -957,12 +958,17 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
- 	BUG_ON(!down_write_trylock(&b->lock));
- 	if (!b->keys.set->data)
- 		goto err;
-+	reused = false;
- out:
- 	BUG_ON(b->io_mutex.count != 1);
+-enum {
+-	MAX_BLOCKS_PER_VIO = (BIO_MAX_VECS << PAGE_SHIFT) / VDO_BLOCK_SIZE,
+-};
++#define MAX_BLOCKS_PER_VIO ((BIO_MAX_VECS << PAGE_SHIFT) / VDO_BLOCK_SIZE)
  
-+	if (reused) {
-+		hlist_del_init_rcu(&b->hash);
-+		synchronize_rcu();
-+	}
-+
- 	bkey_copy(&b->key, k);
- 	list_move(&b->list, &c->btree_cache);
--	hlist_del_init_rcu(&b->hash);
- 	hlist_add_head_rcu(&b->hash, mca_hash(c, k));
+ struct pooled_vio {
+ 	/* The underlying vio */
+diff --git a/drivers/md/dm-writecache.c b/drivers/md/dm-writecache.c
+index 6f977fb8c939..40643f982b94 100644
+--- a/drivers/md/dm-writecache.c
++++ b/drivers/md/dm-writecache.c
+@@ -31,11 +31,7 @@
+ #define MAX_AGE_UNSPECIFIED		-1UL
+ #define PAUSE_WRITEBACK			(HZ * 3)
  
- 	lock_set_subclass(&b->lock.dep_map, level + 1, _THIS_IP_);
-
+-#define BITMAP_GRANULARITY	65536
+-#if BITMAP_GRANULARITY < PAGE_SIZE
+-#undef BITMAP_GRANULARITY
+-#define BITMAP_GRANULARITY	PAGE_SIZE
+-#endif
++#define BITMAP_GRANULARITY	max_t(int, 65536, PAGE_SIZE)
+ 
+ #if IS_ENABLED(CONFIG_ARCH_HAS_PMEM_API) && IS_ENABLED(CONFIG_FS_DAX)
+ #define DM_WRITECACHE_HAS_PMEM
+diff --git a/drivers/md/raid1-10.c b/drivers/md/raid1-10.c
+index 341a9785e3f2..919de6611ee3 100644
+--- a/drivers/md/raid1-10.c
++++ b/drivers/md/raid1-10.c
+@@ -2,6 +2,7 @@
+ /* Maximum size of each resync request */
+ #define RESYNC_BLOCK_SIZE (64*1024)
+ #define RESYNC_PAGES ((RESYNC_BLOCK_SIZE + PAGE_SIZE-1) / PAGE_SIZE)
++#define RESYNC_PAGES_MAX ((RESYNC_BLOCK_SIZE + PAGE_SIZE_MIN-1) / PAGE_SIZE_MIN)
+ 
+ /* when we get a read error on a read-only array, we redirect to another
+  * device without failing the first device, or trying to over-write to
+@@ -21,7 +22,7 @@
+ /* for managing resync I/O pages */
+ struct resync_pages {
+ 	void		*raid_bio;
+-	struct page	*pages[RESYNC_PAGES];
++	struct page	*pages[RESYNC_PAGES_MAX];
+ };
+ 
+ struct raid1_plug_cb {
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index 894efb50c6d5..9cd66dbee221 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -2252,7 +2252,7 @@ static void process_checks(struct r1bio *r1_bio)
+ 		struct page **ppages = get_resync_pages(pbio)->pages;
+ 		struct page **spages = get_resync_pages(sbio)->pages;
+ 		struct bio_vec *bi;
+-		int page_len[RESYNC_PAGES] = { 0 };
++		int page_len[RESYNC_PAGES_MAX] = { 0 };
+ 		struct bvec_iter_all iter_all;
+ 
+ 		if (sbio->bi_end_io != end_sync_read)
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index d52adf81065a..0bbdd786b196 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -463,7 +463,7 @@ static struct stripe_head *get_free_stripe(struct r5conf *conf, int hash)
+ 	return sh;
+ }
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ static void free_stripe_pages(struct stripe_head *sh)
+ {
+ 	int i;
+@@ -527,7 +527,7 @@ static void shrink_buffers(struct stripe_head *sh)
+ 	int i;
+ 	int num = sh->raid_conf->pool_size;
+ 
+-#if PAGE_SIZE == DEFAULT_STRIPE_SIZE
++#ifndef RAID5_VAR_STRIPE_SIZE
+ 	for (i = 0; i < num ; i++) {
+ 		struct page *p;
+ 
+@@ -550,7 +550,7 @@ static int grow_buffers(struct stripe_head *sh, gfp_t gfp)
+ 	int i;
+ 	int num = sh->raid_conf->pool_size;
+ 
+-#if PAGE_SIZE == DEFAULT_STRIPE_SIZE
++#ifndef RAID5_VAR_STRIPE_SIZE
+ 	for (i = 0; i < num; i++) {
+ 		struct page *page;
+ 
+@@ -2353,7 +2353,7 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+ 
+ static void free_stripe(struct kmem_cache *sc, struct stripe_head *sh)
+ {
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 	kfree(sh->pages);
+ #endif
+ 	if (sh->ppl_page)
+@@ -2385,7 +2385,7 @@ static struct stripe_head *alloc_stripe(struct kmem_cache *sc, gfp_t gfp,
+ 				return NULL;
+ 			}
+ 		}
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 		if (init_stripe_shared_pages(sh, conf, disks)) {
+ 			free_stripe(sc, sh);
+ 			return NULL;
+@@ -2596,7 +2596,7 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 		osh = get_free_stripe(conf, hash);
+ 		unlock_device_hash_lock(conf, hash);
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 	for (i = 0; i < osh->nr_pages; i++) {
+ 		nsh->pages[i] = osh->pages[i];
+ 		osh->pages[i] = NULL;
+@@ -2655,7 +2655,7 @@ static int resize_stripes(struct r5conf *conf, int newsize)
+ 		nsh = list_entry(newstripes.next, struct stripe_head, lru);
+ 		list_del_init(&nsh->lru);
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 		for (i = 0; i < nsh->nr_pages; i++) {
+ 			if (nsh->pages[i])
+ 				continue;
+@@ -7173,7 +7173,7 @@ raid5_show_stripe_size(struct mddev  *mddev, char *page)
+ 	return ret;
+ }
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ static ssize_t
+ raid5_store_stripe_size(struct mddev  *mddev, const char *page, size_t len)
+ {
+@@ -7711,7 +7711,7 @@ static struct r5conf *setup_conf(struct mddev *mddev)
+ 		goto abort;
+ 
+ 	conf->mddev = mddev;
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 	conf->stripe_size = DEFAULT_STRIPE_SIZE;
+ 	conf->stripe_shift = ilog2(DEFAULT_STRIPE_SIZE) - 9;
+ 	conf->stripe_sectors = DEFAULT_STRIPE_SIZE >> 9;
+diff --git a/drivers/md/raid5.h b/drivers/md/raid5.h
+index 94b3e2c947ba..0f87b58a9a61 100644
+--- a/drivers/md/raid5.h
++++ b/drivers/md/raid5.h
+@@ -197,6 +197,9 @@ enum reconstruct_states {
+ };
+ 
+ #define DEFAULT_STRIPE_SIZE	4096
++#if PAGE_SIZE_MIN != DEFAULT_STRIPE_SIZE || PAGE_SIZE_MAX != DEFAULT_STRIPE_SIZE
++#define RAID5_VAR_STRIPE_SIZE
++#endif
+ struct stripe_head {
+ 	struct hlist_node	hash;
+ 	struct list_head	lru;	      /* inactive_list or handle_list */
+@@ -249,7 +252,7 @@ struct stripe_head {
+ 		enum sum_check_flags zero_sum_result;
+ 	} ops;
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 	/* These pages will be used by bios in dev[i] */
+ 	struct page	**pages;
+ 	int	nr_pages;	/* page array size */
+@@ -480,7 +483,7 @@ struct disk_info {
+ 
+ #define NR_STRIPES		256
+ 
+-#if PAGE_SIZE == DEFAULT_STRIPE_SIZE
++#ifndef RAID5_VAR_STRIPE_SIZE
+ #define STRIPE_SIZE		PAGE_SIZE
+ #define STRIPE_SHIFT		(PAGE_SHIFT - 9)
+ #define STRIPE_SECTORS		(STRIPE_SIZE>>9)
+@@ -578,7 +581,7 @@ struct r5conf {
+ 	int			raid_disks;
+ 	int			max_nr_stripes;
+ 	int			min_nr_stripes;
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ 	unsigned long	stripe_size;
+ 	unsigned int	stripe_shift;
+ 	unsigned long	stripe_sectors;
+@@ -696,7 +699,7 @@ struct r5conf {
+ 	int			ctx_size;
+ };
+ 
+-#if PAGE_SIZE == DEFAULT_STRIPE_SIZE
++#ifndef RAID5_VAR_STRIPE_SIZE
+ #define RAID5_STRIPE_SIZE(conf)	STRIPE_SIZE
+ #define RAID5_STRIPE_SHIFT(conf)	STRIPE_SHIFT
+ #define RAID5_STRIPE_SECTORS(conf)	STRIPE_SECTORS
+@@ -784,7 +787,7 @@ static inline int algorithm_is_DDF(int layout)
+ 	return layout >= 8 && layout <= 10;
+ }
+ 
+-#if PAGE_SIZE != DEFAULT_STRIPE_SIZE
++#ifdef RAID5_VAR_STRIPE_SIZE
+ /*
+  * Return offset of the corresponding page for r5dev.
+  */
