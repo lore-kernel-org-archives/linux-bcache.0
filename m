@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345089;
-	b=AHtqTCHmSGgrqa5XyHLdSj1F++0F6FFOH38ToegScI8dS9NY+iMDE0/usBxPY6bFL+Dl
-	 vE4BpcIyj1NLpQRqyVzG6OhsgzBl81gAWg+yeaDDf/ux8bFDpPBRFZd5tWY7V6wcBAkgy
-	 HjytUAF2FIA1z5ghhx98RHlG00eE4eF1Rc1FAVCYgwjtGyQUyk4qUb2T3q7Mvw4LaTJuF
-	 okZy+C29vfvUe454V3wuEt5CG7R8lVjgdNCEt2wLyjBZYgF3D1QMuIoeFwyZW9hzxGLB0
-	 3Oktdqs/9c1rn9TiiM/SKhcMIzdUyt0UXpNQCbgew6zPoiKbAHBKhTKcHWRBW5wNRYA==
+	t=1796351395;
+	b=ef1UPt0VsDDub+6ZwsPvLGE0CQ2eFdTDGIILm6qsK7VnsUT26nekXtSWM/TgMOvbCfTz
+	 kVeeHGGhlP5q2gw4W7mlPpntZm5tX6wGsKbfy5BfMKluER9WEp1/ce6X3hiTfg87nZKrD
+	 NijBbTUm0xOePXVwDclS2Nz03fcpVUo46PDc8yhHoZnr8zzSIDTfHI8IsMthxnzTEyM7x
+	 JA1OuXWEknqL/MvSFOsQI4LlXlcmF9lTnPIUZEL8pWoRAUKw3aW5fOTxaoIvGVc6EYc5G
+	 eyrl3m+LqMbhZBDwZI7plkZJlUOqzV0fNr9NmJwFkOXgT59uthKXRmaVi5gLJCpvddA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345089;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:Date:X-CM-SenderInfo;
-	bh=YxemN5h8+Djt/+LeZmtv3ja+kQ2oGIxbj2kWEd2ssC4=;
-	b=wHTXHlD9MXIIkq9mo0nYdboLywRqXnyPu7cbBpHmH1ghZLgLjtyK2gDyOFdNNOelUZcS
-	 SNsBA5vU4Vx7Z/qUYY7XfdIrfWQI49vm/TPtVkn/GkTvXM+gKyQxPg00/wD3FAoYWZAto
-	 5EL6Arf9wqepaZHIvab3O68MhLN/TU/lxAXILZodxv/ZSJmPejxnvSV3Nw82Gue4NArfp
-	 FQjDUNCSK8eo1NeVxZgyCRqktNztQUTp/SzD/BkBiKudgZvtmt/4THLYfhWzSSHFEYqTx
-	 HzT09oAXadNHtDxg5MQe331Worp8Ocd0bxGd5acyhNB3TIQjAad8kdF84+4y9AfqoGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351395;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+cLktvH4NE7ji3KBo4+1im1UKXGlPcPRKdOxEL42OPg=;
+	b=oEcS8V3KAa2QNLvhD7zfHRdIO5jLDUBL4UE0cbk58i4rNEa5q1yj3N/ToTpusmPvbcKP
+	 OhlMfY/44VTA6pP5NuVkL1AddRqjV0liL3BYOmexD1fPkcxFzreNEcS2iok6HAcnJoRsR
+	 UuWaupVitFia6eLwfv3GOWrLGXuu2CB5KX2EW+jxMIpqG/ykNYlI6t7UIkVLSx2/VsdpZ
+	 46DBgdbZOssHcYgC8DzywJscYLs1inFINrsGMxm1jtip9mVejHCBJDRlZ98bWE07u/DhY
+	 X4boQSiraBzleQ/X3USk+tFspOb62yFi3V17wztJN7U4OaCAQ3WfEgUuzlRXpk0Iugw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=N5gbErK2;
-	arc=none smtp.remote-ip=117.135.210.6
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="P/5na4W7";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568D1606A322;
-	Fri,  4 Dec 2026 00:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568D1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFD9606A322;
+	Fri,  4 Dec 2026 02:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EFD9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=N5gbErK2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Message-ID:Content-Type:
-	MIME-Version:Date; bh=YxemN5h8+Djt/+LeZmtv3ja+kQ2oGIxbj2kWEd2ssC
-	4=; b=N5gbErK2s+BtlERFO9SI9i3VHXdIUoVJ/j0hJ3GgOJfgrSkjotVu1b8pQp
-	wOGvP93qNKsJ75QdL8zGFG8eus8ElvLr38591QIaA94kKrG27kzGCrnqmF9fIf2s
-	mhPTv2vApdDhDBQXBeo+rDKVZ7YwgmC6eXlvTB1lB5etYBkds=
-From: Bilal Hashim <AeeSec@126.com>
-To: Coly Li <colyli@fygo.io>
-Cc: Kent Overstreet <kent.overstreet@linux.dev>, linux-bcache@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] bcache: wait for RCU grace period before rehashing btree node
-In-Reply-To: <axGJjXXl8-OvB5P9@studio.local>
-References: <179614284577.19856.1541329382006666124@126.com>
- <axGJjXXl8-OvB5P9@studio.local>
-Message-ID: <179634506403.33844.7693480372006052259@126.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P/5na4W7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+c
+	LktvH4NE7ji3KBo4+1im1UKXGlPcPRKdOxEL42OPg=; b=P/5na4W75mCOJrape6
+	5cbeckHeGx6euz87W3z9amlb9JxLvoDVMZwnyCkdL8FAesDDxW6W9Dx+BR9XmoQS
+	1bR5wDegDn2pcwwSzkcEy663kPZpMr+EHw5eUbDr+DIEVPAODY/ppBp/MlHdZ2IX
+	EEcRFkpeiu8VN/eNLPKCioe5Y=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBXMio1JRJrhzaVJw--.8693S2;
+	Fri, 04 Dec 2026 10:28:06 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Kees Cook <kees@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>,
+	linux-bcache@vger.kernel.org
+Subject: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing sequential_io
+Date: Fri,  4 Dec 2026 10:28:03 +0800
+Message-ID: <179635128328.74470.8992894868872270442@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -60,24 +78,49 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3BznoDBJrripeEg--.32073S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RtwIDUUUUU
-Date: Fri, 4 Dec 2026 08:44:25 +0800 (CST)
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQmcN2sSDOn0-QAA3a
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBXMio1JRJrhzaVJw--.8693S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF4UWr4ktry8Kw1kGw18AFb_yoW8Gw4kpr
+	Z3Ka43G3ykW3WDZ3ZrJanakry8C39xXa43KF4DKF4xurWYqr4xXw4akF1YyF1Sqr4ftF4Y
+	qF42939IvFWUZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEq2NNUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7ha1fmsSJTamwgAA39
 
-Hi Coly,
+When bcache is modular, fork copies the parent's sequential I/O counters
+but skips the code that resets them for the child. On a miss in the
+recent-I/O table, bcache folds the inherited count into the average
+before updating the current count. The average is used to decide whether
+to bypass the cache.
 
-I'm a real person, sorry for the overly formal patch wording — I'm still
-getting used to kernel mailing list conventions.
+Reset both counters for modular bcache as well as for built-in bcache.
+Leave the bypass algorithm unchanged.
 
-I ran into the hlist_del_init_rcu() / hlist_add_head_rcu() reuse in
-mca_alloc() while reading through the btree cache path and tested the
-change in QEMU with lockdep enabled. If synchronize_rcu() here isn't
-acceptable due to latency or if there's a better way to handle this
-in bcache, I'm happy to look into an alternative approach or drop it
-based on your feedback.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Thanks,
-Bilal
+Fixes: cafe56359144 ("bcache: A block layer cache")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
+runtime or hardware test was performed.
+
+ kernel/fork.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
+ 	p->blocked_on = NULL; /* not blocked yet */
+ 	p->blocked_donor = NULL; /* nobody is boosting p yet */
+ 
+-#ifdef CONFIG_BCACHE
++#if IS_ENABLED(CONFIG_BCACHE)
+ 	p->sequential_io	= 0;
+ 	p->sequential_io_avg	= 0;
+ #endif
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
