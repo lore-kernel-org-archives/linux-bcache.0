@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386687;
-	b=IGlCgyDTI4yHGcDVDdrDbl+UMWUo6BaAQU3sBhTDlmhrJp7qlM3qp0LqvgmfFeBifAfi
-	 EEcvVUAzNwg0KbDpL5ME9GeeVFoTwK0zbDdRcE/UeUf5qymGs8nllJeCxstelSap3N90n
-	 ipBDXbU0LJnSMfoank45/QV54cGxVsTPZ0SPnhnt3GLNEWmkqx3h9okJvSjJGgfiDktlz
-	 Xdyqts+xr6cmDJsGh/jgXCjYH/vPY/Nm45IfQtbwJz8fNv++UT3yGZGX/oJqArZ5099vf
-	 Pkrine/VpNJJlsocToG3sLik+Hzkie3dbbI4h1OGxr4xhZ8COzvarVadcVezMilwx0A==
+	t=1796394920;
+	b=tQtrUPzEyDb8hBksF8c/Sv3qtEi1vuY4Thsp32WTEbGAmTarCqaTTq+T+bwNIZmp2UDO
+	 ReC6aEeCQhxYdJ5uBI6NrMRhTXQzeFsgZ8DCeLw5O//IadZqq06sHYekMpKCJaXjtmVeD
+	 t39tzTBv/hiaWOHBJP3VBmOIa4O/nB3igAznED7Hk5NtTZWz9naQPlpLrGVeYyYLGtKmc
+	 8quEDonXq+NEhJoTm4KHjX0WKEj+u6KplvIHW7Gg1bttF6h50x+pWfnl/IA+NLTyZShd4
+	 ruXXgRnssW6Oji16yHoezAg8fQTHZkNVGRVsXWCL1vBncJxZpzfGBz9lHenHBDApXVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386687;
-	h=DMARC-Filter:DKIM-Signature:Date:X-Lms-Return-Path:Cc:
-	 X-Original-From:Subject:Mime-Version:Content-Transfer-Encoding:
-	 References:Content-Type:Content-Disposition:Message-Id:From:Received:
-	 In-Reply-To:To;
-	bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
-	b=DWuRaVPj/fkcyEpJdTVP/rwt2nByoEHWtUBDgPKG5G7zzE+MFgfEv9PmVrpW2fwzthxR
-	 imcp25C9WtgbQPwL8Fs4oLIHQffUN2S+92QwvvwksA+4C2pcqQI5sWRs7AeJpjak2G08D
-	 HRgWoaVFynmSl4phVa3iA0SSgNKj51z8lPMHwttS4YLzS9dWPDgm56vn9GfjwsFafiRlc
-	 00J9E6JOjcvxwgW+uxSwikcjrqrIBtq1/3nf60HB9gmYmi/CI+CcyXTBfQJ5TDoEqMFIs
-	 esDJONzplb9O4uxv21bq3w26cbyaYCJ43QiFgV1Yuq0o8HvXOFFwHsIDdFzq93P/o9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394920;
+	h=DMARC-Filter:DKIM-Signature:References:Subject:Date:Mime-Version:
+	 X-Original-From:Cc:From:Content-Disposition:In-Reply-To:
+	 X-Lms-Return-Path:To:Message-Id:Content-Transfer-Encoding:Received:
+	 Content-Type;
+	bh=fnYeBNRD8mB7Kzd24HPNNJudjrB6205MOMYeyiUqzbA=;
+	b=xOl+tkBCCbZRbh5Z3JzGvsiX/VRy4610sHz4rJb9lRWBq1/XPbdArGwvc6e+ETOpiiQR
+	 2LTvXkVO6f6HZi8dZe7dbzTiUmwCjwJy7OAwcCAG1beijbmWL+DU4rR62JojOtZhNgjr5
+	 wDrP9d30ltWN7P77lGaPH0jqp4dyv6j9S7Mz8LRzDuqf6Qk0pSc+ERuaY6bLeJMjnAf/p
+	 jJt6NUVnD5Vvn3VTYQpmjZPVnC0VjMtHY39gb7ajYYQgJ8eUZ5hA4l58uA86BQh44RRPD
+	 JRFRFPK4gyBV8gWnzdmYq4B06gwLSdnE5SnZAb5qLtq5bkmnGRDShaR8+/yPsy26FkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fygo.io;
 	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M5ryLgFV;
-	arc=none smtp.remote-ip=209.127.231.55
-Received: from va-2-55.ptr.blmpb.com (va-2-55.ptr.blmpb.com [209.127.231.55])
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=QJkqLQou;
+	arc=none smtp.remote-ip=209.127.231.50
+Received: from va-2-50.ptr.blmpb.com (va-2-50.ptr.blmpb.com [209.127.231.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA58606A322
-	for <linux-bcache@vger.kernel.org>; Fri,  4 Dec 2026 12:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA58606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A94606A322
+	for <linux-bcache@vger.kernel.org>; Fri,  4 Dec 2026 14:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A94606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M5ryLgFV
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=QJkqLQou
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796386676;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796394914;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
- b=M5ryLgFVDJmYo9QlGKBI75erYEXHwgQ8oyi3FnGTWNp77uSYrpsUOfCkQG7/6YFXJgotLy
- QEJIPIeQjg7YSUiNfnTcNsApFhAzA8REPWyiNLkPSo6T1xtL8OfeZ3gKLxUwDD2YQXujy7
- 5Y+fo2+Ngb9gVG/j/HdcJ4cn+LfZ+7Jb84AKIPUwFCqRxLeD4ZsKco9/owSh6gHtc4zPWJ
- HFQ22E/L2BGkHhvfMviTG5NIHXIKKkUz3b5KGK6p6Z5ZfuU3J14wPirIMyfxgO89tsTFIG
- j3G/0OYej3G2m5elj/iw2b21waW2IFobG5yTi7lImeOiJ7n0WeAPHbVYiyKVfQ==
-Date: Fri, 4 Dec 2026 20:17:53 +0800
-X-Lms-Return-Path: <lba+26b12af74+3d0786+vger.kernel.org+colyli@fygo.io>
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-X-Original-From: Coly Li <colyli@fygo.io>
-Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
+ bh=fnYeBNRD8mB7Kzd24HPNNJudjrB6205MOMYeyiUqzbA=;
+ b=QJkqLQouBthM0vx8yawA/XBG1cRIzA3mzxm7J4/p+uY4jOPRWZh9ihUrjkqsmQXiurypsz
+ q//FTTh8CPAX1wDeJRraCu7kjX8yZf0idSM7EWKzOz0RNCVEhZxouvZg99qVvbh2mhvDXD
+ xzhWmBEBqwrL6Vs0Et2KJYVDT1DwrVPhMXu/5Z3JsvCmzyQGjQWo0DBnIPLhhjVoxOZNfx
+ oArqQXwJwGn1EraqCNnjGiRkLp6q4VPdhe1Z8YOp6OjYjHLjocgjq8LXm4Exj17JD5ZUM1
+ UkZICwJa8J1XSpy54FPOweVHvM3HWlImC4z/j2oWhyGdDxPzaKgupgHlsDi2DA==
+References: <20261201091602.3003132-1-fan.chen@easystack.cn>
+Subject: Re: [PATCH v2 1/1] bcache: fix use-after-free when waiting for dirty-init threads
+Date: Fri, 4 Dec 2026 22:35:10 +0800
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -59,145 +56,181 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-References: <20261103070407.1211071-1-robertpang@google.com> <axGGeIf7cRdA8eAT@studio.local> <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Disposition: inline
-Message-Id: <axJg3YUEzJJ21fFi@studio.local>
+X-Original-From: Coly Li <colyli@fygo.io>
+Cc: <linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 From: "Coly Li" <colyli@fygo.io>
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 12:17:55 +0000
-In-Reply-To: <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
-To: "Robert Pang" <robertpang@google.com>
+Content-Disposition: inline
+In-Reply-To: <20261201091602.3003132-1-fan.chen@easystack.cn>
+X-Lms-Return-Path: <lba+26b12cfa1+e6df25+vger.kernel.org+colyli@fygo.io>
+To: "Chen Fan" <fan.chen@easystack.cn>
+Message-Id: <axLK0XPnO3xndD3v@studio.local>
+Content-Transfer-Encoding: 7bit
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 14:35:12 +0000
+Content-Type: text/plain; charset=UTF-8
 
-On Thu, Dec 03, 2026 at 03:03:56PM +0800, Robert Pang wrote:
-> Hi Coly
->=20
-> Thank you for your review. Please see my comments and question below.
->=20
-> On Thu, Dec 3, 2026 at 7:15=E2=80=AFAM Coly Li <colyli@fygo.io> wrote:
-> >
-> > Hi Robert,
-> >
-> > NACK this patch. Let me explain inline.
-> >
-> > On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
-> > > In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented wh=
-enever a
-> > > bucket is allocated, assuming that the bucket becomes unavailable onc=
-e
-> > > allocated. However, when a bucket is allocated but the GC mark is uns=
-et or
-> > > reclaimable, it is available still. This false counter decrement lead=
-s to an
-> > > inflated in-use measurement, which triggers cache bypasses once CUTOF=
-F_CACHE_ADD
-> > > is reached, persisting until the next garbage collection cycle.
-> > >
-> > > Fix this by ensuring avail_nbuckets is only decremented when the allo=
-cated
-> > > bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
-> > >
-> > > Signed-off-by: Robert Pang <robertpang@google.com>
-> > > ---
-> > >  drivers/md/bcache/alloc.c | 3 ++-
-> > >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-> > > index 3ec240ec685d..2d0cb9b414ac 100644
-> > > --- a/drivers/md/bcache/alloc.c
-> > > +++ b/drivers/md/bcache/alloc.c
-> > > @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned =
-int reserve, bool wait)
-> > >               b->prio =3D INITIAL_PRIO;
-> > >       }
-> > >
-> > > -     if (ca->set->avail_nbuckets > 0) {
-> > > +     if (ca->set->avail_nbuckets > 0 &&
-> > > +         GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE) {
-> >               ca->set->avail_nbuckets--;
-> >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
-> >       }
-> >
-> > An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
-> > Because current bcache code permits a bucket to be reused (if b->pin
-> > is 0) before gc thread finishes whole garbage collection procedure.
-> > In this case, the condition
-> >         'GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE)'
-> > will be false, so a bucket allocated but avail_nbuckets counter isn't
-> > decreased.
->=20
-> I've been digging into the bcache allocation path and noticed we don't
-> have any explicit documentation on avail_nbuckets in bcache.h.
->=20
-> To map out its actual behavior, I traced how the field is handled
-> across different functions. Below, I see it is reset and rebuilt like
-> this:
->=20
-> bch_btree_gc_finish():
->=20
-> c->avail_nbuckets =3D 0;
-> for_each_bucket(b, ca) {
->   if (atomic_read(&b->pin))
->     continue;
->=20
->   BUG_ON(!GC_MARK(b) && GC_SECTORS_USED(b));
->   if (!GC_MARK(b) || GC_MARK(b) =3D=3D GC_MARK_RECLAIMABLE)
->     c->avail_nbuckets++;
-> }
->=20
-> And below, it is used to calculate dirty buckets:
->=20
-> __update_writeback_rate():
->=20
-> int64_t dirty_buckets =3D c->nbuckets - c->avail_nbuckets;
->=20
-> Looking at these two pieces together, my takeaway is that
-> avail_nbuckets is meant to track buckets that are materially
-> available=E2=80=94meaning both completely free buckets (!GC_MARK) and tho=
-se
-> that are allocated but reclaimable (not dirty and not holding
-> metadata).
+On Tue, Dec 01, 2026 at 05:16:02PM +0800, Chen Fan wrote:
+> We use multiple threads to count dirty sectors in parallel (read-only).
+> bch_sectors_dirty_init() waits for the last dirty-init thread to set
+> state.started to 0.
+> 
+> However, after the last thread sets state.started to 0 but before it calls
+> wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+> return from wait_event() directly, and free local variable state.
+> The subsequent wake_up(&state->wait) then accesses freed memory, because
+> bch_sectors_dirty_init() has already exited.
+> 
+> Fix this by using a completion to wait for all dirty-init threads, so that
+> no dirty-init thread can still access state after the wait completes.
+> 
+> This issue was triggered in our environment with the following stack:
+> ------------[ cut here ]------------
+> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+> [30433.718972] Call trace:
+> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+> [30433.729401]  __wake_up_common_lock+0xbc/0x118
+> [30433.735050]  __wake_up+0x20/0x38
+> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+> [30433.746169]  kthread+0xf0/0x108
+> [30433.750583]  ret_from_fork+0x10/0x20
+> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+>       ---[ end trace ]---
 >
 
-Yes, this is the usage of c->avail_nbuckets. Another location is
-gc_stats.in_use, it contributes to decide the bypass behavior.
 
-And yes, it is the buckets number of not-in-btree buckets and
-reclaimable buckets.
+Fixes: b144e45fc576 ("bcache: make bch_sectors_dirty_init() to be multithreaded")
+Cc: <stable@vger.kernel.org> # 5.7+
+ 
+> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
 
-But this value is not a realtime counter, that measn, the latest
-value is just when gc finished. Then most of the time this counter
-doesn't represent the current buckets status.
+The patch is good for me, I add the Fixes and CC stable in the above commit log.
 
-=20
-> The issue I'm seeing is that the way we decrement avail_nbuckets in
-> bch_bucket_alloc() can drift and get out of sync with this definition.
-> I wanted to run my analysis by you. Does this interpretation of
-> avail_nbuckets and therefore the proposed patch match its intent?
->=20
-> > >               ca->set->avail_nbuckets--;
-> > >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
-> > >       }
-
-I would treat it as best effort, or have to.
-When inc/dec c->avail_nbuckets, c->bucket_lock should be acquired. So if
-you want to keep c->avail_nbuckets to be accurate, you also need to inc
-c->avail_nbuckets when the dirty bucket to be cleaned after writeback,
-and dec c->avail_nbuckets when mark a bucket to GC_MARK_DIRTY by writing
-data to an empty bucket. Otherwise, this counter is always inaccurate.
-
-This is why c->avail_buckets changes when,
-- Resets to latest state after gc finishes.
-- Increases when free a bucket
-- Decreases when allocate a bucket
-
-Because keeping this counter always updated without locking cost is hard,
-so I treat it as a best effort to update c->avail_buckets. And current
-code results more aggressive dirty data writeback, gc trigger and data
-bypass, IMHO this is intended as design.
-
-Just my own thought, FYI.
-
-Thanks.
+This patch is added into my for-next. Thanks.
 
 Coly Li
+
+> ---
+>  drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
+>  drivers/md/bcache/writeback.h | 10 +--------
+>  2 files changed, 15 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+> index 4b237074f453..450685115670 100644
+> --- a/drivers/md/bcache/writeback.c
+> +++ b/drivers/md/bcache/writeback.c
+> @@ -12,6 +12,7 @@
+>  #include "debug.h"
+>  #include "writeback.h"
+>  
+> +#include <linux/completion.h>
+>  #include <linux/delay.h>
+>  #include <linux/kthread.h>
+>  #include <linux/sched/clock.h>
+> @@ -904,8 +905,7 @@ static int bch_root_node_dirty_init(struct cache_set *c,
+>  
+>  static int bch_dirty_init_thread(void *arg)
+>  {
+> -	struct dirty_init_thrd_info *info = arg;
+> -	struct bch_dirty_init_state *state = info->state;
+> +	struct bch_dirty_init_state *state = arg;
+>  	struct cache_set *c = state->c;
+>  	struct btree_iter_stack iter;
+>  	struct bkey *k, *p;
+> @@ -953,12 +953,7 @@ static int bch_dirty_init_thread(void *arg)
+>  	}
+>  
+>  out:
+> -	/* In order to wake up state->wait in time */
+> -	smp_mb__before_atomic();
+> -	if (atomic_dec_and_test(&state->started))
+> -		wake_up(&state->wait);
+> -
+> -	return 0;
+> +	kthread_complete_and_exit(&state->done, 0);
+>  }
+>  
+>  static int bch_btre_dirty_init_thread_nr(void)
+> @@ -975,8 +970,9 @@ static int bch_btre_dirty_init_thread_nr(void)
+>  
+>  void bch_sectors_dirty_init(struct bcache_device *d)
+>  {
+> -	int i;
+> +	int i, launched = 0;
+>  	struct btree *b = NULL;
+> +	struct task_struct *thread;
+>  	struct bkey *k = NULL;
+>  	struct btree_iter_stack iter;
+>  	struct sectors_dirty_init op;
+> @@ -1014,9 +1010,8 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+>  	state.total_threads = bch_btre_dirty_init_thread_nr();
+>  	state.key_idx = 0;
+>  	spin_lock_init(&state.idx_lock);
+> -	atomic_set(&state.started, 0);
+>  	atomic_set(&state.enough, 0);
+> -	init_waitqueue_head(&state.wait);
+> +	init_completion(&state.done);
+>  
+>  	for (i = 0; i < state.total_threads; i++) {
+>  		/* Fetch latest state.enough earlier */
+> @@ -1024,23 +1019,18 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+>  		if (atomic_read(&state.enough))
+>  			break;
+>  
+> -		atomic_inc(&state.started);
+> -		state.infos[i].state = &state;
+> -		state.infos[i].thread =
+> -			kthread_run(bch_dirty_init_thread, &state.infos[i],
+> -				    "bch_dirtcnt[%d]", i);
+> -		if (IS_ERR(state.infos[i].thread)) {
+> +		thread = kthread_run(bch_dirty_init_thread, &state,
+> +				     "bch_dirtcnt[%d]", i);
+> +		if (IS_ERR(thread)) {
+>  			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
+> -			atomic_dec(&state.started);
+> -			for (--i; i >= 0; i--)
+> -				kthread_stop(state.infos[i].thread);
+> -			goto out;
+> +			break;
+>  		}
+> +		launched++;
+>  	}
+>  
+> -out:
+> -	/* Must wait for all threads to stop. */
+> -	wait_event(state.wait, atomic_read(&state.started) == 0);
+> +	/* Wait for all threads to finish accessing state. */
+> +	for (i = 0; i < launched; i++)
+> +		wait_for_completion(&state.done);
+>  	rw_unlock(0, b);
+>  }
+>  
+> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+> index 31df716951f6..1ebd7e26ed25 100644
+> --- a/drivers/md/bcache/writeback.h
+> +++ b/drivers/md/bcache/writeback.h
+> @@ -28,22 +28,14 @@
+>   */
+>  #define WRITEBACK_SHARE_SHIFT   14
+>  
+> -struct bch_dirty_init_state;
+> -struct dirty_init_thrd_info {
+> -	struct bch_dirty_init_state	*state;
+> -	struct task_struct		*thread;
+> -};
+> -
+>  struct bch_dirty_init_state {
+>  	struct cache_set		*c;
+>  	struct bcache_device		*d;
+>  	int				total_threads;
+>  	int				key_idx;
+>  	spinlock_t			idx_lock;
+> -	atomic_t			started;
+>  	atomic_t			enough;
+> -	wait_queue_head_t		wait;
+> -	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
+> +	struct completion		done;
+>  };
+>  
+>  static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+> -- 
+> 2.43.0
