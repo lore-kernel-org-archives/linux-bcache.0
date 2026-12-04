@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373822;
-	b=LywFUBaRcBDd0Nu2sdeY8S/MEmkjml1PD8qWraeTYzra37tlX1GybeU1bs3tlpfkjU8E
-	 prG3SZ6STGDaRpwtd+sR4sB0KMB+MP5nrKhVNBoyHGdbSD7qeQP52gbpRg2exXY0UovC6
-	 i/egEWXYgNjCZNKsSfi4/TtAVxHjLFq6IMa9HM+omAW1NvUHGgcJX74+44E/VGYPp6+/6
-	 5u//g5wTTFy0uFAhFvNS5b5YgFechVfQdnURpZ4nk8r1bCuXjWjl4YTxzSB/sfFwvoBbj
-	 1ChacB8Xle9PLQOmhGPJREC+r/Nzc/1edC+5MOKSyRRh5o8YbA568Gea5CgS0ZA0Ymw==
+	t=1796386687;
+	b=IGlCgyDTI4yHGcDVDdrDbl+UMWUo6BaAQU3sBhTDlmhrJp7qlM3qp0LqvgmfFeBifAfi
+	 EEcvVUAzNwg0KbDpL5ME9GeeVFoTwK0zbDdRcE/UeUf5qymGs8nllJeCxstelSap3N90n
+	 ipBDXbU0LJnSMfoank45/QV54cGxVsTPZ0SPnhnt3GLNEWmkqx3h9okJvSjJGgfiDktlz
+	 Xdyqts+xr6cmDJsGh/jgXCjYH/vPY/Nm45IfQtbwJz8fNv++UT3yGZGX/oJqArZ5099vf
+	 Pkrine/VpNJJlsocToG3sLik+Hzkie3dbbI4h1OGxr4xhZ8COzvarVadcVezMilwx0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373822;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
-	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
-	bh=yTU3neA2AkEoEHlOJbmdMcrDNb787mFM/2LBwczZC5U=;
-	b=OmBeRJx8RkkskgBka3yNvcZKpdHTieAptVI5XDqqnrmJyEpScXFe1ILJGzfNy6CZ7PwZ
-	 10bd5ygAqUEYW6KPNnkpa+kREtHYDnhIFsFASz4ioMaU4a5Z+d4ygNloJs504OoXXVTQB
-	 RRC7aKZwE2RswCa+hE3PM12Lcp0oS3t1+3QvokUgknBZCUFFs3UrQ7q89C4Mg9i0BD/N/
-	 y2UuuFXVz1jxbA8F9SI4AFC2WE5gCCotfvHwt3IueXVo/X5/wiUHDvpKgRJuQlk0KSrTm
-	 h8lri6YJICNoW2hMTuPIdGADbYmRlNVeT4GCwp1K6jT4UoPw2enp9uvSIyrfX11V9iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386687;
+	h=DMARC-Filter:DKIM-Signature:Date:X-Lms-Return-Path:Cc:
+	 X-Original-From:Subject:Mime-Version:Content-Transfer-Encoding:
+	 References:Content-Type:Content-Disposition:Message-Id:From:Received:
+	 In-Reply-To:To;
+	bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
+	b=DWuRaVPj/fkcyEpJdTVP/rwt2nByoEHWtUBDgPKG5G7zzE+MFgfEv9PmVrpW2fwzthxR
+	 imcp25C9WtgbQPwL8Fs4oLIHQffUN2S+92QwvvwksA+4C2pcqQI5sWRs7AeJpjak2G08D
+	 HRgWoaVFynmSl4phVa3iA0SSgNKj51z8lPMHwttS4YLzS9dWPDgm56vn9GfjwsFafiRlc
+	 00J9E6JOjcvxwgW+uxSwikcjrqrIBtq1/3nf60HB9gmYmi/CI+CcyXTBfQJ5TDoEqMFIs
+	 esDJONzplb9O4uxv21bq3w26cbyaYCJ43QiFgV1Yuq0o8HvXOFFwHsIDdFzq93P/o9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2A41PjE;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M5ryLgFV;
+	arc=none smtp.remote-ip=209.127.231.55
+Received: from va-2-55.ptr.blmpb.com (va-2-55.ptr.blmpb.com [209.127.231.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77BA606A338
-	for <linux-bcache@vger.kernel.org>; Fri,  4 Dec 2026 08:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77BA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA58606A322
+	for <linux-bcache@vger.kernel.org>; Fri,  4 Dec 2026 12:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA58606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2A41PjE
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so354065b3a.3
-        for <linux-bcache@vger.kernel.org>; Fri, 04 Dec 2026 00:43:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373821; x=1796978621; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yTU3neA2AkEoEHlOJbmdMcrDNb787mFM/2LBwczZC5U=;
-        b=h2A41PjE2nLtzh19mraAwpoAgZFsxxGTIVn4oeoVNu109OOLkKTPaKqF1diZdShjbg
-         UbY8wiQZX8g/BgHy712FmH1FzOK4yes16afJEwOKcqFQU8LveUmz2JY4pYFKVL3Ksk30
-         IL6YgoUIGwIdIP3V/jecH5JhHpaRA4M/nl/1ZUwRHbTyz4uU2LL6m97+MR5MzVRpMbnf
-         2HMV1N7P6W7wWlPMh8K1tj1CeS1PfvG507k+c1AcRLKFWTFiZ9vAi/oBB4J5qhORpjXB
-         jvOAtCNTDV0NgZOIlKv715YM0PDaCU+eLlgDmiQbUoAIa4LImKcaOwCOVokW2wm3PcbC
-         wknA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373821; x=1796978621;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yTU3neA2AkEoEHlOJbmdMcrDNb787mFM/2LBwczZC5U=;
-        b=fhEUWkTi10jOM/rMM1P6RFqBj5ZWq9VtATEq5/cIgkWsfrQ/zXWOXMLigy+AQCmjFX
-         79hh9GccxDVSGfGhujuZHOWEjpsNNDqeOenruJpzI6t+MOBixqHzniNawFQ523Bqeou6
-         VoNr6U//EvhEbprUtauT8hGMrhwRRQNei0Oqm7LFkO+g27ePChfF5edXc+tz5Gu85OI6
-         7aQaKagaNa2gem6JOiBbVPFYQtFFEt9R6Oq3Rm+77N39KhE6BF6GblaWWfc8EjBsafLo
-         gNzHj7A++kKh2MGxypX7ATLoSDwCF7ni3vXHZFTv2366CTPFwlP+C8B4LxsVIcrgKeAV
-         ERcA==
-X-Forwarded-Encrypted: i=1; AL+hErEfLsTyKnIcQXN3IqgGR0bawbQvKf8SpCjVvaixxx9TjQsQX0HrciY+vgUQuroxSjJg3OWBQJMi+QdFvN8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Z5JyDi+l9dWjv10YBEDa9/JY+Y3odJB378rgb3E7CKppL0s9r
-	klh+As3gTOmL+Dvp671yPUy2QZCw5RpU4zl1M1PXb3S+eccuMRZ3ZXlSyWryx0F8
-X-Gm-Gg: AZFdTZe7aQufJcnQwE8KdIQfpXi7X18xXk/23H5MwwXU6B7FAmMMatW/XAcWwAKCCNc
-	C24O7NY/HruVKiMb2zRkTAcHZjv+IhyaB056RN2SPlyKiZJk32LYFKTjb6VZx2WBWksYerDoN7k
-	4pri3BYS/soToFgVCUYQp6Y53SXy2wCJdJzhTD4rDbj2uQ7lGbIYxDjRo/4PPrKuskNc4zRGXaO
-	w/VcqtQEqCgCX7nMb4KKio3eWUFT+4KavfTHhtjM2OAOUcejopt4Pjeqa6pFIFWcTMLJjvpTW+z
-	2yDNs/an0MbElUUz7SzZEHXOJJLnntiDwoFhKr/Q5sa5BY9MMo9LiMcpDnInPiK7Sq/jZXUhZ5k
-	w6Im+oDY52s8c4VeZVHK1DNaSKuWHqTDCvA3dpvDswFR02TDKFbkZGJxrTzb1HlZrScwym/JoHF
-	ZiSud4UJLxs0InkbPYZyQTD1FdLr0XUTyoTIMG6cpo05hbJ1ve8ylIVge1BOpsiRSwQyh4M3JBe
-	Rh1zTHkRO7vcdSJgg/o5022q9/z+G+hH+YqpowCEvLmXWz9ESd8dqe2fUlyl5SUysk/6S+CCh3T
-	uO1Fla9PlEA6AZDiBUKJ1vCpJeGKcPCeXA==
-X-Received: by 2002:a17:90a:d885:b0:3b4:d6a6:e5b with SMTP id 98e67ed59e1d1-3b5e0622a5cmr961215a91.33.1796373820892;
-        Fri, 04 Dec 2026 00:43:40 -0800 (PST)
-Received: from smtpclient.apple ([103.124.106.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm2769301a91.9.2026.12.04.00.43.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:43:40 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Alan Huang <mmpgouride@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=M5ryLgFV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796386676;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
+ b=M5ryLgFVDJmYo9QlGKBI75erYEXHwgQ8oyi3FnGTWNp77uSYrpsUOfCkQG7/6YFXJgotLy
+ QEJIPIeQjg7YSUiNfnTcNsApFhAzA8REPWyiNLkPSo6T1xtL8OfeZ3gKLxUwDD2YQXujy7
+ 5Y+fo2+Ngb9gVG/j/HdcJ4cn+LfZ+7Jb84AKIPUwFCqRxLeD4ZsKco9/owSh6gHtc4zPWJ
+ HFQ22E/L2BGkHhvfMviTG5NIHXIKKkUz3b5KGK6p6Z5ZfuU3J14wPirIMyfxgO89tsTFIG
+ j3G/0OYej3G2m5elj/iw2b21waW2IFobG5yTi7lImeOiJ7n0WeAPHbVYiyKVfQ==
+Date: Fri, 4 Dec 2026 20:17:53 +0800
+X-Lms-Return-Path: <lba+26b12af74+3d0786+vger.kernel.org+colyli@fygo.io>
+Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+X-Original-From: Coly Li <colyli@fygo.io>
+Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -90,44 +58,146 @@ List-Subscribe: <mailto:linux-bcache+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH] bcache: wait for RCU grace period before rehashing btree node
-Date: Fri, 4 Dec 2026 16:43:27 +0800
-Message-Id: <31F313B9-BB63-4ACF-A4A5-58474E550A76@gmail.com>
-References: <179634506403.33844.7693480372006052259@126.com>
-Cc: Li Coly <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>,
- linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179634506403.33844.7693480372006052259@126.com>
-To: Bilal Hashim <AeeSec@126.com>
-X-Mailer: iPhone Mail (24A437)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261103070407.1211071-1-robertpang@google.com> <axGGeIf7cRdA8eAT@studio.local> <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Disposition: inline
+Message-Id: <axJg3YUEzJJ21fFi@studio.local>
+From: "Coly Li" <colyli@fygo.io>
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 12:17:55 +0000
+In-Reply-To: <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
+To: "Robert Pang" <robertpang@google.com>
 
-Hi Bilal,
+On Thu, Dec 03, 2026 at 03:03:56PM +0800, Robert Pang wrote:
+> Hi Coly
+>=20
+> Thank you for your review. Please see my comments and question below.
+>=20
+> On Thu, Dec 3, 2026 at 7:15=E2=80=AFAM Coly Li <colyli@fygo.io> wrote:
+> >
+> > Hi Robert,
+> >
+> > NACK this patch. Let me explain inline.
+> >
+> > On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
+> > > In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented wh=
+enever a
+> > > bucket is allocated, assuming that the bucket becomes unavailable onc=
+e
+> > > allocated. However, when a bucket is allocated but the GC mark is uns=
+et or
+> > > reclaimable, it is available still. This false counter decrement lead=
+s to an
+> > > inflated in-use measurement, which triggers cache bypasses once CUTOF=
+F_CACHE_ADD
+> > > is reached, persisting until the next garbage collection cycle.
+> > >
+> > > Fix this by ensuring avail_nbuckets is only decremented when the allo=
+cated
+> > > bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
+> > >
+> > > Signed-off-by: Robert Pang <robertpang@google.com>
+> > > ---
+> > >  drivers/md/bcache/alloc.c | 3 ++-
+> > >  1 file changed, 2 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
+> > > index 3ec240ec685d..2d0cb9b414ac 100644
+> > > --- a/drivers/md/bcache/alloc.c
+> > > +++ b/drivers/md/bcache/alloc.c
+> > > @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned =
+int reserve, bool wait)
+> > >               b->prio =3D INITIAL_PRIO;
+> > >       }
+> > >
+> > > -     if (ca->set->avail_nbuckets > 0) {
+> > > +     if (ca->set->avail_nbuckets > 0 &&
+> > > +         GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE) {
+> >               ca->set->avail_nbuckets--;
+> >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
+> >       }
+> >
+> > An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
+> > Because current bcache code permits a bucket to be reused (if b->pin
+> > is 0) before gc thread finishes whole garbage collection procedure.
+> > In this case, the condition
+> >         'GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE)'
+> > will be false, so a bucket allocated but avail_nbuckets counter isn't
+> > decreased.
+>=20
+> I've been digging into the bcache allocation path and noticed we don't
+> have any explicit documentation on avail_nbuckets in bcache.h.
+>=20
+> To map out its actual behavior, I traced how the field is handled
+> across different functions. Below, I see it is reset and rebuilt like
+> this:
+>=20
+> bch_btree_gc_finish():
+>=20
+> c->avail_nbuckets =3D 0;
+> for_each_bucket(b, ca) {
+>   if (atomic_read(&b->pin))
+>     continue;
+>=20
+>   BUG_ON(!GC_MARK(b) && GC_SECTORS_USED(b));
+>   if (!GC_MARK(b) || GC_MARK(b) =3D=3D GC_MARK_RECLAIMABLE)
+>     c->avail_nbuckets++;
+> }
+>=20
+> And below, it is used to calculate dirty buckets:
+>=20
+> __update_writeback_rate():
+>=20
+> int64_t dirty_buckets =3D c->nbuckets - c->avail_nbuckets;
+>=20
+> Looking at these two pieces together, my takeaway is that
+> avail_nbuckets is meant to track buckets that are materially
+> available=E2=80=94meaning both completely free buckets (!GC_MARK) and tho=
+se
+> that are allocated but reclaimable (not dirty and not holding
+> metadata).
+>
 
-If the find doesn=E2=80=99t find a node that actually exists in the hlist(du=
-e to move), it will re-find under bucket lock.
+Yes, this is the usage of c->avail_nbuckets. Another location is
+gc_stats.in_use, it contributes to decide the bypass behavior.
 
-If the find does find one node, the key will be re-validated under b->lock.
+And yes, it is the buckets number of not-in-btree buckets and
+reclaimable buckets.
 
-Thanks,
-Alan
+But this value is not a realtime counter, that measn, the latest
+value is just when gc finished. Then most of the time this counter
+doesn't represent the current buckets status.
 
-> =E5=9C=A8 2026=E5=B9=B412=E6=9C=884=E6=97=A5=EF=BC=8C08:44=EF=BC=8CBilal H=
-ashim <AeeSec@126.com> =E5=86=99=E9=81=93=EF=BC=9A
+=20
+> The issue I'm seeing is that the way we decrement avail_nbuckets in
+> bch_bucket_alloc() can drift and get out of sync with this definition.
+> I wanted to run my analysis by you. Does this interpretation of
+> avail_nbuckets and therefore the proposed patch match its intent?
 >=20
-> =EF=BB=BFHi Coly,
->=20
-> I'm a real person, sorry for the overly formal patch wording =E2=80=94 I'm=
- still
-> getting used to kernel mailing list conventions.
->=20
-> I ran into the hlist_del_init_rcu() / hlist_add_head_rcu() reuse in
-> mca_alloc() while reading through the btree cache path and tested the
-> change in QEMU with lockdep enabled. If synchronize_rcu() here isn't
-> acceptable due to latency or if there's a better way to handle this
-> in bcache, I'm happy to look into an alternative approach or drop it
-> based on your feedback.
->=20
-> Thanks,
-> Bilal
->=20
->=20
+> > >               ca->set->avail_nbuckets--;
+> > >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
+> > >       }
+
+I would treat it as best effort, or have to.
+When inc/dec c->avail_nbuckets, c->bucket_lock should be acquired. So if
+you want to keep c->avail_nbuckets to be accurate, you also need to inc
+c->avail_nbuckets when the dirty bucket to be cleaned after writeback,
+and dec c->avail_nbuckets when mark a bucket to GC_MARK_DIRTY by writing
+data to an empty bucket. Otherwise, this counter is always inaccurate.
+
+This is why c->avail_buckets changes when,
+- Resets to latest state after gc finishes.
+- Increases when free a bucket
+- Decreases when allocate a bucket
+
+Because keeping this counter always updated without locking cost is hard,
+so I treat it as a best effort to update c->avail_buckets. And current
+code results more aggressive dirty data writeback, gc trigger and data
+bypass, IMHO this is intended as design.
+
+Just my own thought, FYI.
+
+Thanks.
+
+Coly Li
