@@ -1,70 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626802;
-	b=KR76rLic6gvYfXmhEQVzZGWF1YnBISqhPiry6sTE2Om5LVF8+w+Ogn9Yo+celhukYf62
-	 Qdub7Qy0SxPWpJlkOZG3q8Wg5TZHtqz3Qvq4R77B5Qf3QXaCsHFHZK49+sIvrwzMfxCQv
-	 Kd89I0Q23wz+Zh1sbVpIv6lA/Ge6bmfIFraCCwO/6h32Zv9g6reu8K6C1+0twMSxx0yma
-	 jhQPBWgBFi6kmzj6EtadlUEbH5rhIVvuipL3KHhI9SsUHEp4imoVEiO3upi0K5H+xcbHV
-	 bkm7AFYL9fiugUQBN+rSjk4tX7tjB/qJN4W/OP8Lx9a3qVYq7ftfkJLXiNGcxIqvpsw==
+	t=1796723035;
+	b=2J+bOOXZ21n/niPcnWCSGo+ai3la1c+We8N0RDbEtQCAzRGDAza9ib+RoN9Qt+VdZYqo
+	 j4VU1cbyOOAiylQtsFK8MQH1O9ZN+IZsek9C5rL/Fu+EoJOno0H0gD78wgPiX5kg9z4co
+	 LjmPfv81nuP9I2BBY69gHTHReoJWA1fqixXGegQuqNQxcBbHhru78K8T/NkeZGp9mlPkg
+	 TmjuRQsP5k98UkD/FU1kcmGmiQdgx73mRnkeGhLiuSTVnnoq4yPfpfe9LxcCPRUskrHpa
+	 CYozL0xccueYPYTh54xkETVBRJV2bAMDchjk3TiKb5/1zWUSbq9ItxS6gWhtkcHM1Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626802;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=r9bMooo4WsG438MXDeUTFPHZkbbB6pjvyPr9UlTMa64=;
-	b=EBDFyfdPLUUonW8VPL8fcW/ylgpLlgrSgeRzMl+KU2zPfNhfdNaV7l7XmBBCbFkhZ871
-	 GpbjeNfA4wQEfixniauk6MBz633OWAjNRBbL6D6mBEKCwSxZ2E2wr/x9oRu9ZUjFlxXBe
-	 Lc79uUBJ1RXqwp7o4A3k1y5cdOpom45bmOw3vyn37XDMicMPgAbBrAfy4v7EfWDBKq0j8
-	 ejaByfaDZTgODY++BYn04j07namPFI0upU6XbIWpxM9GNatws4j6ym6A+shulKZ19LjEB
-	 RUzEkKlzBOcPYcjZTtZJEC9YkJyUMyq8ETl7eAG9DTShQpsp3yzUtOUDUq3EkUQmVsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723035;
+	h=DMARC-Filter:DKIM-Signature:In-Reply-To:Content-Type:From:
+	 Mime-Version:Content-Disposition:Cc:Subject:Date:Received:
+	 Content-Transfer-Encoding:To:Message-Id:References:X-Original-From:
+	 X-Lms-Return-Path;
+	bh=Yc4XNKi9vmgTps4Y1f32AgkhGfZCECDecUUMKauGhLo=;
+	b=HGSUJg6cQ6CvmiY4tUjp1GmcGKwMXjkYD18Ie+bkg6yh8cZmPuvYPdGU6p2ErLphzykI
+	 rEWmY85iM6A6JkFSoHAekbvNrbV+T9Ms6D8TObO4zbXeFe77Uw+N/2D+rWA8bZAu+599r
+	 zYHPfQtRDQGGv8yqXov5wmuYaFN2cT8ZDevLJQ0ePa+zIWi9idf314QCv7iDZznnp9mJ6
+	 5FSTDf1aQwalfkOeh6DAvxfe5e2+wGPKZYOy2Ws5RNtVW19CtSCeFyL2AHyjHowxFPyHS
+	 Uqknh/BaJTUu+Y7nHfKZyARv435nMkzwzWUFxnEuRERT6qDuZUxUf3NM3czvuxUwqZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=vs1AQEwE;
+	arc=none smtp.remote-ip=209.127.231.53
+Received: from va-2-53.ptr.blmpb.com (va-2-53.ptr.blmpb.com [209.127.231.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B164606A31D
-	for <linux-bcache@vger.kernel.org>; Mon,  7 Dec 2026 06:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B164606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: cd3b07e0f20b11f19a56ed5b684f684d-20261207
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:92d45814-9e9d-486e-a76f-3d21385da19a,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:92d45814-9e9d-486e-a76f-3d21385da19a,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:ef31d549668688f9f5c1803e2814fd06,BulkI
-	D:261207145955NUVX4WL7,BulkQuantity:0,SF:10|38|66|78|102|127|153|850|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
-	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
-	ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cd3b07e0f20b11f19a56ed5b684f684d-20261207
-X-User: sangyao@kylinos.cn
-Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <sangyao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1676276882; Mon, 07 Dec 2026 14:59:52 +0800
-From: Yao Sang <sangyao@kylinos.cn>
-To: colyli@fygo.io,
-	kent.overstreet@linux.dev,
-	axboe@kernel.dk
-Cc: linux-bcache@vger.kernel.org,
-	djbw@kernel.org,
-	himanshu.madhani@oracle.com
-Subject: [PATCH] bcache: avoid freeing resources after device initialization fails
-Date: Mon,  7 Dec 2026 14:59:47 +0800
-Message-Id: <20261207065947.1640042-1-sangyao@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7787606A330
+	for <linux-bcache@vger.kernel.org>; Tue,  8 Dec 2026 09:43:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7787606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=vs1AQEwE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=lark2612080907; d=fygo.io; t=1796723028; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Yc4XNKi9vmgTps4Y1f32AgkhGfZCECDecUUMKauGhLo=;
+ b=vs1AQEwEE9Gg4ybQmvonCkQSuw7+nWi7arZx8M/gGByMoCFeMLoTUnr9ujeKObNQf4YIUX
+ a2H2tUEeEEelC/S2hU4w03r/zzhOj95uMRlD9Pu2D/8JeobY0zQQtie7te0RCCtfrGAuit
+ gZd2yFuwLnfjdo9jrhM0juBg/AdkMdwbydE1WedEoWeHuUZd0dfB+uvucev3duvOy0F/Ak
+ KbrFSb5yukTAGsagAj559+Cgn6gg57nJrQkG82PGcbrbN9Buw6d9F8cXoYQqIo2knGDeIM
+ jM+h9B47h9/uEsruPaU13SsYsc9a6mo77L9yOeN0+ixbmSBCS75q/oHNMBomIQ==
+In-Reply-To: <20261205063950.2525443-1-praneethb2002@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+From: "Coly Li" <colyli@fygo.io>
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -73,71 +55,94 @@ List-Subscribe: <mailto:linux-bcache+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Disposition: inline
+Cc: "Kent Overstreet" <kent.overstreet@linux.dev>, <stable@vger.kernel.org>, 
+	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] bcache: hold invalidate_lock while reading the superblock folio
+Date: Tue, 8 Dec 2026 17:43:44 +0800
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 09:43:47 +0000
+Content-Transfer-Encoding: 7bit
+To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
+Message-Id: <axfPqHnbdf8gynkz@studio.local>
+References: <20261205063950.2525443-1-praneethb2002@gmail.com>
+X-Original-From: Coly Li <colyli@fygo.io>
+X-Lms-Return-Path: <lba+26b17d153+b80ed7+vger.kernel.org+colyli@fygo.io>
 
-register_bdev() queues the normal release path even when
-bcache_device_init() fails, so bcache_device_free() can dereference an
-ERR_PTR left in d->disk or double-free stripe arrays the init error
-path already freed. Clear d->disk when blk_alloc_disk() fails and skip
-the uninitialized resources in bcache_device_free().
+On Fri, Dec 04, 2026 at 10:39:50PM +0800, Praneeth Balasubramanian wrote:
+> read_super() reads the superblock folio with mapping_read_folio_gfp()
+> without holding the mapping's invalidate_lock. That function documents
+> the lock as a caller requirement. The read path allocates the folio using
+> the mapping's minimum folio order and the block layer then fills it with
+> buffers sized from the device block size. Both values must stay stable
+> while the folio is allocated, inserted into the page cache and read.
+> 
+> A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
+> which under filemap_invalidate_lock() discards the page cache and installs
+> a larger block size together with a larger mapping minimum folio order.
+> If that runs between the folio allocation and the read on the bcache side,
+> the reader keeps an order-0 folio while the block size has grown, buffer
+> allocation for the folio fails, and create_empty_buffers() dereferences
+> the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
+> impact is a local privileged kernel crash.
+> 
+> Take the shared variant of filemap_invalidate_lock() around the superblock
+> folio read in read_super(). The page-cache read paths
+> (filemap_create_folio, readahead) take it shared as well, so this matches
+> them. The lock is dropped right after the read and the folio contents are
+> parsed without it. Nothing else is locked on this path, and the lock is
+> released long before register_bcache() takes any bcache lock.
+> 
+> This was found by an LLM-based audit that checks code against the rules
+> stated in kernel comments.
+> 
+> Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-Fixes: 224b0683228c ("bcache: add proper error unwinding in bcache_device_init")
-Fixes: 74fa8f9c553f ("block: pass a queue_limits argument to blk_alloc_disk")
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
----
- drivers/md/bcache/super.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+The patch looks good for me, I take it in my for-next.
 
-diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 97d9adb0bf96..713822afd6cb 100644
---- a/drivers/md/bcache/super.c
-+++ b/drivers/md/bcache/super.c
-@@ -872,25 +872,24 @@ static void bcache_device_free(struct bcache_device *d)
- 
- 	lockdep_assert_held(&bch_register_lock);
- 
--	if (disk)
--		pr_info("%s stopped\n", disk->disk_name);
--	else
-+	if (!disk) {
- 		pr_err("bcache device (NULL gendisk) stopped\n");
-+		goto out_destroy_closure;
-+	}
-+	pr_info("%s stopped\n", disk->disk_name);
- 
- 	if (d->c)
- 		bcache_device_detach(d);
- 
--	if (disk) {
--		ida_free(&bcache_device_idx,
--			 first_minor_to_idx(disk->first_minor));
--		put_disk(disk);
--	}
-+	ida_free(&bcache_device_idx, first_minor_to_idx(disk->first_minor));
-+	put_disk(disk);
- 
- 	bioset_exit(&d->bio_split);
- 	bioset_exit(&d->bio_detached);
- 	kvfree(d->full_dirty_stripes);
- 	kvfree(d->stripe_sectors_dirty);
- 
-+out_destroy_closure:
- 	closure_debug_destroy(&d->cl);
- }
- 
-@@ -969,8 +968,10 @@ static int bcache_device_init(struct bcache_device *d, unsigned int block_size,
- 	}
- 
- 	d->disk = blk_alloc_disk(&lim, NUMA_NO_NODE);
--	if (IS_ERR(d->disk))
-+	if (IS_ERR(d->disk)) {
-+		d->disk = NULL;
- 		goto out_bioset_detach_exit;
-+	}
- 
- 	set_capacity(d->disk, sectors);
- 	snprintf(d->disk->disk_name, DISK_NAME_LEN, "bcache%i", idx);
--- 
-2.25.1
+Thanks.
 
+Coly Li
+
+
+> ---
+> 
+> Notes:
+>     This was found by an LLM-based audit, part of research at UCSB SecLab.
+>     An LLM turned a kernel comment into a rule, and three LLM votes checked
+>     the code against it. The fix and changelog were drafted with GLM-5.3,
+>     then checked against the source and partly rewritten with Claude Opus
+>     5.5. I reviewed the patch and take responsibility for it.
+>     
+>     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+>     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+>     reproducer. I did not write a reproducer.
+>     
+>     Other in-kernel readers of block device page cache, for example
+>     read_part_sector() in block/partitions, also call read_mapping_folio()
+>     without invalidate_lock. This patch only changes bcache.
+> 
+>  drivers/md/bcache/super.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
+> index 97d9adb0bf96..50b36067d639 100644
+> --- a/drivers/md/bcache/super.c
+> +++ b/drivers/md/bcache/super.c
+> @@ -171,8 +171,10 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
+>  	struct folio *folio;
+>  	unsigned int i;
+>  
+> +	filemap_invalidate_lock_shared(bdev->bd_mapping);
+>  	folio = mapping_read_folio_gfp(bdev->bd_mapping,
+>  			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
+> +	filemap_invalidate_unlock_shared(bdev->bd_mapping);
+>  	if (IS_ERR(folio))
+>  		return "IO error";
+>  	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
+> 
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> -- 
+> 2.25.1
