@@ -1,70 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735044;
-	b=y6UeGDVu+ObwANfLONIKkAjd3OiYmmdRMnRONX5D5aCedTJGeNQxC5A+AggRUFDxRrYH
-	 zhCdFeJYQiRBPNYevqjHYCG7JgU0gbdwuC4BFrwRzJZQHXbb9+RJUDbuEYUPmlwoQ/da1
-	 ivyqEYKojcBqeW6UrkRi7Gy+Anl5kSU4YCPGd2mLA/4yvUfifQ1ulByLHrM6UrOnAX0fv
-	 dLrlnndS6OIoSHU6i/2rPPvEBdPlrT/NMSrsXK7mPoZ755VKZlW6V1ZdPdoUqw1ZY35NV
-	 ngFxGJjDptpf67Fas8He6t4GQj8MCw1I1ASt0unl/Q4kqCCB52z40wM7Q5J+S9Ac/Hw==
+	t=1796786521;
+	b=xzcUZiZ50+QVtZwr9sDVLsTDwv5B7Vn76ST5ykfeZ2ioof0CfCpQqRK2V5zDE5A8YAEl
+	 Lq3kK45j54qoyDAhtVjH7FSjpeyO7bmOWD+NDEJGsLauv3by/xQNDO6ybkjWr+h5L3qN9
+	 pZd4+mgG5U4XanxzBXEd6YBup5fRz1BoYHy54FO/Z/IA4NpCHCm/Rux5LiBPMbLxlLU1h
+	 8jaxl3sQG1wnsrXiJFiQ3+y+VsunPSPng4Abvtbo0EDoPPkvzvtS6WCnNfTv0ilbd4G4W
+	 28QAXRd2ivo4eA1XeRNW9tzOVwaTFv2hsRE5k0VeuM2Fqop3fkkJtS+zvTwFXuCGvjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735044;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z2I7ACD/rIiRboM/nNl97ECrclNNPJUHrT1VQor2SXI=;
-	b=Zp9OYgUeXtNO2KSPzjlpi0pyQNw1lit+i+ml0Z0FlCnEp0TswIgctWxEDI1GgqihbtCY
-	 5ahYuXq7uUBxRl81KjeVYaPFYZTgCyLtITDcN60FWIJUGN9Yyo056qmzid2I4k5aChWpY
-	 IQVky9fT5J5aMaZoj8RgN72cEjcJtPkuOJRcTv0Ns4Nm+mekINwwkSAgpYjwRbe/btNB/
-	 jdnsyM+29JQj/ayfExuIsSwnQCDiJIjtqzUksiEdyVsGU4VwMd/hj3Ts0gzwzHQB+Uyl6
-	 k360yc32z/gxATXNyzj+kCPQ2c6fVWHjPAk+mebU4s5jeSwg4RVED0oCsmeKngfA9Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=pLOgC3djJl3oukpoatcKqk6nPuITEXwjttcIs6i93yU=;
+	b=xQA+p36t8ED1gFPDFFM3pSPMN1Ij24n8aU0BGYpSC7EEBgGQftds8Fy+X8+3HT2lIj7X
+	 XxgdyMXiOpyXF/zo7oZ4orioAnBoP87/Xr8vplt2d2B2bmizCP3eT2v0Q8n+waWHTxXbW
+	 5/cCWdoFKcL9SqpBAzbATHW7MYkf4LyYpavNxAW0mrOuZFVqqRkQxvuEDDTbnvCk81grQ
+	 nPBd5LDbS8VXrDwwW/SQzXGFXukYlJfRIHSJrpPFXxgYxQcyAO9tF78YclTdTG9J+g6ZH
+	 U4kF6CdyE+QcivjAK3gsVzuDFOrXSvn4tHpoeUzzqD4m8L033cehGxxLFD2sYoo5RDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qwnqFRUE;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3498606A31D
-	for <linux-bcache@vger.kernel.org>; Tue,  8 Dec 2026 13:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3498606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: d28c75e2f30711f19a56ed5b684f684d-20261208
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:37aab517-918d-4071-af78-feb6ea7b3510,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:37aab517-918d-4071-af78-feb6ea7b3510,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:2acc6a2e6bfee07345879f9dcad70064,BulkI
-	D:261208210357RBJBT11F,BulkQuantity:0,SF:10|38|66|78|102|127|153|850|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
-	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
-	ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d28c75e2f30711f19a56ed5b684f684d-20261208
-X-User: sangyao@kylinos.cn
-Received: from localhost.localdomain [(114.244.3.119)] by mailgw.kylinos.cn
-	(envelope-from <sangyao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1865140666; Tue, 08 Dec 2026 21:03:54 +0800
-From: Yao Sang <sangyao@kylinos.cn>
-To: colyli@fygo.io,
-	kent.overstreet@linux.dev,
-	axboe@kernel.dk
-Cc: linux-bcache@vger.kernel.org,
-	djbw@kernel.org,
-	himanshu.madhani@oracle.com
-Subject: [PATCH v2] bcache: avoid freeing resources after device initialization fails
-Date: Tue,  8 Dec 2026 21:03:48 +0800
-Message-Id: <20261208130348.2373340-1-sangyao@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874D2606A687
+	for <linux-bcache@vger.kernel.org>; Wed,  9 Dec 2026 03:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874D2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qwnqFRUE
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b589050416so646078c88.0
+        for <linux-bcache@vger.kernel.org>; Tue, 08 Dec 2026 19:22:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796786521; x=1797391321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pLOgC3djJl3oukpoatcKqk6nPuITEXwjttcIs6i93yU=;
+        b=qwnqFRUEYGkdCr6MDDWEpRoKgs+DsGt0Y988m9OdZSdaiMIcUDf2kKv+sQExVZUJz9
+         bYBnS2faaCmvncbPjRvg9W2RrQGbZB+lTq2DywqJYf1vL1Kpx6tE/T6h11Jx3rwI9HB/
+         HE5BXCnWPFVWeG5cbgB3ZAwJ6BMvkOZe9txvowTGXNZ7W+bh7MMkr8cWDqZukMsbRv8h
+         vHakhlY5KjUc4ePPY9VJ78Y9pwgYf5Ms6Zhxec5Ko58Oe1JsIr6T1kw3sOwgZ7P1hoEQ
+         2TZN1XQgh6p52JI0Zb9x1qjt+5PeddIrSu+Kb2SnqRG89Xn1xNq4DeJCxp2Wg8aOsfe/
+         mjcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796786521; x=1797391321;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pLOgC3djJl3oukpoatcKqk6nPuITEXwjttcIs6i93yU=;
+        b=neONCGXTKTyHO2EwUXOR3HY1NFzkqHrz5Uj3o/3W1G5cR5w1LoQpYct8lWHNBSajZJ
+         AHmMCAMqwxeFdrro/l46XKPyaMLA5G34ZKCTji3vRW6QgIJeGg5VlCgdFBz219y/IAsX
+         3gq1jGcAVP32E2wU9G9GEGhAY7Zs5uU/6HAAj9WMyGIo+V42Q8hlUM8OZzUcPPkr99mX
+         rtWsMQFUV7l9AgMu6eKVZ3NrCLGZF20q95CbAqPecH3bbI9IHtCdStLzoOMClr8rHrYg
+         7c88FYrRUaGoKNW7X5NyxaucS88ZBVVgySNo0hA1sUYSDj3MOY3hCakoCa0VrjHHBdrw
+         Lq+Q==
+X-Gm-Message-State: APuU4Z/CQLWp8yxQeX9CShZs7e4UqDY2wb7I/4EzqOjR6EVu9nFyXtDz
+	Eif7h2S2TMrWVZiJUbqB3r/KLZhYR9tKP5mu/yFz//IVfnzfp8D1tc34sg5w16sBaPVwDTvo/Mp
+	6L2qQFvw=
+X-Gm-Gg: AZFdTZfvU/tIPHsAcwIJsOCk2eUmhbmIpfQbqz3E9gljkY7BKFzLqpln4zdnivlJw0M
+	Nb1Q9+S2PdpSH8ciLZBdGZxdDOKeKzrd2o2+K07FLvPvnLMqp1+3/oZkWhjb7V1hTi+RSNheR1a
+	DYmvJ1luismlJkxmAKLoBhGlC2rn6s6/vQio+g5DruZy6rlQbBSg3VxwCOkP3AfRTBfE48nmHhe
+	6HORs+5Kv00zn9SVjz39RP5jtRjMWTI5G1E4FB35dyKL5pVxvXg6wBbIS/mdVWiZStzTlrs6lTO
+	eKQeZDEyiVbQ5WMGGJjKZF7CkbOHu8V/7N13jEjpC3AVat2ZmpHkEVsnTAiHNFKI5/rEx1plRwH
+	XKzgMVp9kMII9OoYa277m6EYeBL4HoNCY0WkcrTyIhR4pGQnvz0CkbjUuyxu2ij2u1t1oSDgNRm
+	UPsRUGXvyYLoBISB1Qq9hs4BQzCuXRDphpemhYlx8qSYfSlJr5O/+INjFgnas6Lxm1okBJ76c5F
+	D4mPC9q3EeJzXbkIjBY5aeHx0vqTgITT5KQYhitRp0R6bPjIUk54MZ8Nhu4x4S0DUltB/TiCk4l
+	T314kKqebrhNAwqTNU8umgWE22Hbg69+ecNd29iiFTBOX5dJYNhIk79MzCNtRh+d5fm0wVHK4Ow
+	Z57L1sixMNckyZsyQG3UnFi75v9KGy9fR1P97jyXqZ/o+2D0u
+X-Received: by 2002:a05:7022:ea54:b0:1b5:22d1:1eb5 with SMTP id a92af1059eb24-1b5fe884bd6mr967496c88.37.1796786520549;
+        Tue, 08 Dec 2026 19:22:00 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.21.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:21:59 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: colyli@fygo.io, kent.overstreet@linux.dev, 
+ Yao Sang <sangyao@kylinos.cn>
+Cc: linux-bcache@vger.kernel.org, djbw@kernel.org, 
+ himanshu.madhani@oracle.com
+In-Reply-To: <20261208130348.2373340-1-sangyao@kylinos.cn>
+References: <20261208130348.2373340-1-sangyao@kylinos.cn>
+Subject: Re: [PATCH v2] bcache: avoid freeing resources after device
+ initialization fails
+Message-Id: <179678651972.15559.10618166508242066347.b4-ty@b4>
+Date: Tue, 08 Dec 2026 20:21:59 -0700
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -74,59 +100,29 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-register_bdev() queues the normal release path even when
-bcache_device_init() fails, so bcache_device_free() can dereference an
-ERR_PTR left in d->disk or double-free stripe arrays the init error
-path already freed. Use IS_ERR_OR_NULL() in bcache_device_free() to
-skip resources already released by the init error path.
 
-Fixes: 224b0683228c ("bcache: add proper error unwinding in bcache_device_init")
-Fixes: 74fa8f9c553f ("block: pass a queue_limits argument to blk_alloc_disk")
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
----
- drivers/md/bcache/super.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+On Tue, 08 Dec 2026 21:03:48 +0800, Yao Sang wrote:
+> register_bdev() queues the normal release path even when
+> bcache_device_init() fails, so bcache_device_free() can dereference an
+> ERR_PTR left in d->disk or double-free stripe arrays the init error
+> path already freed. Use IS_ERR_OR_NULL() in bcache_device_free() to
+> skip resources already released by the init error path.
+> 
+> 
+> [...]
 
-diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 97d9adb0bf96..97924e772532 100644
---- a/drivers/md/bcache/super.c
-+++ b/drivers/md/bcache/super.c
-@@ -872,25 +872,24 @@ static void bcache_device_free(struct bcache_device *d)
- 
- 	lockdep_assert_held(&bch_register_lock);
- 
--	if (disk)
--		pr_info("%s stopped\n", disk->disk_name);
--	else
--		pr_err("bcache device (NULL gendisk) stopped\n");
-+	if (IS_ERR_OR_NULL(disk)) {
-+		pr_err("bcache device stopped without a valid gendisk\n");
-+		goto out_destroy_closure;
-+	}
-+	pr_info("%s stopped\n", disk->disk_name);
- 
- 	if (d->c)
- 		bcache_device_detach(d);
- 
--	if (disk) {
--		ida_free(&bcache_device_idx,
--			 first_minor_to_idx(disk->first_minor));
--		put_disk(disk);
--	}
-+	ida_free(&bcache_device_idx, first_minor_to_idx(disk->first_minor));
-+	put_disk(disk);
- 
- 	bioset_exit(&d->bio_split);
- 	bioset_exit(&d->bio_detached);
- 	kvfree(d->full_dirty_stripes);
- 	kvfree(d->stripe_sectors_dirty);
- 
-+out_destroy_closure:
- 	closure_debug_destroy(&d->cl);
- }
- 
+Applied, thanks!
+
+[1/1] bcache: avoid freeing resources after device initialization fails
+      commit: 9176a511ac729b0883ea031c78d236474bf4d51a
+
+Best regards,
 -- 
-2.25.1
+Jens Axboe
+
+
 
