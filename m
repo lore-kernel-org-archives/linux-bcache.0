@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270581;
-	b=i5/clcc2qWi89RAvjPCuXv8Y6WkYrL5Dst2+Fcp2td8ot6u0t54Vh6F8DjObJZ83RK2+
-	 gB+Xw4VsYdaIlQxYp0rx24OwwDSFSBeKHLY7ohw7FqpzY9ENEcOVg9naA3kkqzXhJGs9K
-	 MmZOMHjRgqoep4XKg6itbPKpblmINS6HKhLDKcbwDWmEz1YNb8TmUaRLN/m8Mj7lZaz3b
-	 /uUECo9Rd+kPiPf0/Exv+ztHcxG0U9y+87DSSh/J8JO2kTvHse5kEnWLIruV9Aj02VOPb
-	 jNeELqcqsYrRv20ZrO70HBBaPihT4iwNBl5E6dooZuwPCSquZFn6LezsWie5l6nnZ6w==
+	t=1797270582;
+	b=LA0A47owhAvr/4dqkM1+HrI2qh/eSYCkfmFmvWkGoVtShH7bUXR1EvNjPiTJdKzvBNF0
+	 3mtLnU9/b7r4ocsyg5lEpOp1N+vOA3U1GqjG/wy/6xndncOYPsIKmdvRG9noNPcgo0Ojp
+	 fC3qfq2FWhjid//SdJveadW6YsiTuS2U7Q6ifWNAPjbK4+3GADBIF0MQAwrH3viwgTe8B
+	 BM2HhPuva7z7YBziCpxglnlEXaDALIReF9zUvg44lnX91zsFDalbQO8V7T3iCIVpRu9qv
+	 UJYk7ARMlOLcQUIHcdJsWX1n/bg2ztMbPzLqBa3Fb6wByg76zaZ3+64shvduDSuuVlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-	b=o9WDDkG4zFwZ52xsUhQMjQ0I1fCKSn6pXgi7P1abW/4H7P2UDZ1QmC8nYf/75RYc1R4p
-	 cgWchUfa27zHAGoK85WV4zAPUAfoXnThj+yKIMU+u/bIbByvJtWRZ9jB+wFw1FuakPjSK
-	 rtt2FurkDHI1XIwv/f+pDuyJv/yrmgsJMEKBu72TyDWkojrrubjNcp2tukxaapV2LUsNw
-	 RoM3RbKjxmvJ+Vps8Ugi0LsT3WTKMg5XYtRuqKihGM+diHcWeqAvFO2v5YXWr92UVsgMm
-	 ariMScYjsoo5uLozMlH4b1XN8n3qiKYBQSL3Lwnn240e72M16QP/Zb4GlGyq8lhS8Ig==
+	 Sender:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=aT+WHJMuX2T74zTVjsOtN99jWGyZY3Z4/GCQkdOfWTY=;
+	b=p+/OZjkjmM2kXhvN1vQXsBgJMJQ95FK4bluIYeIOh3u5QYghzM3SOQTHju6zwfFIlW9a
+	 iCbR5JJ1rvgoLYMMLbK0b58Njt4wqnrJAZ/YGAKfNea/84l+owPbOF0pSiuM7MmOXr62L
+	 287RNgZfcrOTYdSWMZib67ndVjfw46FE5FrJISjVa7IflenAq7Taf+g4Sdh49MlfC/vpQ
+	 NjrvuGKu1zstIsNckWEDoWB1RTgcKJ5TQ9GR2gIDM9bh6zmKiRTC6TUExez1mhKlH3C86
+	 fQ7ONslc/I5UTsrh7egurvavffL+u+7GaNTZqYpBESqii4Nbiu/c4ilax6IiQsM70bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci1IvRp;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyOcgs3F;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72653606A31F
-	for <linux-bcache@vger.kernel.org>; Mon, 14 Dec 2026 17:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72653606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72558606A321
+	for <linux-bcache@vger.kernel.org>; Mon, 14 Dec 2026 17:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72558606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci1IvRp
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55abbe80d3so651201366b.3
-        for <linux-bcache@vger.kernel.org>; Mon, 14 Dec 2026 09:49:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vyOcgs3F
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55410acdb0so489073666b.1
+        for <linux-bcache@vger.kernel.org>; Mon, 14 Dec 2026 09:49:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270579; x=1797875379; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-        b=sci1IvRpbwDlL5LDwdtxkvrWHcRnB5NzwBBKfw+IPfzlCLvbpax82aX7U1ZUSTWOOJ
-         93TAmwB+RGMZByuYwzgIiPR2UAH5fJrS9xRvd1avvihXitvrpaDGpRMoNB7r1VDCWcuI
-         fXY/Z2KHUA5B/tL6+Cbi0m6uevE2DsP9Fw38/P07qpkdDrLMxRkcloq4L98JjJMfsjDO
-         zvmSjHy5t5NMZCafNpJH62fBJJ4Y8Fdeov5YMhSoK1zQEeiYFyhbboNt1V2coQKo7Yx1
-         AlO+Z3NJKVREH4lo4Y4j3nQPimVEdfGBBVQxFeGGC4JOOMcCfC3HMuGS+U9hNLls0KA9
-         Tbjw==
+        d=gmail.com; s=20260707; t=1797270581; x=1797875381; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aT+WHJMuX2T74zTVjsOtN99jWGyZY3Z4/GCQkdOfWTY=;
+        b=vyOcgs3FgsW6gWvFWmPTN/yLq8P59+M/7s83u+4mJJcbMLgbZTLEmfKv4idFFLFEVZ
+         OL2iohCTvHJG9YYI0OgMkrBxogI3XB7T2+oCO7aCX07nzT2saWuZdyGdI3GPkDXijS/o
+         /XOUHRvcHqQ3x0WwimewAlhB6fQ84edRgWcdyE6HTMIJJnQEkENRFsEA8gScYb8FIsRv
+         QwHQUafemfHkVVdm+52wHbtO0f2mOGFa1a+KsQd4r2xzHzylQ2f1QaUxy5XemapJqU5p
+         qwzMjZQXKctWYbkFzWgEe0Ll8kEvp9c3AEwH6wrRLNsAxdoEht1puy6MDjxSDAvGNQx1
+         1WdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270579; x=1797875379;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:sender:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-        b=avevZ+f4JxGn+lVqS2/F6654lqmVjU3vOrgpM5Bdhy0TfZlE3s309i/QlCOt5ASdgD
-         m5S/Hw+yTsiaL2Wlkactcez0IUoYdxYuTFa8arT7KedV9Z5hVtv0fceiRskQNLclF4J9
-         TzdzAPUsAmNXsZta/40ze3Q+f60aI6SKOMNhXSXyFdQUP0CAmXln5XAcxtZMEiILBXC0
-         hjurP73lc1qDa2Nh1FWiFQLIWDzUbpz4A6mguxGzcK+7ZDmmeT5r20Pi8kKap2BLY7Cb
-         bVkO7E4VnjS5fZQ5mt3NyO3Vin8FA15mIRDfLGcAPUxJty5AtqyBugrPNClpmLFI4Whf
-         74Lg==
-X-Forwarded-Encrypted: i=1; AL+hErFHGya/2yCKbPGew/sq9eD4Gt7G97JUX0SPiSFQOLHUqTrmPywMBl+nu5b5tBS4AUlELEiq+YgrhH0u1C0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//IXu5SnxcvQVPj4vRynAxns1rTeYSIMnEfBoNJs/KuvqX1U7N
-	XPC+R4pNcsgkpV1C9rrXWJoB2v1H9qLWRYvhhEA1CmOezVCcZM6srGhC
-X-Gm-Gg: AZFdTZffZNmzYeXQVtoM5WQGJxM4NPIWXDrPrxZ0NspvOnBv2H8X13lxOSQnzLwQWDz
-	nokyuw7jj4t9d4MF05HYJiKhKHxOvYlSF0sYrTcN2K1PXDv4ut3fekwZxKpXUo/Lse20Okl9itd
-	/7WBQ4IaQPn9gMAovNDA4kizqbLCLTvsRRD8y7pNs4KR95UTB6v+KFWPOqksfuXmxcVVkysUlpv
-	1UMB+NUfOqldVz7Lue/lQmThCrX4UVp3FnMn42Wb+pFMm9oOo/Id8Y1ae/4YGhS6T3TwziLwqLn
-	zHGoqQ/oNGme20HecTKj8p8Qb0uAi2u3N/r1oXjkTZJkueXeIt32k3zFyu4U7cwQUaKIDf5gJly
-	su7zVbZpydAlKGdqp0pT4xQNrziNpdC3dkkQnFhwvkLE/lUHldCCAhWGlAc6zFF15MnF37sb4Lk
-	oUwf+2sI/3Ahr4ern3/JIBwOwtqF8HANmLL1lPdXMsScCs42DP9/zdIXoY8wZjAWKYzFBAe8xrk
-	b7BoadXgvZPI382ZjPU7adffa64TJaIf1vxK7LqU4Os+93ZO/cvyk+enARIT9FGBoCPyjLkHPvx
-	/2UeVnq5k3cbtj0dXyWVbd+rvpet0Qm4ruz5
-X-Received: by 2002:a17:907:eb0e:b0:c55:f461:21f0 with SMTP id a640c23a62f3a-c55f4612bd6mr326497766b.30.1797270578733;
-        Mon, 14 Dec 2026 09:49:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797270581; x=1797875381;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aT+WHJMuX2T74zTVjsOtN99jWGyZY3Z4/GCQkdOfWTY=;
+        b=HlTmiyNXLZ6ht0oiHC3D2MrTnrwsnwVDWivB4PsKOH6P47rps8aJpTLI5b2Xcor9H+
+         6loWEMKnjBgWxmlUuCUOnOs2HmtjvD8pbPxd2LFtMXFgY3OizeWXEv1oBZzyg0TUURR+
+         qEPbzjwCMAbXaAVeWecoW7JRku8trdLrJmGGVw4aKCYmA45XewZ12vvsFz/V36HqSKty
+         0Z+k4Da9C2HurUf4kRVFlt19BThMtmFhmna3fduKPKnH4bgN3UGOhyNc+4tAodLks+ae
+         0CAIGJC2sNKBdb+0PNrmKmPqYRv14GFaM7/3lMbTPyyl4pAnDsc8h3nzlS7gOll12ves
+         GjwA==
+X-Forwarded-Encrypted: i=1; AL+hErHBWOLTacHhvRrKUuWHtDF+PSHbbOxclzlQdr6GJdRaSyUzdQvvO3r8Er3mwFl20oCMpFXi3On7EdC9wd8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OqbsDqI2hdHlauGRM/XLMbq41bAc0d+PTK7XOU0m2RIYfk2lf
+	o1od0HSPq+KCR0bZ0Xd6pEFmU3lA+QoRzdAiObidz/IrLyL2xQbzp+PV
+X-Gm-Gg: AZFdTZcUa+WbrnQIxIe+u3dAXteAWlsEFuI66d88Q9USQuWPUub+Ms8adBmN0ZdAToj
+	WEhFGR1NUNdQONB4R7WQS4j80pzyDeX3+zrRGqgZPWbwKC1rv3FveUiGDvK1+g+qu23VJz395cT
+	69UnIZO22ajFNOxTYtTg7NMZq/bKrssdhQ7Iatehoh62+zFbG++x8ogZKfuJXj6v31Mr3a4uf9s
+	catzP71djYYm3Jt6NMp1/BEeI6OiKzEzuIXbJCFD55IefDkez6enIMVJXsh/YhUqBi+k3n5MuM2
+	CX7lRRkbYAuFfrQB+HgDsyy7qVj5NzuIxbffXTD5wQnTm+BjteRIgSBVppRFRYA1qt8ArPXooT1
+	fNeggZW32TGmYz0hXcMHmh3i2pJ/19/eXtTiHxVF17osSk8YXbR0ldwIu97FeQsQz6S1B2BBS5H
+	nAMY9lzU92V8wivE+u4Mu32u2zsHkccr6kAYXMO2v/TcL3W5jYZvZy/VcZ6uzMqKW+l5Prfk0Dz
+	FCbJOrPsIgOTnxlhVTwZvxURUwIGHkkM2CkVDxiUxQq3We+4kpN3HjVbVfHC0bJxCBsJ4sSfvtf
+	hax6YT2gD4oQ9BXLARkDQ2z3WF/5hZoxixxx
+X-Received: by 2002:a17:907:86a0:b0:c55:9ab9:970a with SMTP id a640c23a62f3a-c55f3a7bde1mr482751866b.16.1797270580733;
+        Mon, 14 Dec 2026 09:49:40 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:799:3a1:9700:e611:a93c:861:3d92])
-        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017a3e86sm208184666b.31.2026.12.14.09.49.37
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017a3e86sm208184666b.31.2026.12.14.09.49.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:49:38 -0800 (PST)
+        Mon, 14 Dec 2026 09:49:39 -0800 (PST)
 Sender: Torstein Eide <torsteine@gmail.com>
 From: Torstein Eide <torsteine+linux@gmail.com>
-Subject: [PATCH 0/4] bcache: fix integer wraps in the congestion and
- writeback rate code
-Date: Mon, 14 Dec 2026 18:49:25 +0100
-Message-Id: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
+Date: Mon, 14 Dec 2026 18:49:26 +0100
+Subject: [PATCH 1/4] bcache: fix typo in the fract_exp_two() comment
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -96,62 +95,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2WATgg3+inhItttmBVPZbUUo/
- XcTPb6ZebODkjApXLsdhN6svJQK9tQB5lhmMjxWBte7i3XWm4QRM5mJP6TGTd6HEMZ+GBCq8hL
- 6FdW43f+sW3oQru2jLVJUMkliwdyiRXjmcn5GXUngOL48vHVhkAAAAA==
-X-Change-ID: 20261214-bcache-fixes-2f44888d077c
+Message-Id: <20261214-bcache-fixes-v1-1-03ff58036674@gmail.com>
+References: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
+In-Reply-To: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
 To: Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>
 Cc: Jens Axboe <axboe@kernel.dk>, Michael Lyle <mlyle@lyle.org>, 
- linux-bcache@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>, 
- Zhou Jifeng <zhoujifeng@kylinos.com.cn>, stable@vger.kernel.org
+ linux-bcache@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797270577; l=1535;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797270577; l=1373;
  i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=D47DjdNVZR6MIaVMKiFbpLqwpFsj2l941IyVwbo2x7s=;
+ bh=N4/bXhlBD5ju8DOJHC1O4No3HOotHQA2bdpaaaIBho0=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
  +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QBEOayoYlLfmT/NWJ4xcTyepWbNp6lh1hbmePx0dCSz3TtRtz70Yf3GMsi5O80r5IkdfxG1D8tk
- VPdpXdTe/tg0=
+ QCRClNY0gQC0mXC6P8g2UI5rsdyu1dFO7alC53LTPHkSSKZR3CTd28RtJbi6UzFbBJvokFEM1rS
+ rCKsIc8ypGAo=
 X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
  fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
-Four small fixes in the congestion and writeback rate code. Each one
-applies alone. Patches 2-4 are for stable.
+The comment gives exponent 16, maximum 0x1fc00 and intermediate
+0x7f0000. The correct values are 15, 0xfe00 and 0x3f8000.
 
-1. The fract_exp_two() comment gives the wrong maximum. Comment only.
-
-2. A writeback rate sum above INT32_MAX wraps to a negative value, and
-   the clamp gives the minimum rate. Coly found this overflow in review
-   of the 2025 "low rate at the tail end of dirty data writeback" patch.
-
-3. A congestion threshold above INT_MAX, which sysfs accepts, becomes
-   negative after an (int) cast. Each cache I/O then counts as slow.
-
-4. local_clock_us() is 32 bits and wraps every 73.3 minutes. One wrap
-   after a slow I/O, bch_get_congested() sees that I/O as recent.
-   Keep the times as u64. struct bbio stays 152 bytes.
-
-Tested in QEMU on v7.4-rc7, also upgrading a bcache made on v7.4-rc7
-and going back.
-
+Fixes: 3a3947271cd6 ("bcache: Clean up bch_get_congested()")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
 ---
-Torstein Eide (4):
-      bcache: fix typo in the fract_exp_two() comment
-      bcache: do not wrap a large writeback rate to the minimum
-      bcache: compare the congestion threshold as unsigned
-      bcache: keep the congestion times in 64 bits
+ drivers/md/bcache/util.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
- drivers/md/bcache/bcache.h    | 4 ++--
- drivers/md/bcache/io.c        | 8 ++++----
- drivers/md/bcache/request.c   | 3 ++-
- drivers/md/bcache/util.h      | 8 ++++----
- drivers/md/bcache/writeback.c | 4 ++--
- 5 files changed, 14 insertions(+), 13 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-bcache-fixes-2f44888d077c
+diff --git a/drivers/md/bcache/util.h b/drivers/md/bcache/util.h
+index f61ab1bada6c..a0fcb7b91427 100644
+--- a/drivers/md/bcache/util.h
++++ b/drivers/md/bcache/util.h
+@@ -541,8 +541,8 @@ static inline uint64_t bch_crc64(const void *p, size_t len)
+  * The return value is 1.mantissa * 2^exponent.
+  *
+  * The way this is used, fract_bits is 6 and the largest possible
+- * input is CONGESTED_MAX-1 = 1023 (exponent 16, mantissa 0x1.fc),
+- * so the maximum output is 0x1fc00.
++ * input is CONGESTED_MAX-1 = 1023 (exponent 15, mantissa 0x1.fc),
++ * so the maximum output is 0xfe00.
+  */
+ static inline unsigned int fract_exp_two(unsigned int x,
+ 					 unsigned int fract_bits)
+@@ -551,7 +551,7 @@ static inline unsigned int fract_exp_two(unsigned int x,
+ 
+ 	mantissa += x & (mantissa - 1);
+ 	x >>= fract_bits;	/* The exponent */
+-	/* Largest intermediate value 0x7f0000 */
++	/* Largest intermediate value 0x3f8000 */
+ 	return mantissa << x >> fract_bits;
+ }
+ 
 
-Best regards,
---  
-Torstein Eide <torsteine+linux@gmail.com>
+-- 
+2.53.0
 
