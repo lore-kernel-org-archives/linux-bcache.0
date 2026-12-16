@@ -1,40 +1,39 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398662;
-	b=3/lJgg9Gj5SW1ruB8az/I4/w8SEAj5doIEnuGlBd0RR7LIT2VOrIn5vsW5iaokJED6/3
-	 1CLqvwtTmlj8zJbhAKlL4zxF/CvEc5/mCBTX30mK92fXi3o+8PuMQvWA9Gk4nSEiv7dvH
-	 CHbNriEEBYUhXgshAgLZ5ctipPZskhYVL5qPqu3yofxn4UHqpREclB9FeYmH9JkE0LO33
-	 AswYCxfEJEq8qOJ+DscI/A6sWaxFUE2GN0eST6u/e6Z24lZNMNv5oNBsXA8qL50PAEjmk
-	 mzO3doM5S9Esgc1G8+Q1Y97pUXW9+doYtsN1x0/J/9H4hEeGBhRemgJzpTAzx6rBkNA==
+	t=1797398658;
+	b=oatqeJGSolJ/SmE0VAMcMjcUYTuKycKGluPJjuXvBzthXGwWZCUhvjuyPipMJFd29HuW
+	 JwsN7SsaT3xZIL9bFzdYteH9gwl3o0m9edg4RFHebRCv0IJpKWjcw49zoDGItB5dqaFfK
+	 mP1sCzzA3PbBy2foAA7Fg7Y4hPtXhgVQSfDJF76j13+Ngf7GFzkCf/jJSCOD0ti0g9LJo
+	 zH1kAP5A7edou6yq00f2RGHotIKuRnSFAxnjQ59Rh66lWRisk+ta+AwG6jvLzBRyuItt9
+	 P9Cc5Y9nRUicCh1z0W62vIXBpzRLa1YmPJdZbbgsHmKOrP+0wg7LehKM/8sCAjyPVAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398658;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=zaBYglH12HRIao0gWWW1JZRwhZKUngj46edLqKlE27Y=;
-	b=Iv4z4wnwLqylJx/lCAAalpAWaHumqEul3M8RAq9E9Hun8yH/liY8BIn2xhLvTXBpWOmT
-	 SpQjZYgyV71pZTVb7F6wMWMG0vqPPeUoe2D+n9K1NWzSWIjyJgRPbI0ybDiSGr2VTHFPi
-	 s33onPWf9rybWcoMXbqV8xU5HWGFeBYdJLvMB1Faf+4T+cAxzkCOgymZLylvDVcHrOXXm
-	 zpCr5ki7sxHtd9iqHrKm3pRzzd6w1o2Vt/l9DURHMy5pWM2FzUsFPoxnFSYyNp/Z8eHGQ
-	 g5Z8QR4Dx5Pzj/Oipn9wvGQUggxcW+pEqCmeA4xntcoC57Cd7H4nn5crtU3xKVGCKMQ==
+	bh=rfKwUgwvqHcCwxrg/fw5Naxn9c51FgXq5JaiZJOLr8A=;
+	b=G4CcekigKbMZxPbFokejJDkEX7BmF9Xg7zd9Y/7eahHNgVUqG4bjixMATEeZ6uTanzBs
+	 gN/1SCFlb496N1N1a2CK64UhvfppeiboNGy7u3n8KyjDWJVPQEiDn8Wwvt9jzg7Ra4NQE
+	 Z4qN1adzKqP5UQ0VXLOjUlLn+ZHDs8/DefK+UncCOrc5Ckvt5RB2wntytJFfnLg9S4jz9
+	 AEWnb5jnze/C3VQVfFZ6BDtFv5y2U6W2uW9S9bSMIHQGSbChAPtsc1z/4Lj3YvsPElFeL
+	 /tAskfML9PQNGio2oldFT7EWMMwoGc6AeWPoMQZ4zaEct1eIS9WoBbHn9iezcG5UTaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC88606A31D;
-	Wed, 16 Dec 2026 05:24:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628B81F01562;
-	Wed, 16 Dec 2026 05:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC46606A31F;
+	Wed, 16 Dec 2026 05:24:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04361F01565;
+	Wed, 16 Dec 2026 05:24:16 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Rosen Penev <rosenp@gmail.com>,
 	Coly Li <colyli@fygo.io>
-Subject: [PATCH 7/9] bcache: fix kernel-doc warning on CLOSURE_CALLBACK
-Date: Wed, 16 Dec 2026 13:23:35 +0800
-Message-ID: <20261216052337.72729-8-colyli@fygo.io>
+Subject: [PATCH 5/9] bcache: skip cannibalize spinlock on recursive acquire
+Date: Wed, 16 Dec 2026 13:23:33 +0800
+Message-ID: <20261216052337.72729-6-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -49,43 +48,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Coly Li <colyli@fygo.io>
 
-bch_data_insert() is defined through the CLOSURE_CALLBACK() macro, which
-kernel-doc cannot see through, so the kernel-doc comment above it
-produces:
+mca_cannibalize_lock() may be called again while the current task
+already owns btree_cache_alloc_lock. Take a READ_ONCE fast path in
+this case and avoid acquiring btree_cannibalize_lock.
 
-  request.c:308 function parameter 'bch_data_insert' not described in 'CLOSURE_CALLBACK'
-  request.c:308 expecting prototype for bch_data_insert(). Prototype was for CLOSURE_CALLBACK() instead
+Only the owner of btree_cache_alloc_lock can clear the pointer, so
+observing current is a true recursive acquisition.
 
-Turn it into a regular block comment, and drop the @cl line along
-with the kernel-doc markup.
-
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/request.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/md/bcache/btree.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/md/bcache/request.c b/drivers/md/bcache/request.c
-index 3fa3b13a410f..e7f097346d64 100644
---- a/drivers/md/bcache/request.c
-+++ b/drivers/md/bcache/request.c
-@@ -283,13 +283,12 @@ static CLOSURE_CALLBACK(bch_data_insert_start)
- 		else
- 			closure_return(cl);
- 	}
+diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
+index 51d1b9ef2190..eb5dd1ed217d 100644
+--- a/drivers/md/bcache/btree.c
++++ b/drivers/md/bcache/btree.c
+@@ -865,10 +865,17 @@ static struct btree *mca_find(struct cache_set *c, struct bkey *k)
+ 	return b;
  }
  
--/**
-+/*
-  * bch_data_insert - stick some data in the cache
-- * @cl: closure pointer.
-  *
-  * This is the starting point for any data to end up in a cache device; it could
-  * be from a normal write, or a writeback write, or a write to a flash only
-  * volume - it's also used by the moving garbage collector to compact data in
-  * mostly empty buckets.
+ static int mca_cannibalize_lock(struct cache_set *c, struct btree_op *op)
+ {
++	/*
++	 * Ownership can only be cleared by the current owner.  If we observe
++	 * ourselves as owner, this is a recursive acquisition.
++	 */
++	if (likely(READ_ONCE(c->btree_cache_alloc_lock) == current))
++		return 0;
++
+ 	spin_lock(&c->btree_cannibalize_lock);
+ 	if (likely(c->btree_cache_alloc_lock == NULL)) {
+ 		c->btree_cache_alloc_lock = current;
+ 	} else if (c->btree_cache_alloc_lock != current) {
+ 		if (op)
 -- 
 2.47.3
 
