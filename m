@@ -1,44 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398665;
-	b=StorAtofOym90LeFs7yaIOgOADELrdnvVfhuREuiLRvovsN+VQvbz2wc8DIVk90AxKzZ
-	 0jBp776U3DgIzbTZC65frDB9ub9JfxYdbBvwMI6HHj33al2C0SP8VM4GZ1DmyLfM/+Zdy
-	 ipNWHKN30c9jObog88eV8iAXB6ONcUfTKkOV6/bq2hZr81yqoacFRR8dUmFm6vwfRGdlU
-	 uyHJjQ/CqAcTY14sMggDPQec8lNB3L6kUwXZNhHrxzRF6IA5rAwunSEnplHNTP36X67DP
-	 7mUPcBiCnqDd4Io96ZJeatkQK+poQGMrACzs4fautV3T/r87Ou6bQ4T2QeQM9DUXO/w==
+	t=1797452602;
+	b=12WtOvC9OJDnYkCwHZIXJ/mFry7AdPGPB59bcOYhIMFGchh3lrYZjpqVuLmSDJ93f3Ox
+	 Ds7QoHdwg6n7z6HpQXaviy3o9Uw/jZS9VNAbkzThr5cV4UACaCevm+va4x30WWByz32aP
+	 ojgtgPhEEk8VC/rP4520Udrg/lYxAFLCseM1Tni+0IA0EJCI6zS3aCwRgH/yk0QdRus7F
+	 UBqRwqOgkr0B0kA5mX+WxmQDaWFTh9Z8zhhoM7OTe2nOu8K0XyStc8kpnp8oTcwuimT92
+	 5Z0pjYgIDIsCwY0sTVm4meSNrnyimbSHc5/nhbKnmV6MDeHGcI/Sttdpdjbj0jmCWGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398665;
-	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=nKPHVEy2USW43a5LkRQ1TBFA+wOPICZgl3Eb0gqO58Y=;
-	b=piNbzm1LSaXNWyhKifL5tfhvChl6Q4IeOIu6WHqzgpvJU8Eyk5nklodaU5zEwwfU8JOK
-	 Xvn/+EdhPPVrcjwMhcCabJwRXUXQ9pjfkD0MkkVTrV1pBdQ86O1IvobLwVTzAs1qpp/ZK
-	 T4vrhB1SFgRwkc6LzQseBj7GrqSLlM8xtS0Jvkc9nMxAtn4cbFy+4oOrkmrzKHHvOiCUn
-	 dJnB/K8CPMjwEHgsmlfBDbhLL0kFLtjf82buGZe9KZ6TS7zWb6IwoAfBZv7z8keqF/dFB
-	 bIQbXUDEMTlTV0C3WWW6m+8i06cJGbif2qy1lGjdR+1eCRp4z0wdj5PstAwDUpmnIhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452602;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=p7WPO3LqwYTX60A5NRkQFf2AfsneyU6HDlKIyIGq1qU=;
+	b=awhnZTORLEA0qNAM0Aop+bmW5QTuibtS7RSfk/kQaI0LRVlccAIwyZ7lVi+BhSUxtYAi
+	 rKhZcmKlK8u2Ou9rpYX0PtrA4OKfFaxxjoHYpB3gUGo8ydRSmm4zEKE6NNgT8cWlgb18j
+	 OfCilsu6Uz+ywYCxH8N5VCZE9SboidNouW0XyixKtYFj2h30VEv3GOxv1mOJxYisQEy7i
+	 VMqsZP5lUa/JKNJILSqdGjTUZTU3YWT7OwkPiMS4we5iUSxOpfGhO7lhn+FclKAPMachv
+	 QWybIPDua/X17oZMFGHXamhn6feNyOEAUaEee16vkxbg/dvUD+ewS9pftJ2ybLmTFtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="A/fIApG2";
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6B6606A31D;
-	Wed, 16 Dec 2026 05:24:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A211F01562;
-	Wed, 16 Dec 2026 05:24:22 +0000 (UTC)
-From: colyli@fygo.io
-To: axboe@kernel.dk
-Cc: linux-bcache@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	Wale Zhang <wale.zhang.ftd@gmail.com>,
-	stable@vger.kernel.org,
-	Coly Li <colyli@fygo.io>
-Subject: [PATCH 8/9] bcache: reserve a bucket generation for btree node freeing
-Date: Wed, 16 Dec 2026 13:23:36 +0800
-Message-ID: <20261216052337.72729-9-colyli@fygo.io>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BEE606A336
+	for <linux-bcache@vger.kernel.org>; Wed, 16 Dec 2026 20:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BEE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=A/fIApG2
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-50a68a295c2so559778fac.1
+        for <linux-bcache@vger.kernel.org>; Wed, 16 Dec 2026 12:23:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797452600; x=1798057400; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p7WPO3LqwYTX60A5NRkQFf2AfsneyU6HDlKIyIGq1qU=;
+        b=A/fIApG2W7inDt0PCDlMR9kq0WTF3uoeeBQPhpRKpHoNenXsWdOztEi6vlVNxRR9lI
+         fcHaD+TBTkkPrapwf3C7fghoLA8W1vdm7WAbiro0bkioIk/tL3zyEx19zbcq5lM005O9
+         NKHJHoLhgGpLxL4hjTpYTeq5KpnFS/3GvkD16ocoiDfSjEvpti4izwzC8a7RKXrBaVqW
+         CpsyQmggYXmVMnCh7nMbqQZMlsJx+QJ3AkoEbI+wx6wz7physyGx3AeFliBAFknK7NGQ
+         JvuWpqm3xWD7DdT9IrttvHcJU8lZyK1rtlypeCbf3NOXwXWQ3YIYh7ghzVKN8MVcOsyA
+         M9gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797452600; x=1798057400;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p7WPO3LqwYTX60A5NRkQFf2AfsneyU6HDlKIyIGq1qU=;
+        b=O/tpwkk4FGEKgAmN+eVKKGn2z5Zhypyg9Zb0b2oTedHETBIgrLjYwfKFFtpe8IPwak
+         CIBe+Wddog8lVTLymCErq5nspE8arS7GXi5AYb5Nz0NqUWyYKb3zo3BTxMZRyAp6TVL+
+         I4ty/7RMmuhwxUc8ZwOQVqKnIED97flsYTaEAlcaKWb5SbYjIQBO6C1JFOkkKD614Nda
+         xgNRjwvhEIJx78WcMAiyaNjDiNyDUnqz9KoZCA/g9wW8LDNg9KezesbZ/P52RokWngSq
+         XdyGSGTHywl74oQgShCCvhRFhwFdFh+gFA/v/pgmk6SK2MCddDLxlpeCLyN+tYoKigWf
+         eIXA==
+X-Gm-Message-State: AB4q+uHTrJixdlcFC68LzQX0XljyMdlGWIKVEDBnu325q+Jao/W8njUT
+	jczoNX2zyIOjkkeEND0sb15u0wIPWP4qG8+1IHUI0b6SncLIQ2MNFT3+7wPI2lF8W+L07pqePBX
+	M3lGy7cI=
+X-Gm-Gg: AZFdTZcoTQZz65M0uo4XxuKUKnNBBi2LSsRwDdQM/UKRe8xDz63uRI3i5NTij7m5ueD
+	/82hhakfaPnx2DBQSeELVJ/6l9BZu0nf9hkUaoa8v0LEKtjFtzQoDpNnCrOHw45wccJCWIvHkmh
+	JicBIdQMJ+UYmDoNi7X3ScaaR0kyapoehiEtcGWIvp7nN4RaeDgd42LP/e8YHwP+p/ThpXEGA8x
+	XY1BIgCClvYaOb2izwbA4lV2CUQPSufEFEUqS6d676SwcuiMhjLjIdogjHGa27z9x4hSQddIhHa
+	CJx1N/5wp2RK8ygZG9wPSQ3vBCVPFKpLyqH1hLsdhOo0CrXT6Ks9FBZtxb6g2UFbrpHR8NasiBC
+	r6TWZt3CCwPc7cCj+t0gOJwG7h3T7qIX8j670HnKesPsw0uduIbKvrAfHQk783gqg6Yzbh6TbRT
+	e2cVw6qQPxx8H6rkPVmOM6aH0hzUD8FRr/i4Cy7NtHnieQwxxZ3papV5HXWjhXkBKAmiINWr8BT
+	4I/n260ip7QgCUAhTqCeoudR4SWtgCKZA5Tl7cLi9DWuCpUnLQdXPRW3ur3pIcj4WUTO1ZILg0e
+	LSXlKChUHWRayhT69ShJlIViLhSUHeQ/Sqj63pxLphuBKHlAjL2+H4qie+djtbOpw8mQGt6/0Bh
+	c/vI+K9Q5adOfANF0u3QW2caiLtYGWCH0IsCz4PV/othXy/RaG7BkwgrILInPQyTqImFo
+X-Received: by 2002:a05:6870:d108:b0:459:2c03:6302 with SMTP id 586e51a60fabf-509265595c0mr3252768fac.11.1797452600099;
+        Wed, 16 Dec 2026 12:23:20 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bb3186d6sm6087959fac.9.2026.12.16.12.23.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:23:19 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: colyli@fygo.io
+Cc: linux-bcache@vger.kernel.org, linux-block@vger.kernel.org
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
+Subject: Re: [PATCH 0/9] bcache fixes for Linux v7.5 (1st wave)
+Message-Id: <179745259926.374878.4366238991673110602.b4-ty@b4>
+Date: Wed, 16 Dec 2026 13:23:19 -0700
 X-Mailing-List: linux-bcache@vger.kernel.org
 List-Id: <linux-bcache.vger.kernel.org>
 List-Post: <mailto:linux-bcache@vger.kernel.org>
@@ -48,160 +97,45 @@ List-Unsubscribe: <mailto:linux-bcache+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-bcache+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: Wale Zhang <wale.zhang.ftd@gmail.com>
+On Wed, 16 Dec 2026 13:23:28 +0800, colyli@fygo.io wrote:
+> This is the first wave of bcache fixes for Linux v7.5. This patch set
+> comes late because some of these fixes are posted quite close to the
+> v7.5 merge window.
+> 
+> It seems people start to use LLM to analyze bcache code, there are much
+> more patches posted out recently. After I review and test the new ones,
+> I will submit to you the next wave of bcache fixes.
+> 
+> [...]
 
-The allocator allows a bucket generation to advance until its distance
-from last_gc reaches BUCKET_GC_GEN_MAX.  A bucket allocated for a btree
-node can then be advanced once more by make_btree_freeing_key() when that
-node is replaced.  That path does not go through can_inc_bucket_gen().
+Applied to for-7.5/block, thanks!
 
-This can make the generation distance exceed BUCKET_GC_GEN_MAX.  It was
-observed during journal replay when a btree split advanced the distance
-from 96 to 97.  bch_inc_gen() warned and the subsequent btree scan
-reported:
+[1/9] bcache: fix out-of-bounds write in bch_data_verify()
+      commit: 5d97c1299af9a4fa74cb12644aca7c7d26a457d0
+[2/9] bcache: fix use-after-free when waiting for dirty-init threads
+      commit: d860c412be77565e0d64d09716df35c7d254a1ad
+[3/9] bcache: fix use-after-free when waiting for btree check threads
+      commit: 9cbc48180492cd3e85ad86d1d9aef7b133dc874f
+[4/9] bcache: move dirty-init state private to writeback.c
+      commit: 9baf468103f8c8d22b086aa01177aa92fa323506
+[5/9] bcache: skip cannibalize spinlock on recursive acquire
+      commit: 92237f5a7012e1aa57519fa046612878cb8ac778
+[6/9] bcache: hold invalidate_lock while reading the superblock folio
+      commit: c65423e09a6a1ce9b075d005a5771277b5dd2177
+[7/9] bcache: fix kernel-doc warning on CLOSURE_CALLBACK
+      commit: 546f451621f373411c0d9c0a716836508a0cfdd4
+[8/9] bcache: reserve a bucket generation for btree node freeing
+      commit: c56680e43526ff1b35614550dc9f574bfd36c66f
+[9/9] md: bcache: fix typo "idel" in comment
+      commit: 8abf26b41484b40d02faae52b4b38d97e2632bf3
 
-  key too stale: 97, need_gc 97
-
-The cache set was then disabled.
-
-Stop normal bucket invalidation one generation earlier.  The reserved
-generation allows make_btree_freeing_key() to invalidate a btree node
-without exceeding BUCKET_GC_GEN_MAX.  A bucket cannot need another such
-increment before being reused, and reuse has to pass this check again.
-
-The kernel log is as follow:
-[   46.769015] ------------[ cut here ]------------
-[   46.769023] WARNING: CPU: 14 PID: 3891 at drivers/md/bcache/alloc.c:81 bch_inc_gen+0x3f/0x50 [bcache]
-[   46.769145] Modules linked in: bcache(E) dm_mod(E) ext4(E) crc16(E) jbd2(E) crc32c_cryptoapi(E) watchdog(E) squashfs(E) vfat(E) fat(E) overlay(E) raid10(E) raid456(E) async_raid6_recov(E) async_memcpy(E) async_pq(E) async_xor(E) xor(E) async_tx(E) raid6_pq(E) raid1(E) raid0(E) md_mod(E) quota_v2(E) quota_v1(E) quota_tree(E) loop(E) sd_mod(E) xhci_pci(E) nvme(E) ahci(E) xhci_hcd(E) nvme_core(E) libahci(E) libata(E) atlantic(E) nvme_keyring(E) nvme_auth(E) usbcore(E) scsi_mod(E)
-[   46.769216] CPU: 14 UID: 0 PID: 3891 Comm: bcache Tainted: G S   U      E       6.18.15 #1 PREEMPT(lazy)
-[   46.769222] Tainted: [S]=CPU_OUT_OF_SPEC, [U]=USER, [E]=UNSIGNED_MODULE
-[   46.769223] Hardware name: MINI Pro/Default string, BIOS MINI Pro V1.1 20250806 08/06/2025
-[   46.769225] RIP: 0010:bch_inc_gen+0x3f/0x50 [bcache]
-[   46.769240] Code: 0f 89 c2 2a 56 07 0f b6 b1 22 06 00 00 40 38 f2 0f 42 d6 88 91 22 06 00 00 48 8b 17 80 ba 22 06 00 00 60 77 05 c3 cc cc cc cc <0f> 0b c3 cc cc cc cc 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90
-[   46.769243] RSP: 0018:ffffcadc8ffdf590 EFLAGS: 00010202
-[   46.769245] RAX: 0000000000000063 RBX: 000007ffffffffff RCX: ffff89da58600000
-[   46.769247] RDX: ffff89da58600000 RSI: 0000000000000060 RDI: ffff89d8c14c8000
-[   46.769249] RBP: 0000000000000002 R08: 0000000ae3a62aea R09: 0000000000000000
-[   46.769250] R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000001
-[   46.769252] R13: ffffcadc8ffdf658 R14: ffff89da820bb800 R15: ffffcadc8ffdf600
-[   46.769254] FS:  00007f7222e26bc0(0000) GS:ffff89e854219000(0000) knlGS:0000000000000000
-[   46.769256] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   46.769258] CR2: 00007f37b77fcde8 CR3: 0000000305c51006 CR4: 0000000000f72ef0
-[   46.769260] PKRU: 55555554
-[   46.769261] Call Trace:
-[   46.769265]  <TASK>
-[   46.769267]  make_btree_freeing_key+0xe3/0x120 [bcache]
-[   46.769287]  btree_split+0x4b3/0x6c0 [bcache]
-[   46.769304]  ? __pfx_closure_sync_fn+0x10/0x10
-[   46.769312]  ? update_load_avg+0x7f/0x790
-[   46.769319]  bch_btree_insert_node+0x2f6/0x3d0 [bcache]
-[   46.769335]  ? __pfx_btree_insert_fn+0x10/0x10 [bcache]
-[   46.769349]  btree_insert_fn+0x24/0x50 [bcache]
-[   46.769364]  bch_btree_map_nodes_recurse+0x103/0x190 [bcache]
-[   46.769379]  __bch_btree_map_nodes+0x1b7/0x1f0 [bcache]
-[   46.769393]  ? __pfx_btree_insert_fn+0x10/0x10 [bcache]
-[   46.769407]  bch_btree_insert+0xe3/0x160 [bcache]
-[   46.769420]  ? __pfx_autoremove_wake_function+0x10/0x10
-[   46.769425]  bch_journal_replay+0x131/0x290 [bcache]
-[   46.769442]  ? ttwu_queue_wakelist+0xe0/0x100
-[   46.769447]  ? try_to_wake_up+0x309/0x6e0
-[   46.769451]  register_bcache+0x18b2/0x2000 [bcache]
-[   46.769473]  kernfs_fop_write_iter+0x130/0x210
-[   46.769480]  vfs_write+0x258/0x420
-[   46.769486]  ksys_write+0x65/0xe0
-[   46.769490]  do_syscall_64+0x84/0x810
-[   46.769495]  ? next_uptodate_folio+0x85/0x2a0
-[   46.769501]  ? percpu_counter_add_batch+0x4c/0x90
-[   46.769504]  ? filemap_map_pages+0x64f/0x760
-[   46.769509]  ? do_fault+0x2a2/0x5a0
-[   46.769513]  ? __handle_mm_fault+0x943/0xfb0
-[   46.769518]  ? count_memcg_events+0xb6/0x170
-[   46.769523]  ? handle_mm_fault+0xb2/0x2b0
-[   46.769526]  ? do_user_addr_fault+0x212/0x6a0
-[   46.769531]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-[   46.769535] RIP: 0033:0x7f7222f20350
-[   46.769538] Code: 40 00 48 8b 15 b1 aa 0d 00 f7 d8 64 89 02 48 c7 c0 ff ff ff ff eb b7 0f 1f 00 80 3d 91 32 0e 00 00 74 17 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 58 c3 0f 1f 80 00 00 00 00 48 83 ec 28 48 89
-[   46.769540] RSP: 002b:00007ffec1502588 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-[   46.769542] RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00007f7222f20350
-[   46.769543] RDX: 000000000000000a RSI: 000055b8694a3c00 RDI: 0000000000000003
-[   46.769544] RBP: 000055b8694a3c00 R08: 00007f7222ffc2e0 R09: 0000000000000073
-[   46.769546] R10: 0000000000000000 R11: 0000000000000202 R12: 000000000000000a
-[   46.769547] R13: 00007ffec1502610 R14: 000000000000000a R15: 00007f7222ff79e0
-[   46.769549]  </TASK>
-[   46.769550] ---[ end trace 0000000000000000 ]---
-[   46.777982] bcache: bch_journal_replay() journal replay done, 4 keys in 3 entries, seq 75283
-[   46.809306] bcache: register_cache() registered cache device dm-1
-[   46.820987] bcache: register_bdev() registered backing device dm-3
-[   46.850260] bcache: bch_cache_set_error() error on b2f0a7d0-0c65-44e6-8ea7-c2b2d66324ad: key too stale: 97, need_gc 97, disabling caching
-[   46.850268] CPU: 4 UID: 0 PID: 4171 Comm: bch_dirtcnt[3] Tainted: G S   U  W   E       6.18.15 #1 PREEMPT(lazy)
-[   46.850270] Tainted: [S]=CPU_OUT_OF_SPEC, [U]=USER, [W]=WARN, [E]=UNSIGNED_MODULE
-[   46.850271] Hardware name: MINI Pro/Default string, BIOS MINI Pro V1.1 20250806 08/06/2025
-[   46.850272] Call Trace:
-[   46.850274]  <TASK>
-[   46.850277]  dump_stack_lvl+0x64/0x80
-[   46.850286]  bch_extent_bad+0x11e/0x170 [bcache]
-[   46.850299]  ? __pfx_bch_ptr_bad+0x10/0x10 [bcache]
-[   46.850305]  bch_btree_iter_next_filter+0x1b0/0x2e0 [bcache]
-[   46.850311]  bch_btree_map_keys_recurse+0x7d/0x190 [bcache]
-[   46.850317]  ? __pfx_sectors_dirty_init_fn+0x10/0x10 [bcache]
-[   46.850324]  ? sched_balance_update_blocked_averages+0x5f8/0x710
-[   46.850328]  ? bch_btree_node_get.part.0+0x1f6/0x2e0 [bcache]
-[   46.850333]  ? __pfx_up_read+0x10/0x10
-[   46.850335]  bch_root_node_dirty_init+0xdc/0x170 [bcache]
-[   46.850342]  ? __pfx_autoremove_wake_function+0x10/0x10
-[   46.850343]  bch_dirty_init_thread+0x11a/0x150 [bcache]
-[   46.850349]  ? __pfx_bch_dirty_init_thread+0x10/0x10 [bcache]
-[   46.850354]  kthread+0xfe/0x240
-[   46.850356]  ? __pfx_kthread+0x10/0x10
-[   46.850357]  ? __pfx_kthread+0x10/0x10
-[   46.850357]  ret_from_fork+0x1cc/0x200
-[   46.850360]  ? __pfx_kthread+0x10/0x10
-[   46.850360]  ret_from_fork_asm+0x1a/0x30
-[   46.850363]  </TASK>
-[   46.851013] Buffer I/O error on dev bcache0, logical block 0, async page read
-[   46.851027] ldm_validate_partition_table(): Disk read failed.
-[   46.851032] Buffer I/O error on dev bcache0, logical block 0, async page read
-[   46.851033] Dev bcache0: unable to read RDB block 0
-[   46.851037] Buffer I/O error on dev bcache0, logical block 3, async page read
-[   46.851039]  bcache0: unable to read partition table
-[   46.851155] bcache: bch_cached_dev_attach() Caching dm-3 as bcache0 on set b2f0a7d0-0c65-44e6-8ea7-c2b2d66324ad
-[   46.851296] bcache: conditional_stop_bcache_device() stop_when_cache_set_failed of bcache0 is "auto" and cache is dirty, stop it to avoid potential data corruption.
-[   46.856117] bcache: cached_dev_detach_finish() Caching disabled for dm-3
-[   46.881268] bcache: bcache_device_free() bcache0 stopped
-[   47.089287] bcache: cache_set_free() Cache set b2f0a7d0-0c65-44e6-8ea7-c2b2d66324ad unregistered
-
-Fixes: cafe56359144 ("bcache: A block layer cache")
-Cc: stable@vger.kernel.org # 3.10+
-Signed-off-by: Wale Zhang <wale.zhang.ftd@gmail.com>
-Signed-off-by: Coly Li <colyli@fygo.io>
----
- drivers/md/bcache/alloc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-index 3ec240ec685d..460a6eed59ff 100644
---- a/drivers/md/bcache/alloc.c
-+++ b/drivers/md/bcache/alloc.c
-@@ -118,11 +118,16 @@ void bch_rescale_priorities(struct cache_set *c, int sectors)
-  * then puts them on the various freelists.
-  */
- 
- static inline bool can_inc_bucket_gen(struct bucket *b)
- {
--	return bucket_gc_gen(b) < BUCKET_GC_GEN_MAX;
-+	/*
-+	 * A bucket may be allocated for a btree node. When the node is freed,
-+	 * make_btree_freeing_key() increments the bucket generation once more
-+	 * without going through this check. Leave room for that increment.
-+	 */
-+	return bucket_gc_gen(b) < BUCKET_GC_GEN_MAX - 1;
- }
- 
- bool bch_can_invalidate_bucket(struct cache *ca, struct bucket *b)
- {
- 	return (ca->set->gc_mark_valid || b->reclaimable_in_gc) &&
+Best regards,
 -- 
-2.47.3
+Jens Axboe
+
+
 
