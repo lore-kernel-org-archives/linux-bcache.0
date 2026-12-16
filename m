@@ -1,41 +1,40 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398653;
-	b=FacSLZdhXktYcQH+r4TrnHury4eS1N7cvUimIJ7J6TUEFYYgc2t0icA4FMa4cwD/Tf8v
-	 DxxXsMtG3R98gnqrzfgUksWxQ5ynDegmc+5OR/HJU8tVcQJBvGMfk9JwfxKUy9pI6RU1D
-	 JfF5b08kbbVA56WNx/3sN/SSLVBRJaN8tFzPv6PApI/J4btMDgqgoh3vI81llw4moiw6U
-	 pB1vFB2+k/BLzGfjsmRoU1NLjEsEBrh9yCBG3MqElLcpZ5GPhAfs41ti7J5zcSoSsfGKW
-	 L3FdH5NZnI09HcmzMgHYpQD6lcWOlWcfBtvcZyeWKsdikx5oyHs7j/PA12fDEQWYXsw==
+	t=1797398655;
+	b=AufNA7WhGwsV/d95YXRiEbn1ByordwbOUWGF6/DszRro76miiBZhz2sqQqU6tUQ8E2W8
+	 FWTx+EY+ZtzRCkvG6TmNWXWaawu/dN0ICatTJbdWnS4EdfqSYLbz2Y7n1ovncoUhCQ50u
+	 07q1CHdUTdpVzupPHRVwlKpYbWCwQu3SAUOWTJJwdv8IUeNDrw5hCRy7xg1CCJ/6HTHlW
+	 bxa8y777yQ/B1nBqU2TObqbo9DxL55NxIY2usCNdahhJKgQ1UsrP5Sc5GIp4e3WLJSBjO
+	 30JF7dS5RKVOJxp5QZS7CZXnKmP4Luz3NeeggJ4XcNs06Y/GhReil95lg1Rd4dLQkfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398655;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=Fu8Bgykwhb2/DPiWvOpnPJeTzrOQhIhl0m8s3GrUTbs=;
-	b=1GEmD/LQaRzse0wPN9ri/A4jIA7dNeTcxFaGq7vMC6DlKBRV1/Of1NhEVgqgI+dDASh4
-	 KGGrXK2oN6+pmfk3WeurYqgdtIr9pZKnuXe4LvTruvjQX3fpCL+/yGgd8EZG7PR+9xftt
-	 0+ArJb5a5aOnXw0TOxOBx3GI2yc7MALfshZDLzqSxXglfP+/jg5CiomTbMERVz7CjODkD
-	 6g+gjr5Cqnt+5q2kuQcC+1YIHXxu0qqjWzh0n8IBtY4/yxGEHeVVtj2rlwA9V7bTaeFph
-	 ypHogRw+czi7KE2epiOWWgO+eRja9ujmDNff9Mzvd8QZ0TmrOOcEOBO8v9MP2PrCBJQ==
+	bh=X+fTKd2R/l2VN7PZZyLIfKcRPEX32ayX7vi+BeZmU9A=;
+	b=ECfaXIZsUX6Gc7GWac10EeW92lmhrmbk5bWXRv9gv7DSCQD19GHeS7fzRJumBFPal670
+	 J5Aqx/Xd2IMyUrIDZ98LqQa+jn4oAZzMHCa7yrorOuXLJDA56W+2ORR01oNaBW2x5dQW9
+	 Dfiqaw1QIk6PBhGsDsWV156O4y2p9B+KZ7XL6zcrmzo/4YvSq7wgghbbRU51Wd0SZR2XY
+	 UqjAb/Jkdlsilit/eBKuZ9QKNTilreZ2ABMDegYp0z2gRKm7IeiTmpsJ3h9fFqS0WWyMF
+	 d3txhxPOO45+qLwFL4pGlehN8j9d+lgMVRVlgEtAmiaoL6onRDa5IxNk5iAxVAiVD3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D96606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115D7606A31D;
+	Wed, 16 Dec 2026 05:24:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4491F01565;
 	Wed, 16 Dec 2026 05:24:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9AE1F01565;
-	Wed, 16 Dec 2026 05:24:10 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Chen Fan <fan.chen@easystack.cn>,
-	stable@vger.kernel.org,
-	Coly Li <colyli@fygo.io>
-Subject: [PATCH 2/9] bcache: fix use-after-free when waiting for dirty-init threads
-Date: Wed, 16 Dec 2026 13:23:30 +0800
-Message-ID: <20261216052337.72729-3-colyli@fygo.io>
+	Coly Li <colyli@fygo.io>,
+	stable@vger.kernel.org
+Subject: [PATCH 3/9] bcache: fix use-after-free when waiting for btree check threads
+Date: Wed, 16 Dec 2026 13:23:31 +0800
+Message-ID: <20261216052337.72729-4-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -50,186 +49,232 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chen Fan <fan.chen@easystack.cn>
+From: Coly Li <colyli@fygo.io>
 
-We use multiple threads to count dirty sectors in parallel (read-only).
-bch_sectors_dirty_init() waits for the last dirty-init thread to set
-state.started to 0.
+bch_btree_check() puts local variable check_state on the stack and waits
+with:
+  wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
 
-However, after the last thread sets state.started to 0 but before it calls
-wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
-return from wait_event() directly, and free local variable state.
-The subsequent wake_up(&state->wait) then accesses freed memory, because
-bch_sectors_dirty_init() has already exited.
+Each worker finishes with:
+  if (atomic_dec_and_test(&check_state->started))
+          wake_up(&check_state->wait);
 
-Fix this by using a completion to wait for all dirty-init threads, so that
-no dirty-init thread can still access state after the wait completes.
+wait_event() can take the unlocked fast path when the condition is
+already true. Then a use-after-free window on the stack waitqueue may
+happen:
 
-This issue was triggered in our environment with the following stack:
-------------[ cut here ]------------
-[30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
-[30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
-[30433.718972] Call trace:
-[30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
-[30433.729401]  __wake_up_common_lock+0xbc/0x118
-[30433.735050]  __wake_up+0x20/0x38
-[30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
-[30433.746169]  kthread+0xf0/0x108
-[30433.750583]  ret_from_fork+0x10/0x20
-[30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
-      ---[ end trace ]---
+  bch_btree_check                     bch_btree_check_thread (last)
+  -----------------                   -----------------------------
+  wait_event(... started == 0)
+      /* not ready, may sleep */
+                                      atomic_dec_and_test(started)
+                                      /* started becomes 0 */
+      /* fast path: sees started==0,
+         returns without waiting */
+  /* check_state leaves scope */
+                                      wake_up(&check_state->wait)
+                                      /* UAF on freed stack waitqueue */
 
-Fixes: b144e45fc576 ("bcache: make bch_sectors_dirty_init() to be multithreaded")
+The same lifetime hole exists even when counting is correct: after the
+last dec_and_test(), the parent can leave before wake_up(). This path
+also still increments started after kthread_run(), which is the ordering
+bug previously fixed for dirty-init by Chen Fan.
+
+Fix it by joining with a completion instead. Each launched worker calls
+kthread_complete_and_exit(&check_state.done), and the parent waits once
+per launched thread before reading results or unlocking the root.
+
+This patch also moves data structures btree_check_state/btree_check_info
+into btree.c so the completion stays out of the widely included btree.h.
+
+Fixes: 8e7102273f59 ("bcache: make bch_btree_check() to be multithreaded")
 Cc: <stable@vger.kernel.org> # 5.7+
-Signed-off-by: Chen Fan <fan.chen@easystack.cn>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
- drivers/md/bcache/writeback.h | 10 +--------
- 2 files changed, 15 insertions(+), 33 deletions(-)
+ drivers/md/bcache/btree.c | 65 +++++++++++++++++++++++----------------
+ drivers/md/bcache/btree.h | 19 ------------
+ 2 files changed, 38 insertions(+), 46 deletions(-)
 
-diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
-index 4b237074f453..450685115670 100644
---- a/drivers/md/bcache/writeback.c
-+++ b/drivers/md/bcache/writeback.c
-@@ -10,10 +10,11 @@
- #include "bcache.h"
- #include "btree.h"
- #include "debug.h"
- #include "writeback.h"
+diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
+index 27a129d47d0a..51d1b9ef2190 100644
+--- a/drivers/md/bcache/btree.c
++++ b/drivers/md/bcache/btree.c
+@@ -28,10 +28,11 @@
  
-+#include <linux/completion.h>
- #include <linux/delay.h>
+ #include <linux/slab.h>
+ #include <linux/bitops.h>
+ #include <linux/hash.h>
  #include <linux/kthread.h>
++#include <linux/completion.h>
+ #include <linux/prefetch.h>
+ #include <linux/random.h>
+ #include <linux/rcupdate.h>
  #include <linux/sched/clock.h>
- #include <trace/events/bcache.h>
+ #include <linux/rculist.h>
+@@ -1945,10 +1946,28 @@ static int bch_btree_check_recurse(struct btree *b, struct btree_op *op)
  
-@@ -902,12 +903,11 @@ static int bch_root_node_dirty_init(struct cache_set *c,
  	return ret;
  }
  
- static int bch_dirty_init_thread(void *arg)
- {
--	struct dirty_init_thrd_info *info = arg;
--	struct bch_dirty_init_state *state = info->state;
-+	struct bch_dirty_init_state *state = arg;
- 	struct cache_set *c = state->c;
- 	struct btree_iter_stack iter;
- 	struct bkey *k, *p;
- 	int cur_idx, prev_idx, skip_nr;
  
-@@ -951,16 +951,11 @@ static int bch_dirty_init_thread(void *arg)
- 		p = NULL;
- 		prev_idx = cur_idx;
++#define BCH_BTR_CHKTHREAD_MAX	12
++
++struct btree_check_state;
++struct btree_check_info {
++	struct btree_check_state	*state;
++	int				result;
++};
++
++struct btree_check_state {
++	struct cache_set		*c;
++	int				total_threads;
++	int				key_idx;
++	spinlock_t			idx_lock;
++	atomic_t			enough;
++	struct completion		done;
++	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
++};
++
+ static int bch_btree_check_thread(void *arg)
+ {
+ 	int ret;
+ 	struct btree_check_info *info = arg;
+ 	struct btree_check_state *check_state = info->state;
+@@ -2025,16 +2044,11 @@ static int bch_btree_check_thread(void *arg)
+ 		cond_resched();
  	}
  
  out:
--	/* In order to wake up state->wait in time */
+ 	info->result = ret;
+-	/* update check_state->started among all CPUs */
 -	smp_mb__before_atomic();
--	if (atomic_dec_and_test(&state->started))
--		wake_up(&state->wait);
+-	if (atomic_dec_and_test(&check_state->started))
+-		wake_up(&check_state->wait);
 -
--	return 0;
-+	kthread_complete_and_exit(&state->done, 0);
+-	return ret;
++	kthread_complete_and_exit(&check_state->done, 0);
  }
  
- static int bch_btre_dirty_init_thread_nr(void)
- {
- 	int n = num_online_cpus()/2;
-@@ -973,12 +968,13 @@ static int bch_btre_dirty_init_thread_nr(void)
- 	return n;
+ 
+ 
+ static int bch_btree_chkthread_nr(void)
+@@ -2050,12 +2064,13 @@ static int bch_btree_chkthread_nr(void)
  }
  
- void bch_sectors_dirty_init(struct bcache_device *d)
+ int bch_btree_check(struct cache_set *c)
  {
+ 	int ret = 0;
 -	int i;
 +	int i, launched = 0;
- 	struct btree *b = NULL;
-+	struct task_struct *thread;
  	struct bkey *k = NULL;
++	struct task_struct *thread;
  	struct btree_iter_stack iter;
- 	struct sectors_dirty_init op;
- 	struct cache_set *c = d->c;
- 	struct bch_dirty_init_state state;
-@@ -1012,37 +1008,31 @@ void bch_sectors_dirty_init(struct bcache_device *d)
- 	state.c = c;
- 	state.d = d;
- 	state.total_threads = bch_btre_dirty_init_thread_nr();
- 	state.key_idx = 0;
- 	spin_lock_init(&state.idx_lock);
--	atomic_set(&state.started, 0);
- 	atomic_set(&state.enough, 0);
--	init_waitqueue_head(&state.wait);
-+	init_completion(&state.done);
+ 	struct btree_check_state check_state;
  
- 	for (i = 0; i < state.total_threads; i++) {
- 		/* Fetch latest state.enough earlier */
- 		smp_mb__before_atomic();
- 		if (atomic_read(&state.enough))
+ 	/* check and mark root node keys */
+ 	for_each_key_filter(&c->root->keys, k, &iter, bch_ptr_invalid)
+@@ -2069,13 +2084,12 @@ int bch_btree_check(struct cache_set *c)
+ 	memset(&check_state, 0, sizeof(struct btree_check_state));
+ 	check_state.c = c;
+ 	check_state.total_threads = bch_btree_chkthread_nr();
+ 	check_state.key_idx = 0;
+ 	spin_lock_init(&check_state.idx_lock);
+-	atomic_set(&check_state.started, 0);
+ 	atomic_set(&check_state.enough, 0);
+-	init_waitqueue_head(&check_state.wait);
++	init_completion(&check_state.done);
+ 
+ 	rw_lock(0, c->root, c->root->level);
+ 	/*
+ 	 * Run multiple threads to check btree nodes in parallel,
+ 	 * if check_state.enough is non-zero, it means current
+@@ -2089,37 +2103,34 @@ int bch_btree_check(struct cache_set *c)
  			break;
  
--		atomic_inc(&state.started);
--		state.infos[i].state = &state;
--		state.infos[i].thread =
--			kthread_run(bch_dirty_init_thread, &state.infos[i],
--				    "bch_dirtcnt[%d]", i);
--		if (IS_ERR(state.infos[i].thread)) {
-+		thread = kthread_run(bch_dirty_init_thread, &state,
-+				     "bch_dirtcnt[%d]", i);
+ 		check_state.infos[i].result = 0;
+ 		check_state.infos[i].state = &check_state;
+ 
+-		check_state.infos[i].thread =
+-			kthread_run(bch_btree_check_thread,
+-				    &check_state.infos[i],
+-				    "bch_btrchk[%d]", i);
+-		if (IS_ERR(check_state.infos[i].thread)) {
++		thread = kthread_run(bch_btree_check_thread,
++				     &check_state.infos[i],
++				     "bch_btrchk[%d]", i);
 +		if (IS_ERR(thread)) {
- 			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
--			atomic_dec(&state.started);
+ 			pr_err("fails to run thread bch_btrchk[%d]\n", i);
 -			for (--i; i >= 0; i--)
--				kthread_stop(state.infos[i].thread);
+-				kthread_stop(check_state.infos[i].thread);
+ 			ret = -ENOMEM;
 -			goto out;
 +			break;
  		}
+-		atomic_inc(&check_state.started);
 +		launched++;
  	}
  
--out:
--	/* Must wait for all threads to stop. */
--	wait_event(state.wait, atomic_read(&state.started) == 0);
-+	/* Wait for all threads to finish accessing state. */
+-	/*
+-	 * Must wait for all threads to stop.
+-	 */
+-	wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
++	/* Wait for all threads to finish accessing check_state. */
 +	for (i = 0; i < launched; i++)
-+		wait_for_completion(&state.done);
- 	rw_unlock(0, b);
++		wait_for_completion(&check_state.done);
+ 
+-	for (i = 0; i < check_state.total_threads; i++) {
+-		if (check_state.infos[i].result) {
+-			ret = check_state.infos[i].result;
+-			goto out;
++	if (!ret) {
++		for (i = 0; i < launched; i++) {
++			if (check_state.infos[i].result) {
++				ret = check_state.infos[i].result;
++				break;
++			}
+ 		}
+ 	}
+ 
+-out:
+ 	rw_unlock(0, c->root);
+ 	return ret;
  }
  
- void bch_cached_dev_writeback_init(struct cached_dev *dc)
- {
-diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
-index 31df716951f6..1ebd7e26ed25 100644
---- a/drivers/md/bcache/writeback.h
-+++ b/drivers/md/bcache/writeback.h
-@@ -26,26 +26,18 @@
-  * should be a reasonable fraction of the share, and not to blow up
-  * until individual backing devices are a petabyte.
-  */
- #define WRITEBACK_SHARE_SHIFT   14
+ void bch_initial_gc_finish(struct cache_set *c)
+diff --git a/drivers/md/bcache/btree.h b/drivers/md/bcache/btree.h
+index 45d64b54115a..65c96610c4ef 100644
+--- a/drivers/md/bcache/btree.h
++++ b/drivers/md/bcache/btree.h
+@@ -217,29 +217,10 @@ struct btree_op {
+ 	short			lock;
  
--struct bch_dirty_init_state;
--struct dirty_init_thrd_info {
--	struct bch_dirty_init_state	*state;
--	struct task_struct		*thread;
--};
--
- struct bch_dirty_init_state {
- 	struct cache_set		*c;
- 	struct bcache_device		*d;
- 	int				total_threads;
- 	int				key_idx;
- 	spinlock_t			idx_lock;
--	atomic_t			started;
- 	atomic_t			enough;
--	wait_queue_head_t		wait;
--	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
-+	struct completion		done;
+ 	unsigned int		insert_collision:1;
  };
  
- static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+-struct btree_check_state;
+-struct btree_check_info {
+-	struct btree_check_state	*state;
+-	struct task_struct		*thread;
+-	int				result;
+-};
+-
+-#define BCH_BTR_CHKTHREAD_MAX	12
+-struct btree_check_state {
+-	struct cache_set		*c;
+-	int				total_threads;
+-	int				key_idx;
+-	spinlock_t			idx_lock;
+-	atomic_t			started;
+-	atomic_t			enough;
+-	wait_queue_head_t		wait;
+-	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
+-};
+-
+ static inline void bch_btree_op_init(struct btree_op *op, int write_lock_level)
  {
- 	uint64_t i, ret = 0;
+ 	memset(op, 0, sizeof(struct btree_op));
+ 	init_wait(&op->wait);
+ 	op->lock = write_lock_level;
 -- 
 2.47.3
 
