@@ -1,41 +1,40 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398660;
-	b=OjZLy1kGcXyozneXhHWh4Yb/BYIua5lpF8gTU7vr+4uyEMXd7Ck1+qt8G+GC0zzjN/Bz
-	 3gl0ot3s+Dwr8aRqckGZWY/2tv4AG/tFvQ7NtW0MWM02G4yUQcNiLJwrWx26hMHKsWStz
-	 r5TOcoka2Jm4sxzPigRdHiVCQ5v9sKvI+d/7CZ1f7YshW/rWX0djGlHgoYqYXuB3FuFE+
-	 oj0/J4oyjXh7klgylrbAhNIWPzSHSfCcflKPv9B/jRbiXj0EWIM4rrHRzhC47UfewaqEC
-	 tid3KlSRjpYP/mnIpF5ew8De5ESVZasHaCsWEwZm7MJ2Jq+Yi9bQBuRjuaXA20e8hbw==
+	t=1797398666;
+	b=f5nJkv8P9WtpXajqpFamIZli/y2XQ87QjKKNMzbreb76E/rMIHrw3NiJtUrIcn2H5Xm9
+	 S17qVp5BxYSQEWfeVhTZs/9sQCVnfYzQx07Bde2zIBZcQMBP1oFy4okZVXGN7BX8zDKNc
+	 OJIwfpK+AT1WaXo2UZ2vfBDJNazS5fRpMZq0p/GHUC+aha4bzDw1CsL736rOyebodtq9B
+	 Td/eZY/K6ixyBCPt6ikzK8p2ccK8XMCysQvtCcH2mHC1kOH4U6eW+0znCbKLu0zr3DeMA
+	 Gv2eV9e2wOTN4uBR6fcJ5yqHyywQG1dajpyqhQpEjRpuyopvb8/cuqfMcoKV34iIEJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398666;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hP+1spNgwp7zN0kljKPTsfkkWdMjTRr6bTocbG24Kgw=;
-	b=on3HWpHcYD+M3vV84PPfEnlKwzl7C7lmtJCo+VaTX0vGzxzdL+OQlvZSFpD2ZE5gi4uB
-	 o+bS3967NK/KnylA7r/69dNXyvomqqs4vMlvp7Cd1JeDHkWb3MWL4kO1cxc4kIdNUlqO7
-	 qEGFDvdQqB8CvV3GRn0EMuM2eDA7cSYsr6xML0FuRKoMIOF0G82gZgUNEj9B3zsENR+Q+
-	 BWuRLEQF7SKADzISqD0xI1GWfuZ4wKS99fJVdU0JpRKh3Bo7P3x13QL+WDPccfFE0llik
-	 EQ11FFLM5uxnbMK3UNpWcu/nR633hRuKeNFZmefWLF/Z8XG80UTSdZ35vLXRTvgZj2Q==
+	bh=ZtdpYeNr6iQ23kXYT6cytaGB/kIo3M3u8sw3BEw2uQg=;
+	b=uHo9Goa4OQZ8u9OR8gcQYNDl7+IkTDOMcxYJbmGRY/A1D+AAH63uDbvEJopfWBoCBEmS
+	 VFMRyy5FiCYzbX/6m9D+vCHkCPZ2NDxb6dgGHUiwq7fG49aHJHoHmeX2t3wTvN+4Huo9K
+	 WMQre3Z/QFwg8TZtLXfQKoZMDmHx1CTmhGhVC758mhWfKIJ8JMBV9Ifz/MTay4Eo3Y2NT
+	 eTe4Lb1XgvQBkOBcHd4iRRvhUquJ5RdoHhcpuuTSsQsC62XTIaTIp96yrimsNPj/kKWtb
+	 sor+LGAeGCuEWuLcyessqcH19GFVk9YDc6xfjzU9TxFXsarWJ6hUm60WuVKsrx9oJ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452AB606A321;
-	Wed, 16 Dec 2026 05:24:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6115C1F01562;
-	Wed, 16 Dec 2026 05:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762E9606A32C;
+	Wed, 16 Dec 2026 05:24:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EDB1F01565;
+	Wed, 16 Dec 2026 05:24:24 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
+	Hemanth Selam <hemanth.selam@gmail.com>,
 	Coly Li <colyli@fygo.io>
-Subject: [PATCH 6/9] bcache: hold invalidate_lock while reading the superblock folio
-Date: Wed, 16 Dec 2026 13:23:34 +0800
-Message-ID: <20261216052337.72729-7-colyli@fygo.io>
+Subject: [PATCH 9/9] md: bcache: fix typo "idel" in comment
+Date: Wed, 16 Dec 2026 13:23:37 +0800
+Message-ID: <20261216052337.72729-10-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -50,61 +49,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+From: Hemanth Selam <hemanth.selam@gmail.com>
 
-read_super() reads the superblock folio with mapping_read_folio_gfp()
-without holding the mapping's invalidate_lock. That function documents
-the lock as a caller requirement. The read path allocates the folio using
-the mapping's minimum folio order and the block layer then fills it with
-buffers sized from the device block size. Both values must stay stable
-while the folio is allocated, inserted into the page cache and read.
+Correct "idel" to "idle", reported by scripts/checkpatch.pl using the
+misspelling list in scripts/spelling.txt.  Only touches comments, no code
+changes.
 
-A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
-which under filemap_invalidate_lock() discards the page cache and installs
-a larger block size together with a larger mapping minimum folio order.
-If that runs between the folio allocation and the read on the bcache side,
-the reader keeps an order-0 folio while the block size has grown, buffer
-allocation for the folio fails, and create_empty_buffers() dereferences
-the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
-impact is a local privileged kernel crash.
-
-Take the shared variant of filemap_invalidate_lock() around the superblock
-folio read in read_super(). The page-cache read paths
-(filemap_create_folio, readahead) take it shared as well, so this matches
-them. The lock is dropped right after the read and the folio contents are
-parsed without it. Nothing else is locked on this path, and the lock is
-released long before register_bcache() takes any bcache lock.
-
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Signed-off-by: Hemanth Selam <hemanth.selam@gmail.com>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/super.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/md/bcache/writeback.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 97d9adb0bf96..50b36067d639 100644
---- a/drivers/md/bcache/super.c
-+++ b/drivers/md/bcache/super.c
-@@ -169,12 +169,14 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
- 	const char *err;
- 	struct cache_sb_disk *s;
- 	struct folio *folio;
- 	unsigned int i;
+diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+index 5fbad18372da..d745d5668fc4 100644
+--- a/drivers/md/bcache/writeback.c
++++ b/drivers/md/bcache/writeback.c
+@@ -161,11 +161,11 @@ static void __update_writeback_rate(struct cached_dev *dc)
+ static bool idle_counter_exceeded(struct cache_set *c)
+ {
+ 	int counter, dev_nr;
  
-+	filemap_invalidate_lock_shared(bdev->bd_mapping);
- 	folio = mapping_read_folio_gfp(bdev->bd_mapping,
- 			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
-+	filemap_invalidate_unlock_shared(bdev->bd_mapping);
- 	if (IS_ERR(folio))
- 		return "IO error";
- 	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
- 
- 	sb->offset		= le64_to_cpu(s->offset);
+ 	/*
+-	 * If c->idle_counter is overflow (idel for really long time),
++	 * If c->idle_counter is overflow (idle for really long time),
+ 	 * reset as 0 and not set maximum rate this time for code
+ 	 * simplicity.
+ 	 */
+ 	counter = atomic_inc_return(&c->idle_counter);
+ 	if (counter <= 0) {
 -- 
 2.47.3
 
