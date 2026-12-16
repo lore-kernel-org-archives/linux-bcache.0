@@ -1,40 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398655;
-	b=AufNA7WhGwsV/d95YXRiEbn1ByordwbOUWGF6/DszRro76miiBZhz2sqQqU6tUQ8E2W8
-	 FWTx+EY+ZtzRCkvG6TmNWXWaawu/dN0ICatTJbdWnS4EdfqSYLbz2Y7n1ovncoUhCQ50u
-	 07q1CHdUTdpVzupPHRVwlKpYbWCwQu3SAUOWTJJwdv8IUeNDrw5hCRy7xg1CCJ/6HTHlW
-	 bxa8y777yQ/B1nBqU2TObqbo9DxL55NxIY2usCNdahhJKgQ1UsrP5Sc5GIp4e3WLJSBjO
-	 30JF7dS5RKVOJxp5QZS7CZXnKmP4Luz3NeeggJ4XcNs06Y/GhReil95lg1Rd4dLQkfA==
+	t=1797398651;
+	b=JY5iEK6antK/tYEHDSJSLEyVWpz1bS/mHgveMabCMmI+wDwBq75wZikWxB7T4L349bRh
+	 4SjDqNoxM0NpBaiTGDwPEa85MnwnF3spRj64OesiqdeSudtIi2GxBxpAM/NG6pjP8var7
+	 +uTqWigJuX5YH6lum+MZ7pYfE3ulAaO1gWbG/qOq9b/6jgS3/1yiSmMVFvcHiFR9vyU2E
+	 cZ/xWm1038ydEmSqVGFNs/Mz97Stqpd8FnQaoBFiCSM5OCQQesTgNhrcKVTH/9PdYa8uj
+	 4buMdYdl0MLEZ3FH9Xw6VIMbFQcKlP57xXIhvrd0OMkuJrPHxOb3x/oIzfSffOPLgJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398651;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=X+fTKd2R/l2VN7PZZyLIfKcRPEX32ayX7vi+BeZmU9A=;
-	b=ECfaXIZsUX6Gc7GWac10EeW92lmhrmbk5bWXRv9gv7DSCQD19GHeS7fzRJumBFPal670
-	 J5Aqx/Xd2IMyUrIDZ98LqQa+jn4oAZzMHCa7yrorOuXLJDA56W+2ORR01oNaBW2x5dQW9
-	 Dfiqaw1QIk6PBhGsDsWV156O4y2p9B+KZ7XL6zcrmzo/4YvSq7wgghbbRU51Wd0SZR2XY
-	 UqjAb/Jkdlsilit/eBKuZ9QKNTilreZ2ABMDegYp0z2gRKm7IeiTmpsJ3h9fFqS0WWyMF
-	 d3txhxPOO45+qLwFL4pGlehN8j9d+lgMVRVlgEtAmiaoL6onRDa5IxNk5iAxVAiVD3w==
+	bh=J0RU1pf19yjcAP+9I4S8lOlvONQfMwMgOiv1rvCMHu4=;
+	b=tbkpPRKeNYy0eVybrJ4zupYkgD0F14AEynTj/QB+bOPddXnIDsO/YqwwWRMExrvvfnuO
+	 JEvTzZQPNgfOHtpPVTeRToKikFV/LDhPNArrZL0s1MEncXDhOnwWdV4XuzXCmipAdbzt8
+	 Qzykle2dcddOTuVgWOKsCmDuNNhJqNpGg/4HZOyrra1XAPxwYGqc72gh1877O2qVbMV4K
+	 EgU/T0H9UjpGO5QOFptAsgtafph2nhX0g6JFv/0+fTB75gle/KcXA9U97fdzbBjsj8h0l
+	 e6UObNZ6AH6ymGCzTGsnDCIX+DWrgkSZjPGL4QaGZ5DL2Q98eElD4S2tkt3YcEIHVpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115D7606A31D;
-	Wed, 16 Dec 2026 05:24:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4491F01565;
-	Wed, 16 Dec 2026 05:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC644606A321;
+	Wed, 16 Dec 2026 05:24:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3D41F01562;
+	Wed, 16 Dec 2026 05:24:08 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Coly Li <colyli@fygo.io>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/9] bcache: fix use-after-free when waiting for btree check threads
-Date: Wed, 16 Dec 2026 13:23:31 +0800
-Message-ID: <20261216052337.72729-4-colyli@fygo.io>
+	Hyeonjun Hong <hyeonjunhong330@gmail.com>,
+	Seojin An <love09010224@uos.ac.kr>,
+	GEONWOO HAN <gunwoo9643@uos.ac.kr>,
+	stable@vger.kernel.org,
+	Coly Li <colyli@fygo.io>
+Subject: [PATCH 1/9] bcache: fix out-of-bounds write in bch_data_verify()
+Date: Wed, 16 Dec 2026 13:23:29 +0800
+Message-ID: <20261216052337.72729-2-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -49,232 +52,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Coly Li <colyli@fygo.io>
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 
-bch_btree_check() puts local variable check_state on the stack and waits
-with:
-  wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
+bch_data_verify() sizes its check bio from bio_segments() of the original
+read bio, which is an unsigned int.  bio_kmalloc() takes an unsigned short,
+so the count is truncated before bio_kmalloc() compares it against
+BIO_MAX_INLINE_VECS.  A read bio with 65536 segments is truncated to zero,
+passes the limit check and gets a bio with no bio_vec space.  bch_bio_map()
+then fills in bio_vecs from bi_size without looking at bi_max_vecs and
+writes far beyond the allocation.
 
-Each worker finishes with:
-  if (atomic_dec_and_test(&check_state->started))
-          wake_up(&check_state->wait);
+A single read bio of this size reaches bcache through an io_uring
+registered buffer, which the block layer attaches to the bio without
+splitting.  Reading 256 MiB from a cached device with verify enabled on a
+KASAN/KFENCE kernel gives:
 
-wait_event() can take the unlocked fast path when the condition is
-already true. Then a use-after-free window on the stack waitqueue may
-happen:
+  BUG: KFENCE: out-of-bounds write in bch_bio_map+0x132/0x420
+  Out-of-bounds write at 0x00000000cb5c6057 (132B right of kfence-#252):
+   bch_bio_map+0x132/0x420
+   bch_data_verify+0x3d2/0xc40
+   cached_dev_read_done+0x6d4/0x890
+   process_one_work+0xafd/0x1ee0
+  kfence-#252: 0x000000008ee01c90-0x000000001f8e8fd6, size=120, cache=kmalloc-128
+  allocated by task 12 on cpu 0 at 63.371786s (0.000577s ago):
+   bio_kmalloc+0x45/0x80
+   bch_data_verify+0x2be/0xc40
 
-  bch_btree_check                     bch_btree_check_thread (last)
-  -----------------                   -----------------------------
-  wait_event(... started == 0)
-      /* not ready, may sleep */
-                                      atomic_dec_and_test(started)
-                                      /* started becomes 0 */
-      /* fast path: sees started==0,
-         returns without waiting */
-  /* check_state leaves scope */
-                                      wake_up(&check_state->wait)
-                                      /* UAF on freed stack waitqueue */
+followed by a general protection fault and panic.  A 255 MiB read is not
+affected because its truncated count still exceeds BIO_MAX_INLINE_VECS and
+bio_kmalloc() returns NULL.
 
-The same lifetime hole exists even when counting is correct: after the
-last dec_and_test(), the parent can leave before wake_up(). This path
-also still increments started after kthread_run(), which is the ordering
-bug previously fixed for dirty-init by Chen Fan.
+The verify path needs CONFIG_BCACHE_DEBUG and the verify attribute to be
+set through sysfs.
 
-Fix it by joining with a completion instead. Each launched worker calls
-kthread_complete_and_exit(&check_state.done), and the parent waits once
-per launched thread before reading results or unlocking the root.
+Check the segment count before it is narrowed and skip verification of
+bios that are too large, which is what already happens for every other
+count above BIO_MAX_INLINE_VECS.
 
-This patch also moves data structures btree_check_state/btree_check_info
-into btree.c so the completion stays out of the widely included btree.h.
+AI tools assisted the source audit, reproducer construction and patch
+drafting.
 
-Fixes: 8e7102273f59 ("bcache: make bch_btree_check() to be multithreaded")
-Cc: <stable@vger.kernel.org> # 5.7+
+Fixes: 0f2e6ab851ae ("block: turn the nr_iovecs argument to bio_alloc* into an unsigned short")
+Reported-by: Seojin An <love09010224@uos.ac.kr>
+Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/btree.c | 65 +++++++++++++++++++++++----------------
- drivers/md/bcache/btree.h | 19 ------------
- 2 files changed, 38 insertions(+), 46 deletions(-)
+ drivers/md/bcache/debug.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 27a129d47d0a..51d1b9ef2190 100644
---- a/drivers/md/bcache/btree.c
-+++ b/drivers/md/bcache/btree.c
-@@ -28,10 +28,11 @@
+diff --git a/drivers/md/bcache/debug.c b/drivers/md/bcache/debug.c
+index 2691a5da3368..fa665b4628b1 100644
+--- a/drivers/md/bcache/debug.c
++++ b/drivers/md/bcache/debug.c
+@@ -110,10 +110,18 @@ void bch_data_verify(struct cached_dev *dc, struct bio *bio)
+ 	unsigned int nr_segs = bio_segments(bio);
+ 	struct bio *check;
+ 	struct bio_vec bv, cbv;
+ 	struct bvec_iter iter, citer = { 0 };
  
- #include <linux/slab.h>
- #include <linux/bitops.h>
- #include <linux/hash.h>
- #include <linux/kthread.h>
-+#include <linux/completion.h>
- #include <linux/prefetch.h>
- #include <linux/random.h>
- #include <linux/rcupdate.h>
- #include <linux/sched/clock.h>
- #include <linux/rculist.h>
-@@ -1945,10 +1946,28 @@ static int bch_btree_check_recurse(struct btree *b, struct btree_op *op)
- 
- 	return ret;
- }
- 
- 
-+#define BCH_BTR_CHKTHREAD_MAX	12
++	/*
++	 * bio_kmalloc() takes an unsigned short, so a larger segment count
++	 * would be truncated before its own limit check.  Skip verification
++	 * of bios which cannot be represented.
++	 */
++	if (nr_segs > BIO_MAX_INLINE_VECS)
++		return;
 +
-+struct btree_check_state;
-+struct btree_check_info {
-+	struct btree_check_state	*state;
-+	int				result;
-+};
-+
-+struct btree_check_state {
-+	struct cache_set		*c;
-+	int				total_threads;
-+	int				key_idx;
-+	spinlock_t			idx_lock;
-+	atomic_t			enough;
-+	struct completion		done;
-+	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
-+};
-+
- static int bch_btree_check_thread(void *arg)
- {
- 	int ret;
- 	struct btree_check_info *info = arg;
- 	struct btree_check_state *check_state = info->state;
-@@ -2025,16 +2044,11 @@ static int bch_btree_check_thread(void *arg)
- 		cond_resched();
- 	}
- 
- out:
- 	info->result = ret;
--	/* update check_state->started among all CPUs */
--	smp_mb__before_atomic();
--	if (atomic_dec_and_test(&check_state->started))
--		wake_up(&check_state->wait);
--
--	return ret;
-+	kthread_complete_and_exit(&check_state->done, 0);
- }
- 
- 
- 
- static int bch_btree_chkthread_nr(void)
-@@ -2050,12 +2064,13 @@ static int bch_btree_chkthread_nr(void)
- }
- 
- int bch_btree_check(struct cache_set *c)
- {
- 	int ret = 0;
--	int i;
-+	int i, launched = 0;
- 	struct bkey *k = NULL;
-+	struct task_struct *thread;
- 	struct btree_iter_stack iter;
- 	struct btree_check_state check_state;
- 
- 	/* check and mark root node keys */
- 	for_each_key_filter(&c->root->keys, k, &iter, bch_ptr_invalid)
-@@ -2069,13 +2084,12 @@ int bch_btree_check(struct cache_set *c)
- 	memset(&check_state, 0, sizeof(struct btree_check_state));
- 	check_state.c = c;
- 	check_state.total_threads = bch_btree_chkthread_nr();
- 	check_state.key_idx = 0;
- 	spin_lock_init(&check_state.idx_lock);
--	atomic_set(&check_state.started, 0);
- 	atomic_set(&check_state.enough, 0);
--	init_waitqueue_head(&check_state.wait);
-+	init_completion(&check_state.done);
- 
- 	rw_lock(0, c->root, c->root->level);
- 	/*
- 	 * Run multiple threads to check btree nodes in parallel,
- 	 * if check_state.enough is non-zero, it means current
-@@ -2089,37 +2103,34 @@ int bch_btree_check(struct cache_set *c)
- 			break;
- 
- 		check_state.infos[i].result = 0;
- 		check_state.infos[i].state = &check_state;
- 
--		check_state.infos[i].thread =
--			kthread_run(bch_btree_check_thread,
--				    &check_state.infos[i],
--				    "bch_btrchk[%d]", i);
--		if (IS_ERR(check_state.infos[i].thread)) {
-+		thread = kthread_run(bch_btree_check_thread,
-+				     &check_state.infos[i],
-+				     "bch_btrchk[%d]", i);
-+		if (IS_ERR(thread)) {
- 			pr_err("fails to run thread bch_btrchk[%d]\n", i);
--			for (--i; i >= 0; i--)
--				kthread_stop(check_state.infos[i].thread);
- 			ret = -ENOMEM;
--			goto out;
-+			break;
- 		}
--		atomic_inc(&check_state.started);
-+		launched++;
- 	}
- 
--	/*
--	 * Must wait for all threads to stop.
--	 */
--	wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
-+	/* Wait for all threads to finish accessing check_state. */
-+	for (i = 0; i < launched; i++)
-+		wait_for_completion(&check_state.done);
- 
--	for (i = 0; i < check_state.total_threads; i++) {
--		if (check_state.infos[i].result) {
--			ret = check_state.infos[i].result;
--			goto out;
-+	if (!ret) {
-+		for (i = 0; i < launched; i++) {
-+			if (check_state.infos[i].result) {
-+				ret = check_state.infos[i].result;
-+				break;
-+			}
- 		}
- 	}
- 
--out:
- 	rw_unlock(0, c->root);
- 	return ret;
- }
- 
- void bch_initial_gc_finish(struct cache_set *c)
-diff --git a/drivers/md/bcache/btree.h b/drivers/md/bcache/btree.h
-index 45d64b54115a..65c96610c4ef 100644
---- a/drivers/md/bcache/btree.h
-+++ b/drivers/md/bcache/btree.h
-@@ -217,29 +217,10 @@ struct btree_op {
- 	short			lock;
- 
- 	unsigned int		insert_collision:1;
- };
- 
--struct btree_check_state;
--struct btree_check_info {
--	struct btree_check_state	*state;
--	struct task_struct		*thread;
--	int				result;
--};
--
--#define BCH_BTR_CHKTHREAD_MAX	12
--struct btree_check_state {
--	struct cache_set		*c;
--	int				total_threads;
--	int				key_idx;
--	spinlock_t			idx_lock;
--	atomic_t			started;
--	atomic_t			enough;
--	wait_queue_head_t		wait;
--	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
--};
--
- static inline void bch_btree_op_init(struct btree_op *op, int write_lock_level)
- {
- 	memset(op, 0, sizeof(struct btree_op));
- 	init_wait(&op->wait);
- 	op->lock = write_lock_level;
+ 	check = bio_kmalloc(nr_segs, GFP_NOIO);
+ 	if (!check)
+ 		return;
+ 	bio_init_inline(check, bio->bi_bdev, nr_segs, REQ_OP_READ);
+ 	check->bi_iter.bi_sector = bio->bi_iter.bi_sector;
 -- 
 2.47.3
 
